@@ -60,7 +60,7 @@ def create_script(info):
     category = info["category"]
     tech = info["tech"]
 
-    script = f"""Hey there, future tech superstar! Welcome to AGS Academy! Ready to supercharge your career and master {title}? You have landed in the absolute right place! In 2026, the demand for top-tier {category} professionals is reaching unprecedented highs. At AGS Academy, we do not waste your precious time with boring, outdated theory. We plug you directly into modern, industry-standard practices, cutting-edge tools, and high-performance workflows that top engineering teams use every single day!
+    script = f"""Hey there, future tech superstar! Welcome to AGS Academys! Ready to supercharge your career and master {title}? You have landed in the absolute right place! In 2027, the demand for top-tier {category} professionals is reaching unprecedented highs. At AGS Academys, we do not waste your precious time with boring, outdated theory. We plug you directly into modern, industry-standard practices, cutting-edge tools, and high-performance workflows that top engineering teams use every single day!
 
 Now, let us jump straight into our live interactive code studio! Take a look at the live code right on your screen. You will master {tech}, writing clean, robust, and maintainable software from day one. You will learn how to structure scalable projects, implement defensive error handling, execute automated testing suites, and optimize system performance. No guessing, and no mindless copy-pasting. You will deeply understand every single line of code and architectural design pattern.
 

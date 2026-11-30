@@ -177,7 +177,7 @@
   const subtitlesTimeline = [
     { start: 0, end: 7, text: '👋 Hey there, future tech superstar! Welcome to AGS Academys!' },
     { start: 7, end: 15, text: '🚀 Ready to supercharge your tech career with our official masterclass?' },
-    { start: 15, end: 23, text: '💡 In 2026, demand for top-tier software engineers is reaching record highs.' },
+    { start: 15, end: 23, text: '💡 In 2027, demand for top-tier software engineers is reaching record highs.' },
     { start: 23, end: 30, text: '⚡ We replace outdated theory with modern, industry-standard production engineering!' },
     { start: 30, end: 38, text: '💻 Let us jump straight into our live interactive code studio!' },
     { start: 38, end: 46, text: '✨ Notice how clean, modular, and maintainable your code becomes right from day one!' },
