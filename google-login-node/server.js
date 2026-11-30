@@ -1394,7 +1394,9 @@ app.post(
                 currency:
                     order.currency,
                 
-                key: process.env.RAZORPAY_KEY_ID
+                key: process.env.RAZORPAY_KEY_ID,
+
+                businessName: process.env.BUSINESS_NAME || undefined
 
             });
 
