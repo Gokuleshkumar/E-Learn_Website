@@ -1286,6 +1286,7 @@ app.post(
                 "web-development": 7499,
                 "cybersecurity": 8499,
                 "ai": 9999,
+                "ai-school": 3000,
                 "ui-ux": 5499,
                 "data-science": 8999,
                 "machine-learning": 9499,

@@ -13,7 +13,7 @@
  * - Real-time 48-bar audio frequency visualizer
  */
 
-(function() {
+(function () {
   'use strict';
 
   // --- Course Tech Stacks & Simulated Code Snippets ---
@@ -139,6 +139,19 @@
       ],
       terminalCmd: 'figma-tokens export --format=css',
       terminalOutput: '✓ 142 Design Tokens validated & synced to React Design System'
+    },
+    'ai-school': {
+      tags: ['School Students Only', '3 Months Live', 'Taught in English', 'Python + AI', '₹3,000'],
+      codeLang: 'Python (school_ai_assistant.py)',
+      codeLines: [
+        '# Learn AI Course in Live - School Students Track',
+        'student_track = {"duration": "3 Months", "language": "English", "fee": "₹3,000"}',
+        'def ai_study_helper(topic):',
+        '    return f"Explaining {topic} step-by-step in clear English!"',
+        'print(ai_study_helper("Neural Networks"))'
+      ],
+      terminalCmd: 'python school_ai_assistant.py',
+      terminalOutput: '✓ Live School AI Project Ready • Taught in English (3 Months)'
     },
     'training-placement': {
       tags: ['100% Placement Track', 'Direct MNC Hiring', '1-on-1 Mentorship', 'Mock Interviews', 'Full Stack Capstone'],
@@ -347,7 +360,7 @@
   // --- Scene 1: Course Launch & Orbiting Tech Badges (0s to 30s) ---
   function renderSceneOverview(relTime) {
     const tech = (currentCourse && courseTechDetails[currentCourse.id]) || defaultTech;
-    
+
     // Central Bouncing Badge
     ctx.save();
     const pulse = Math.sin(relTime * 3) * 5;
@@ -466,10 +479,10 @@
   // --- Scene 2: Live Code Studio with Blinking Cursor & Terminal (30s to 65s) ---
   function renderSceneCodeStudio(relTime) {
     const tech = (currentCourse && courseTechDetails[currentCourse.id]) || defaultTech;
-    
+
     ctx.save();
     const wx = 150, wy = 105, ww = 660, wh = 295;
-    
+
     // IDE Window Shadow & Base
     ctx.fillStyle = '#0F0A1E';
     ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
@@ -512,7 +525,7 @@
     ctx.font = '12px "JetBrains Mono", Consolas, monospace';
     for (let i = 0; i < progressLines; i++) {
       const lineY = wy + 58 + (i * 19);
-      
+
       // Active Line Glow Highlight
       if (i === progressLines - 1) {
         ctx.fillStyle = 'rgba(139, 92, 246, 0.15)';
@@ -672,7 +685,7 @@
   // --- Scene 4: Guaranteed Placement & Certification (95s to 120s) ---
   function renderScenePlacement(relTime) {
     ctx.save();
-    
+
     // Confetti Physics Falling
     for (let i = 0; i < confetti.length; i++) {
       const c = confetti[i];
@@ -842,16 +855,17 @@
     if (!voiceAudioEl) return;
 
     // Pick tailored narration file if present, else fallback
-    const courseId = course ? course.id : 'default';
+    const rawCourseId = course ? course.id : 'default';
+    const courseId = rawCourseId === 'ai-school' ? 'ai' : rawCourseId;
     const primarySrc = `./videos/narrator_${courseId}.mp3`;
     const fallbackSrc = `./videos/narrator_default.mp3`;
 
     voiceAudioEl.src = primarySrc;
-    voiceAudioEl.onerror = function() {
+    voiceAudioEl.onerror = function () {
       if (voiceAudioEl.src !== fallbackSrc) {
         voiceAudioEl.src = fallbackSrc;
         if (isPlaying) {
-          voiceAudioEl.play().catch(() => {});
+          voiceAudioEl.play().catch(() => { });
         }
       }
     };
@@ -866,13 +880,13 @@
     if (bgAudioEl) {
       bgAudioEl.currentTime = currentTime % (bgAudioEl.duration || 120);
       bgAudioEl.muted = isMuted;
-      bgAudioEl.play().catch(() => {});
+      bgAudioEl.play().catch(() => { });
     }
 
     if (voiceAudioEl) {
       voiceAudioEl.currentTime = currentTime;
       voiceAudioEl.muted = isMuted;
-      voiceAudioEl.play().catch(() => {});
+      voiceAudioEl.play().catch(() => { });
     }
 
     if (!animFrameId) {
@@ -979,7 +993,7 @@
 
   // --- Public Interface ---
   window.CourseVideoEngine = {
-    open: function(course) {
+    open: function (course) {
       initEngine();
       currentCourse = course;
       currentTime = 0;
@@ -999,7 +1013,7 @@
       renderFrame();
       startPlayback();
     },
-    close: function() {
+    close: function () {
       pausePlayback();
       currentTime = 0;
       if (bgAudioEl) {
@@ -1015,7 +1029,7 @@
     seek: seekTo,
     replay: replay,
     toggleMute: toggleMute,
-    handleScrubberClick: function(event) {
+    handleScrubberClick: function (event) {
       const rect = event.currentTarget.getBoundingClientRect();
       const clickX = event.clientX - rect.left;
       const pct = Math.max(0, Math.min(1, clickX / rect.width));

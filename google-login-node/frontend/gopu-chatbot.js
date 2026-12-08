@@ -96,8 +96,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // 2. Timings & Cohorts
+        if (/school|3000|3,000|english|3 month/.test(text)) {
+            return "We have a special Learn AI Course in Live exclusively for School Students! 🎓 Fee: ₹3,000, Duration: 3 months, and taught completely in English with live interactive sessions. Check it out on our homepage or enroll directly!";
+        }
         if (/time|timing|schedule|duration|how long/.test(text)) {
-            return "Our schedule is super flexible! 🌙 Live classes run for 1.5 hours per day, 5 days a week. All our courses have a duration of exactly 4 months.";
+            return "Our schedule is super flexible! 🌙 Live classes run for 1.5 hours per day, 5 days a week. Most career tracks run 4 months, while our School Students Live AI Course is 3 months (taught in English, ₹3,000).";
         }
         if (/cohort|batch|start|begin/.test(text)) {
             return "Our learning cohorts are awesome! 🎉 For our highly-rated Training cum Placement program, the new batch is starting on Feb 1, 2026. Be sure to reserve your seat!";
@@ -105,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 3. Fees, Pricing & Refunds
         if (/fee|price|cost|pay|how much/.test(text)) {
-            return "Our flagship Training cum Placement Program is currently discounted to ₹14,999. 💳 Standalone skill courses usually run under ₹10,000. It's a great investment in your career!";
+            return "Our School Students Learn AI Course in Live (3 months, taught in English) is ₹3,000. 🎓 Standalone career courses run under ₹10,000, and our Training cum Placement Program is ₹14,999. 💳";
         }
         if (/refund|cancel|money back/.test(text)) {
             return "Please note that we have a strict no-refund policy for all our courses and programs. We encourage you to review the curriculum carefully before enrolling! ⚠️";
