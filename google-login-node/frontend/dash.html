@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,16 +11,18 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="quiz-data.js"></script>
   <script src="quiz-engine.js"></script>
-  
+
   <style>
     :root {
       --ink: #141417;
@@ -32,10 +35,12 @@
       --gold: #B4690E;
       --green: #0F7B4F;
     }
+
     html {
       scroll-behavior: smooth;
       overflow-x: clip;
     }
+
     body {
       font-family: 'Inter', sans-serif;
       color: var(--ink);
@@ -43,23 +48,48 @@
       overflow-x: clip;
       max-width: 100%;
     }
-    h1, h2, h3, h4, .font-display {
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-display {
       font-family: 'Sora', sans-serif;
     }
-    
+
     /* Animations */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     .animate-fade-up {
       animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       opacity: 0;
     }
-    .delay-100 { animation-delay: 100ms; }
-    .delay-200 { animation-delay: 200ms; }
-    .delay-300 { animation-delay: 300ms; }
-    .delay-400 { animation-delay: 400ms; }
+
+    .delay-100 {
+      animation-delay: 100ms;
+    }
+
+    .delay-200 {
+      animation-delay: 200ms;
+    }
+
+    .delay-300 {
+      animation-delay: 300ms;
+    }
+
+    .delay-400 {
+      animation-delay: 400ms;
+    }
 
     /* ---------- Hero stack illustration ---------- */
     .stack-card {
@@ -67,12 +97,23 @@
       border-radius: 14px;
       animation: drift 6s ease-in-out infinite;
     }
+
     @keyframes drift {
-      0%, 100% { transform: translateY(0) rotate(var(--r)); }
-      50% { transform: translateY(-10px) rotate(var(--r)); }
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(var(--r));
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(var(--r));
+      }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      .stack-card { animation: none; }
+      .stack-card {
+        animation: none;
+      }
     }
 
     /* Course cards */
@@ -81,22 +122,30 @@
       background: #fff;
       transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease;
     }
+
     .course-card:hover {
       box-shadow: 0 18px 34px -16px rgba(20, 20, 23, .35);
       transform: translateY(-4px);
       border-color: #D9CDF8;
     }
-    
+
     .course-img {
       transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
+
     .course-card:hover .course-img {
       transform: scale(1.05);
     }
-    
+
     /* Hide scrollbar */
-    .scrollbar-hide::-webkit-scrollbar { display: none; }
-    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
 
     /* Quiz Modal Dialog Styles (Modern Native Dialog) */
     dialog#quiz-runner-dialog {
@@ -108,11 +157,13 @@
       max-width: 720px;
       width: 95vw;
     }
+
     dialog#quiz-runner-dialog::backdrop {
       background-color: rgba(15, 23, 42, 0.75);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
+
     dialog#quiz-runner-dialog[open] {
       animation: dialogPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
@@ -127,18 +178,27 @@
       max-width: 860px;
       width: 95vw;
     }
+
     dialog#course-demo-dialog::backdrop {
       background-color: rgba(10, 10, 15, 0.85);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
+
     dialog#course-demo-dialog[open] {
       animation: dialogPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes dialogPop {
-      from { opacity: 0; transform: scale(0.96) translateY(12px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     /* Wall Sticker Quotes Style */
@@ -150,6 +210,7 @@
       padding: 30px 26px 22px;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .wall-sticker::before {
       content: '';
       position: absolute;
@@ -165,25 +226,30 @@
       backdrop-filter: blur(1px);
       z-index: 2;
     }
+
     .wall-sticker.sticker-lavender::before {
       background: rgba(216, 180, 254, 0.75);
       border-color: rgba(147, 51, 234, 0.45);
       transform: translateX(-50%) rotate(1.5deg);
     }
+
     .wall-sticker.sticker-mint::before {
       background: rgba(167, 243, 208, 0.85);
       border-color: rgba(16, 185, 129, 0.45);
       transform: translateX(-50%) rotate(-1.5deg);
     }
+
     .wall-sticker.sticker-sky::before {
       background: rgba(186, 230, 253, 0.85);
       border-color: rgba(14, 165, 233, 0.45);
       transform: translateX(-50%) rotate(1.2deg);
     }
+
     .wall-sticker:hover {
       transform: translateY(-4px) rotate(0.2deg);
       box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
     }
+
     .wall-sticker-quote {
       font-family: 'Outfit', sans-serif;
       font-size: 16.5px;
@@ -192,6 +258,7 @@
       color: #1E293B;
       font-style: italic;
     }
+
     .wall-sticker-quote mark {
       background: #FEF08A;
       color: #854D0E;
@@ -200,6 +267,7 @@
       font-style: normal;
       font-weight: 800;
     }
+
     .wall-sticker-author {
       display: flex;
       align-items: center;
@@ -208,29 +276,37 @@
       padding-top: 14px;
       border-top: 1px dashed #E2E8F0;
     }
-  
+
     /* Automatic Horizontal Marquee Scrolling */
     @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
     }
+
     .company-marquee-wrap {
       overflow: hidden;
       position: relative;
       width: 100%;
     }
+
     .company-marquee-track {
       display: flex;
       width: max-content;
       animation: marqueeScroll 30s linear infinite;
       will-change: transform;
     }
+
     .company-marquee-wrap:hover .company-marquee-track {
       animation-play-state: paused;
     }
-
   </style>
 </head>
+
 <body class="flex flex-col min-h-screen">
 
   <header class="sticky top-0 z-50 bg-[var(--ink)]">
@@ -243,7 +319,8 @@
               <stop offset="100%" stop-color="#1d4ed8" />
             </linearGradient>
           </defs>
-          <path d="M20 70 L45 20 L70 70 M32 45 L58 45" stroke="url(#grad1)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path d="M20 70 L45 20 L70 70 M32 45 L58 45" stroke="url(#grad1)" stroke-width="12" stroke-linecap="round"
+            stroke-linejoin="round" fill="none" />
           <circle cx="45" cy="20" r="8" fill="#1d4ed8" />
           <circle cx="20" cy="70" r="8" fill="#3b82f6" />
           <circle cx="70" cy="70" r="8" fill="#3b82f6" />
@@ -256,10 +333,12 @@
 
       <!-- search (desktop) -->
       <div class="hidden lg:flex flex-1 max-w-[240px] xl:max-w-[280px] min-w-0">
-        <div class="w-full flex items-center bg-[#232327] rounded-full px-3.5 py-1.5 text-sm text-[#B9B7C2] focus-within:ring-2 focus-within:ring-[var(--purple)] transition-all">
+        <div
+          class="w-full flex items-center bg-[#232327] rounded-full px-3.5 py-1.5 text-sm text-[#B9B7C2] focus-within:ring-2 focus-within:ring-[var(--purple)] transition-all">
           <i class="fas fa-search w-3.5 h-3.5 mr-2 shrink-0"></i>
           <input type="text" id="desktop-search" placeholder="Search courses..."
-            class="bg-transparent outline-none w-full placeholder-[#8B899A] text-xs sm:text-sm" onkeyup="if(event.key==='Enter'){ const evt = {preventDefault:()=>{}}; document.getElementById('hero-search') && (document.getElementById('hero-search').value=this.value); handleSearch(evt, 'desktop-search', 'storefront-carousel', true); document.getElementById('storefront-carousel')?.scrollIntoView({behavior: 'smooth', block: 'center'}); }">
+            class="bg-transparent outline-none w-full placeholder-[#8B899A] text-xs sm:text-sm"
+            onkeyup="if(event.key==='Enter'){ const evt = {preventDefault:()=>{}}; document.getElementById('hero-search') && (document.getElementById('hero-search').value=this.value); handleSearch(evt, 'desktop-search', 'storefront-carousel', true); document.getElementById('storefront-carousel')?.scrollIntoView({behavior: 'smooth', block: 'center'}); }">
         </div>
       </div>
 
@@ -270,44 +349,56 @@
 
       <div class="flex items-center ml-auto border border-[#3c3d42] rounded-[30px] p-1 gap-1 shrink-0">
         <!-- Quiz Arena Nav Button -->
-        <button onclick="handleQuizNavClick()" class="flex px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold text-white hover:text-purple-200 transition items-center gap-1.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 shadow-sm shrink-0">
-          <i class="fas fa-brain text-yellow-300"></i> Quizzes <span class="bg-yellow-400 text-purple-950 text-[10px] font-extrabold px-1.5 py-0.2 rounded-full uppercase tracking-wider">VIP</span>
+        <button onclick="handleQuizNavClick()"
+          class="flex px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold text-white hover:text-purple-200 transition items-center gap-1.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 shadow-sm shrink-0">
+          <i class="fas fa-brain text-yellow-300"></i> Quizzes <span
+            class="bg-yellow-400 text-purple-950 text-[10px] font-extrabold px-1.5 py-0.2 rounded-full uppercase tracking-wider">VIP</span>
         </button>
 
-        <button onclick="handleForumClick()" class="hidden sm:flex px-2 py-1.5 text-xs sm:text-sm font-bold text-white hover:text-gray-300 transition items-center gap-1.5 shrink-0">
+        <button onclick="handleForumClick()"
+          class="hidden sm:flex px-2 py-1.5 text-xs sm:text-sm font-bold text-white hover:text-gray-300 transition items-center gap-1.5 shrink-0">
           <i class="fas fa-robot text-[#A78BFA]"></i> <span class="hidden md:inline">AI Discuss</span>
         </button>
-        
+
         <!-- User Profile -->
         <div class="relative shrink-0" id="profile-btn-container">
-          <div onclick="toggleDropdown(event)" class="flex items-center justify-center gap-2 sm:gap-2.5 px-2 sm:px-2.5 py-1 rounded-[30px] hover:bg-[#232327] cursor-pointer transition shrink-0">
-            <span class="text-xs sm:text-sm font-bold text-white hidden md:block truncate max-w-[100px]">Hi, <span id="nav-username">Student</span></span>
-            <div class="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-[#8B5CF6] text-white flex items-center justify-center font-bold text-sm sm:text-lg shadow-sm shrink-0">
+          <div onclick="toggleDropdown(event)"
+            class="flex items-center justify-center gap-2 sm:gap-2.5 px-2 sm:px-2.5 py-1 rounded-[30px] hover:bg-[#232327] cursor-pointer transition shrink-0">
+            <span class="text-xs sm:text-sm font-bold text-white hidden md:block truncate max-w-[100px]">Hi, <span
+                id="nav-username">Student</span></span>
+            <div
+              class="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-[#8B5CF6] text-white flex items-center justify-center font-bold text-sm sm:text-lg shadow-sm shrink-0">
               <span id="nav-initial">S</span>
             </div>
           </div>
-          
+
           <!-- Dropdown Menu -->
-          <div id="profile-dropdown" class="absolute right-0 mt-3 w-60 bg-white rounded-xl shadow-2xl py-2 border border-gray-100 hidden z-50 transform opacity-0 scale-95 transition-all duration-200 origin-top-right">
+          <div id="profile-dropdown"
+            class="absolute right-0 mt-3 w-60 bg-white rounded-xl shadow-2xl py-2 border border-gray-100 hidden z-50 transform opacity-0 scale-95 transition-all duration-200 origin-top-right">
             <div class="px-4 py-2 border-b border-gray-100">
               <p class="text-xs text-gray-500">Student Account</p>
               <p class="text-sm font-bold text-gray-900 truncate" id="dropdown-user-display">Student</p>
               <div class="mt-1 flex items-center gap-1.5">
-                <span id="dropdown-status-badge" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                <span id="dropdown-status-badge"
+                  class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                   <i class="fas fa-check-circle"></i> Paid Member
                 </span>
               </div>
             </div>
-            <a href="#" onclick="switchDashboardTab('quizzes'); toggleDropdown(event);" class="block px-4 py-2 text-sm text-[var(--ink)] hover:bg-[var(--paper)] hover:text-[var(--purple)] font-semibold transition-colors">
+            <a href="#" onclick="switchDashboardTab('quizzes'); toggleDropdown(event);"
+              class="block px-4 py-2 text-sm text-[var(--ink)] hover:bg-[var(--paper)] hover:text-[var(--purple)] font-semibold transition-colors">
               <i class="fas fa-brain mr-2 text-[var(--purple)]"></i> Quiz Arena (23 Topics)
             </a>
-            <a href="#" onclick="handleForumClick(); toggleDropdown(event);" class="block px-4 py-2 text-sm text-[var(--ink)] hover:bg-[var(--paper)] hover:text-[var(--purple)] font-semibold transition-colors">
+            <a href="#" onclick="handleForumClick(); toggleDropdown(event);"
+              class="block px-4 py-2 text-sm text-[var(--ink)] hover:bg-[var(--paper)] hover:text-[var(--purple)] font-semibold transition-colors">
               <i class="fas fa-robot mr-2 text-[#A78BFA]"></i> AI Discuss & Doubt Forum
             </a>
-            <a href="#" onclick="switchDashboardTab('courses'); toggleDropdown(event);" class="block px-4 py-2 text-sm text-[var(--ink)] hover:bg-[var(--paper)] hover:text-[var(--purple)] font-semibold transition-colors">
+            <a href="#" onclick="switchDashboardTab('courses'); toggleDropdown(event);"
+              class="block px-4 py-2 text-sm text-[var(--ink)] hover:bg-[var(--paper)] hover:text-[var(--purple)] font-semibold transition-colors">
               <i class="fas fa-graduation-cap mr-2 text-[var(--purple)]"></i> My Enrolled Courses
             </a>
-            <a href="#" onclick="logoutUser()" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-semibold transition-colors border-t border-gray-100">
+            <a href="#" onclick="logoutUser()"
+              class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-semibold transition-colors border-t border-gray-100">
               <i class="fas fa-sign-out-alt mr-2"></i> Logout
             </a>
           </div>
@@ -319,7 +410,7 @@
   <!-- Main Content Container -->
   <main id="dashboard-content" class="flex-grow overflow-x-hidden">
     <div class="flex justify-center items-center h-64">
-       <div class="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-[var(--purple)]"></div>
+      <div class="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-[var(--purple)]"></div>
     </div>
   </main>
 
@@ -335,7 +426,8 @@
                 <stop offset="100%" stop-color="#1d4ed8" />
               </linearGradient>
             </defs>
-            <path d="M20 70 L45 20 L70 70 M32 45 L58 45" stroke="url(#gradFooter)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path d="M20 70 L45 20 L70 70 M32 45 L58 45" stroke="url(#gradFooter)" stroke-width="12"
+              stroke-linecap="round" stroke-linejoin="round" fill="none" />
             <circle cx="45" cy="20" r="8" fill="#1d4ed8" />
             <circle cx="20" cy="70" r="8" fill="#3b82f6" />
             <circle cx="70" cy="70" r="8" fill="#3b82f6" />
@@ -346,7 +438,8 @@
           </div>
         </a>
         <p class="text-[#B9B7C2] text-sm max-w-sm">
-          Empowering students with quality, affordable online education — live classes, certificates and internship placement in one place.
+          Empowering students with quality, affordable online education — live classes, certificates and internship
+          placement in one place.
         </p>
       </div>
       <div>
@@ -369,189 +462,43 @@
     </div>
   </footer>
 
-<script>
-  const courseCatalog = [
-    { 
-      id: 'frontend', 
-      title: 'Front End Development', 
-      instructor: 'AGS Academys Experts', 
-      image: './course_image/fr_banner.jpg', 
-      rating: 4.8, 
-      reviews: '12,345', 
-      price: '₹4,999', 
-      oldPrice: '₹8,999', 
-      badge: 'Bestseller', 
-      link: 'frontend.html', 
-      progress: 0,
-      demoTagline: 'Build ultra-responsive web interfaces with modern HTML5, Tailwind CSS, JavaScript ES6+, and React 19 component architecture.',
-      demoKeyTopics: ['Modern Flex & Grid Layouts', 'React 19 State, Hooks & Context', 'Performance & Lighthouse Optimization', 'Portfolio Capstone Projects']
-    },
-    { 
-      id: 'backend', 
-      title: 'Back End Development', 
-      instructor: 'AGS Academys Experts', 
-      image: './course_image/ba_banner.webp', 
-      rating: 4.7, 
-      reviews: '8,432', 
-      price: '₹8,499', 
-      oldPrice: '₹12,999', 
-      badge: 'Hot & New', 
-      link: 'backend.html', 
-      progress: 0,
-      demoTagline: 'Engineer scalable, robust backend architectures using Node.js, Express, MongoDB Mongoose, JWT authentication, and Docker.',
-      demoKeyTopics: ['RESTful API Design & Best Practices', 'MongoDB Aggregations & Schema Design', 'JWT Authentication & Security', 'Deployment to Cloud & Docker']
-    },
-    { 
-      id: 'java', 
-      title: 'Java Programming', 
-      instructor: 'AGS Academys Experts', 
-      image: './course_image/java_banner.jpg', 
-       
-      reviews: '15,102', 
-      price: '₹7,499', 
-      oldPrice: '₹11,999', 
-      badge: 'Highest Rated', 
-      link: 'java.html', 
-      progress: 0,
-      demoTagline: 'Master enterprise-grade Java 21, Spring Boot microservices, Spring Security, Hibernate ORM, and production database modeling.',
-      demoKeyTopics: ['Java 21 Virtual Threads & OOP', 'Spring Boot 3 RESTful Microservices', 'Hibernate & Spring Data JPA', 'Enterprise Security & Testing']
-    },
-    { 
-      id: 'python', 
-      title: 'Python Programming', 
-      instructor: 'AGS Academys Experts', 
-      image: './course_image/python_banner.webp', 
-      rating: 4.6, 
-      reviews: '9,211', 
-      price: '₹7,499', 
-      oldPrice: '₹10,999', 
-      badge: null, 
-      link: 'python.html', 
-      progress: 0,
-      demoTagline: 'From zero coding to deploying dynamic full-stack Django web applications, REST framework APIs, database modeling, and task queues.',
-      demoKeyTopics: ['Python OOP & Advanced Data Structures', 'Django MVC/MVT Architecture', 'Django REST Framework (DRF)', 'PostgreSQL Integration & Deployment']
-    },
-    { 
-      id: 'ai', 
-      title: 'Artificial Intelligence', 
-      instructor: 'AGS Academys Experts', 
-      image: 'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=600&h=400&fit=crop', 
-      rating: 4.9, 
-      reviews: '4,521', 
-      price: '₹9,999', 
-      oldPrice: '₹14,999', 
-      badge: 'Trending', 
-      link: 'ai.html', 
-      progress: 0,
-      demoTagline: 'Explore the frontiers of AI with Gemini LLMs, Multimodal agents, prompt engineering, fine-tuning, and neural networks.',
-      demoKeyTopics: ['Gemini 2.5 Flash & Multimodal APIs', 'LLM Prompt Engineering & Agents', 'Computer Vision & Deep Learning', 'Production AI App Deployment']
-    },
-    { 
-      id: 'datascience', 
-      title: 'Data Science', 
-      instructor: 'AGS Academys Experts', 
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop', 
-      rating: 4.8, 
-      reviews: '6,124', 
-      price: '₹8,999', 
-      oldPrice: '₹13,999', 
-      badge: 'Bestseller', 
-      link: 'datascience.html', 
-      progress: 0,
-      demoTagline: 'Turn complex data into strategic business insights using Python, NumPy, Pandas, Seaborn, SQL, and predictive analytics models.',
-      demoKeyTopics: ['Pandas Data Wrangling & Cleaning', 'Interactive Visualizations & BI', 'Hypothesis Testing & Statistics', 'Predictive Modeling & Scikit-Learn']
-    },
-    { 
-      id: 'cybersecurity', 
-      title: 'Cybersecurity', 
-      instructor: 'AGS Academys Experts', 
-      image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop', 
-      rating: 4.7, 
-      reviews: '3,892', 
-      price: '₹11,499', 
-      oldPrice: '₹18,999', 
-      badge: null, 
-      link: 'cybersecurity.html', 
-      progress: 0,
-      demoTagline: 'Learn real-world defensive and offensive cyber security, penetration testing tools, Wireshark packet analysis, and network protection.',
-      demoKeyTopics: ['Ethical Hacking & Reconnaissance', 'Vulnerability Scanning & Metasploit', 'Network Security & Firewalls', 'Security Incident & Event Management']
-    },
-    { 
-      id: 'uiux', 
-      title: 'UI/UX Design', 
-      instructor: 'AGS Academys Experts', 
-      image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop', 
-      rating: 4.8, 
-      reviews: '7,433', 
-      price: '₹5,999', 
-      oldPrice: '₹9,999', 
-      badge: 'Bestseller', 
-      link: 'uiux.html', 
-      progress: 0,
-      demoTagline: 'Craft intuitive, visually stunning digital experiences using Figma components, user journey mapping, design systems, and wireframing.',
-      demoKeyTopics: ['Figma Auto-Layout & Component Libraries', 'Design Systems & Color Typography', 'User Research & Usability Testing', 'Interactive Micro-Animations']
-    },
-    { 
-      id: 'ml', 
-      title: 'Machine Learning', 
-      instructor: 'AGS Academys Experts', 
-      image: 'https://images.unsplash.com/photo-1527474305487-b87b222841cc?w=600&h=400&fit=crop', 
-      rating: 4.7, 
-      reviews: '5,302', 
-      price: '₹8,999', 
-      oldPrice: '₹12,999', 
-      badge: 'Hot', 
-      link: 'ml.html', 
-      progress: 0,
-      demoTagline: 'Comprehensive machine learning guide: regression, classification, clustering, ensemble models, and hyperparameter tuning.',
-      demoKeyTopics: ['Supervised & Unsupervised Learning', 'Decision Trees, Random Forests, XGBoost', 'Model Evaluation & Cross-Validation', 'Deployment of ML Models via APIs']
-    },
-    { 
-      id: 'dsa', 
-      title: 'Problem Solving Using DSA', 
-      instructor: 'AGS Academys Experts', 
-      image: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=600&h=400&fit=crop', 
-      rating: 4.9, 
-      reviews: '11,200', 
-      price: '₹6,499', 
-      oldPrice: '₹9,999', 
-      badge: 'Highest Rated', 
-      link: 'dsa.html', 
-      progress: 0,
-      demoTagline: 'Crush technical coding interviews with deep problem solving in Arrays, Trees, Graphs, Dynamic Programming, and Big-O efficiency.',
-      demoKeyTopics: ['Time & Space Complexity (Big-O)', 'Trees, Heaps, and Graph Traversals', 'Dynamic Programming Patterns', 'FAANG-Level LeetCode Strategies']
-    },
-    { 
-      id: 'quantum', 
-      title: 'Quantum Computing', 
-      instructor: 'AGS Academys Experts', 
-      image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop', 
-      rating: 4.5, 
-      reviews: '1,204', 
-      price: '₹12,499', 
-      oldPrice: '₹19,999', 
-      badge: 'New', 
-      link: 'quantum.html', 
-      progress: 0,
-      demoTagline: 'Understand quantum mechanics foundations, qubits, quantum gates, entanglement, and write quantum code on IBM Qiskit.',
-      demoKeyTopics: ['Qubits & Quantum Superposition', 'Quantum Logic Gates & Circuits', 'Shor & Grover Algorithms', 'Hands-on IBM Qiskit Programming']
-    },
-    { 
-      id: 'webdev', 
-      title: 'Web Development', 
-      instructor: 'AGS Academys Experts', 
-      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop', 
-      rating: 4.8, 
-      reviews: '18,490', 
-      price: '₹5,499', 
-      oldPrice: '₹8,999', 
-      badge: 'Bestseller', 
-      link: 'webdev.html', 
-      progress: 0,
-      demoTagline: 'The all-in-one web development journey: Frontend HTML/CSS/JS, Backend servers, databases, security, authentication, and deployment.',
-      demoKeyTopics: ['Full-Stack MERN Architecture', 'Database Design & Integration', 'Authentication & Authorization', 'Full Production Cloud Deployment']
-    }
-  ];
+  <script>
+    const courseCatalog = [
+      {
+        id: 'frontend',
+        title: 'Front End Development',
+        instructor: 'AGS Academys Experts',
+        image: './course_image/fr_banner.jpg',
+        rating: 4.8,
+        reviews: '12,345',
+        price: '₹4,999',
+        oldPrice: '₹8,999',
+        badge: 'Bestseller',
+        link: 'frontend.html',
+        progress: 0,
+        demoTagline: 'Build ultra-responsive web interfaces with modern HTML5, Tailwind CSS, JavaScript ES6+, and React 19 component architecture.',
+        demoKeyTopics: ['Modern Flex & Grid Layouts', 'React 19 State, Hooks & Context', 'Performance & Lighthouse Optimization', 'Portfolio Capstone Projects']
+      },
+      {
+        id: 'backend',
+        title: 'Back End Development',
+        instructor: 'AGS Academys Experts',
+        image: './course_image/ba_banner.webp',
+        rating: 4.7,
+        reviews: '8,432',
+        price: '₹8,499',
+        oldPrice: '₹12,999',
+        badge: 'Hot & New',
+        link: 'backend.html',
+        progress: 0,
+        demoTagline: 'Engineer scalable, robust backend architectures using Node.js, Express, MongoDB Mongoose, JWT authentication, and Docker.',
+        demoKeyTopics: ['RESTful API Design & Best Practices', 'MongoDB Aggregations & Schema Design', 'JWT Authentication & Security', 'Deployment to Cloud & Docker']
+      },
+      {
+        id: 'java',
+        title: 'Java Programming',
+        instructor: 'AGS Academys Experts',
+        image: './course_image/java_banner.jpg',
 
   const aiSchoolDemo = {
     id: 'ai-school',
@@ -567,118 +514,132 @@
     demoKeyTopics: ['Only for School Students', 'Duration: 3 Months', 'Language: English', '100% Live Interactive Classes']
   };
 
-  const trainingPlacementDemo = {
-    id: 'training-placement',
-    title: 'Training cum Placement Program',
-    instructor: 'AGS Academys Placement Team',
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop',
-    rating: 4.9,
-        price: '₹14,999',
-    oldPrice: '₹50,000',
-    badge: 'Job Guaranteed Track',
-    link: 'details.html',
-    demoTagline: 'Guaranteed tech placement program with intensive 4-month live training, personal mentor reviews, resume building, and direct hiring partner interviews.',
-    demoKeyTopics: ['Guaranteed Placement Drives', '1-on-1 Mentorship & Mock Interviews', 'Production Grade Full-Stack Projects', 'Resume & LinkedIn Optimization']
-  };
+    const aiSchoolDemo = {
+      id: 'ai-school',
+      title: 'Learn AI Course in Live (School Students)',
+      instructor: 'AGS Academys Mentors',
+      image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop',
+      rating: 4.9,
+      price: '₹3,000',
+      oldPrice: '₹7,999',
+      badge: 'School Students Only',
+      link: 'ai-school.html',
+      demoTagline: 'Exclusively for School Students: 3-Month Live Artificial Intelligence program taught in English with fun hands-on AI projects.',
+      demoKeyTopics: ['Only for School Students', 'Duration: 3 Months', 'Taught in English', '100% Live Interactive Classes']
+    };
 
-  let demoVideoTimer = null;
+    const trainingPlacementDemo = {
+      id: 'training-placement',
+      title: 'Training cum Placement Program',
+      instructor: 'AGS Academys Placement Team',
+      image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop',
+      rating: 4.9,
+      price: '₹14,999',
+      oldPrice: '₹50,000',
+      badge: 'Job Guaranteed Track',
+      link: 'details.html',
+      demoTagline: 'Guaranteed tech placement program with intensive 4-month live training, personal mentor reviews, resume building, and direct hiring partner interviews.',
+      demoKeyTopics: ['Guaranteed Placement Drives', '1-on-1 Mentorship & Mock Interviews', 'Production Grade Full-Stack Projects', 'Resume & LinkedIn Optimization']
+    };
 
-  function openCourseDemoModal(courseId) {
-    let course = courseCatalog.find(c => c.id === courseId);
-    if (!course && courseId === 'training-placement') {
-      course = trainingPlacementDemo;
-    }
-    if (!course && courseId === 'ai-school') {
-      course = aiSchoolDemo;
-    }
-    if (!course) course = courseCatalog[0];
+    let demoVideoTimer = null;
 
-    const dialog = document.getElementById('course-demo-dialog');
-    const titleEl = document.getElementById('demo-modal-title');
-    const badgeEl = document.getElementById('demo-modal-badge');
-    const taglineEl = document.getElementById('demo-modal-tagline');
-    const topicsEl = document.getElementById('demo-modal-topics');
-    const enrollBtn = document.getElementById('demo-modal-enroll-btn');
-    const endEnrollBtn = document.getElementById('demo-end-enroll-btn');
-    const priceEl = document.getElementById('demo-modal-price');
-    const oldPriceEl = document.getElementById('demo-modal-oldprice');
+    function openCourseDemoModal(courseId) {
+      let course = courseCatalog.find(c => c.id === courseId);
+      if (!course && courseId === 'training-placement') {
+        course = trainingPlacementDemo;
+      }
+      if (!course && courseId === 'ai-school') {
+        course = aiSchoolDemo;
+      }
+      if (!course) course = courseCatalog[0];
 
-    if (!dialog) return;
+      const dialog = document.getElementById('course-demo-dialog');
+      const titleEl = document.getElementById('demo-modal-title');
+      const badgeEl = document.getElementById('demo-modal-badge');
+      const taglineEl = document.getElementById('demo-modal-tagline');
+      const topicsEl = document.getElementById('demo-modal-topics');
+      const enrollBtn = document.getElementById('demo-modal-enroll-btn');
+      const endEnrollBtn = document.getElementById('demo-end-enroll-btn');
+      const priceEl = document.getElementById('demo-modal-price');
+      const oldPriceEl = document.getElementById('demo-modal-oldprice');
 
-    if (titleEl) titleEl.textContent = course.title;
-    if (badgeEl) badgeEl.textContent = course.id === 'training-placement' ? 'Exclusive Placement Track' : (course.badge || 'Demo Preview');
-    if (taglineEl) taglineEl.textContent = course.demoTagline || 'Watch this interactive course preview.';
-    if (priceEl) priceEl.textContent = course.price;
-    if (oldPriceEl) oldPriceEl.textContent = course.oldPrice;
+      if (!dialog) return;
 
-    const targetUrl = course.id === 'training-placement' ? 'details.html' : (course.id === 'ai-school' ? 'ai-school.html' : `enroll.html?course=${course.id}`);
-    if (enrollBtn) {
-      enrollBtn.href = targetUrl;
-      enrollBtn.innerHTML = `Enroll Now &bull; ${course.price} <i class="fas fa-arrow-right ml-1"></i>`;
-    }
-    if (endEnrollBtn) {
-      endEnrollBtn.href = targetUrl;
-    }
+      if (titleEl) titleEl.textContent = course.title;
+      if (badgeEl) badgeEl.textContent = course.id === 'training-placement' ? 'Exclusive Placement Track' : (course.badge || 'Demo Preview');
+      if (taglineEl) taglineEl.textContent = course.demoTagline || 'Watch this interactive course preview.';
+      if (priceEl) priceEl.textContent = course.price;
+      if (oldPriceEl) oldPriceEl.textContent = course.oldPrice;
 
-    if (topicsEl && course.demoKeyTopics) {
-      topicsEl.innerHTML = course.demoKeyTopics.map(t => `
+      const targetUrl = course.id === 'training-placement' ? 'details.html' : (course.id === 'ai-school' ? 'ai-school.html' : `enroll.html?course=${course.id}`);
+      if (enrollBtn) {
+        enrollBtn.href = targetUrl;
+        enrollBtn.innerHTML = `Enroll Now &bull; ${course.price} <i class="fas fa-arrow-right ml-1"></i>`;
+      }
+      if (endEnrollBtn) {
+        endEnrollBtn.href = targetUrl;
+      }
+
+      if (topicsEl && course.demoKeyTopics) {
+        topicsEl.innerHTML = course.demoKeyTopics.map(t => `
         <span class="inline-flex items-center gap-1 text-[11px] bg-white/10 text-purple-200 border border-purple-400/20 px-2 py-0.5 rounded-full">
           <i class="fas fa-check text-emerald-400 text-[9px]"></i> ${t}
         </span>
       `).join('');
-    }
+      }
 
-    dialog.showModal();
+      dialog.showModal();
 
-    if (window.CourseVideoEngine) {
-      window.CourseVideoEngine.open(course);
-    }
-  }
-
-  function closeCourseDemoModal() {
-    const dialog = document.getElementById('course-demo-dialog');
-    if (window.CourseVideoEngine) {
-      window.CourseVideoEngine.close();
-    }
-    if (dialog && dialog.open) {
-      dialog.close();
-    }
-  }
-
-  function seekDemoVideo(seconds) {
-    if (window.CourseVideoEngine) {
-      window.CourseVideoEngine.seek(seconds);
-    }
-  }
-
-  function replayDemoVideo() {
-    if (window.CourseVideoEngine) {
-      window.CourseVideoEngine.replay();
-    }
-  }
-
-  // Backdrop and Escape key handlers
-  document.addEventListener('click', (e) => {
-    const demoDialog = document.getElementById('course-demo-dialog');
-    if (demoDialog && demoDialog.open && e.target === demoDialog) {
-      closeCourseDemoModal();
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      const demoDialog = document.getElementById('course-demo-dialog');
-      if (demoDialog && demoDialog.open) {
-        closeCourseDemoModal();
+      if (window.CourseVideoEngine) {
+        window.CourseVideoEngine.open(course);
       }
     }
-  });
 
-  function createStorefrontCard(course, index, isUnpaid = true) {
-    const delayClass = `delay-${((index % 4) + 1) * 100}`; 
-    
-    // For unpaid users only: display the top-right 2min Intro badge and centered play button on the thumbnail
-    const demoMediaOverlay = isUnpaid ? `
+    function closeCourseDemoModal() {
+      const dialog = document.getElementById('course-demo-dialog');
+      if (window.CourseVideoEngine) {
+        window.CourseVideoEngine.close();
+      }
+      if (dialog && dialog.open) {
+        dialog.close();
+      }
+    }
+
+    function seekDemoVideo(seconds) {
+      if (window.CourseVideoEngine) {
+        window.CourseVideoEngine.seek(seconds);
+      }
+    }
+
+    function replayDemoVideo() {
+      if (window.CourseVideoEngine) {
+        window.CourseVideoEngine.replay();
+      }
+    }
+
+    // Backdrop and Escape key handlers
+    document.addEventListener('click', (e) => {
+      const demoDialog = document.getElementById('course-demo-dialog');
+      if (demoDialog && demoDialog.open && e.target === demoDialog) {
+        closeCourseDemoModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const demoDialog = document.getElementById('course-demo-dialog');
+        if (demoDialog && demoDialog.open) {
+          closeCourseDemoModal();
+        }
+      }
+    });
+
+    function createStorefrontCard(course, index, isUnpaid = true) {
+      const delayClass = `delay-${((index % 4) + 1) * 100}`;
+
+      // For unpaid users only: display the top-right 2min Intro badge and centered play button on the thumbnail
+      const demoMediaOverlay = isUnpaid ? `
       <!-- Top Right 2min Intro Badge -->
       <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 bg-black/75 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-white/20 shadow-xs pointer-events-none">
         <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
@@ -694,11 +655,11 @@
       </div>
     ` : '';
 
-    const thumbnailClickAction = isUnpaid 
-      ? `onclick="openCourseDemoModal('${course.id}')" title="Click to watch Course Preview"` 
-      : `onclick="window.location.href='${course.link}'" title="View Course Details"`;
+      const thumbnailClickAction = isUnpaid
+        ? `onclick="openCourseDemoModal('${course.id}')" title="Click to watch Course Preview"`
+        : `onclick="window.location.href='${course.link}'" title="View Course Details"`;
 
-    return `
+      return `
       <div class="animate-fade-up ${delayClass} shrink-0 course-card flex flex-col w-[265px] sm:w-[285px] rounded-xl overflow-hidden bg-white border border-[var(--line)] shadow-xs hover:shadow-md transition-all duration-300 group">
         <!-- Thumbnail Media with Demo Video Trigger & Badges (unpaid users) -->
         <div class="relative overflow-hidden cursor-pointer" ${thumbnailClickAction}>
@@ -731,11 +692,11 @@
         </div>
       </div>
     `;
-  }
+    }
 
-  function createLearningCard(course, progress, index) {
-    const delayClass = `delay-${((index % 4) + 1) * 100}`;
-    return `
+    function createLearningCard(course, progress, index) {
+      const delayClass = `delay-${((index % 4) + 1) * 100}`;
+      return `
       <div class="animate-fade-up ${delayClass} bg-white rounded-xl border border-[var(--line)] overflow-hidden flex flex-col hover:shadow-lg transition-shadow duration-200 min-w-[280px] shrink-0">
         <div class="relative overflow-hidden group cursor-pointer">
           <img src="${course.image}" alt="${course.title}" class="w-full h-36 object-cover transition-transform duration-500 group-hover:scale-105">
@@ -752,78 +713,78 @@
         </div>
       </div>
     `;
-  }
-
-  function scrollCarousel(id, direction) {
-    const container = document.getElementById(id);
-    if(container) {
-      const scrollAmount = direction === 'left' ? -600 : 600;
-      container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
-  }
 
-  function handleSearch(event, inputId, containerId, isStorefront) {
-    if(event) event.preventDefault();
-    const inputEl = document.getElementById(inputId);
-    if(!inputEl) return;
-    const query = inputEl.value.toLowerCase();
-    const filtered = courseCatalog.filter(c => c.title.toLowerCase().includes(query) || c.instructor.toLowerCase().includes(query));
-    const container = document.getElementById(containerId);
-    if(container) {
-      if(filtered.length > 0) {
-        container.innerHTML = filtered.map((c, i) => isStorefront ? createStorefrontCard(c, i) : createStorefrontCard(c, i)).join('');
-      } else {
-        container.innerHTML = '<p class="text-[var(--ink-soft)] font-medium py-10 w-full text-center text-lg">No courses found matching your search.</p>';
+    function scrollCarousel(id, direction) {
+      const container = document.getElementById(id);
+      if (container) {
+        const scrollAmount = direction === 'left' ? -600 : 600;
+        container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
       }
     }
-  }
 
-  function toggleDropdown(event) {
-    if(event) event.stopPropagation();
-    const dropdown = document.getElementById('profile-dropdown');
-    if (dropdown.classList.contains('hidden')) {
-      dropdown.classList.remove('hidden');
-      // trigger reflow for transition
-      void dropdown.offsetWidth;
-      dropdown.classList.remove('opacity-0', 'scale-95');
-      dropdown.classList.add('opacity-100', 'scale-100');
-    } else {
-      dropdown.classList.remove('opacity-100', 'scale-100');
-      dropdown.classList.add('opacity-0', 'scale-95');
-      setTimeout(() => {
-        if (dropdown.classList.contains('opacity-0')) {
-          dropdown.classList.add('hidden');
+    function handleSearch(event, inputId, containerId, isStorefront) {
+      if (event) event.preventDefault();
+      const inputEl = document.getElementById(inputId);
+      if (!inputEl) return;
+      const query = inputEl.value.toLowerCase();
+      const filtered = courseCatalog.filter(c => c.title.toLowerCase().includes(query) || c.instructor.toLowerCase().includes(query));
+      const container = document.getElementById(containerId);
+      if (container) {
+        if (filtered.length > 0) {
+          container.innerHTML = filtered.map((c, i) => isStorefront ? createStorefrontCard(c, i) : createStorefrontCard(c, i)).join('');
+        } else {
+          container.innerHTML = '<p class="text-[var(--ink-soft)] font-medium py-10 w-full text-center text-lg">No courses found matching your search.</p>';
         }
-      }, 200);
+      }
     }
-  }
 
-  // Hide dropdown on click outside
-  document.addEventListener('click', function(event) {
-    const dropdown = document.getElementById('profile-dropdown');
-    const container = document.getElementById('profile-btn-container');
-    if (dropdown && !dropdown.classList.contains('hidden') && container && !container.contains(event.target)) {
-      dropdown.classList.remove('opacity-100', 'scale-100');
-      dropdown.classList.add('opacity-0', 'scale-95');
-      setTimeout(() => {
-        if (dropdown.classList.contains('opacity-0')) {
-          dropdown.classList.add('hidden');
-        }
-      }, 200);
+    function toggleDropdown(event) {
+      if (event) event.stopPropagation();
+      const dropdown = document.getElementById('profile-dropdown');
+      if (dropdown.classList.contains('hidden')) {
+        dropdown.classList.remove('hidden');
+        // trigger reflow for transition
+        void dropdown.offsetWidth;
+        dropdown.classList.remove('opacity-0', 'scale-95');
+        dropdown.classList.add('opacity-100', 'scale-100');
+      } else {
+        dropdown.classList.remove('opacity-100', 'scale-100');
+        dropdown.classList.add('opacity-0', 'scale-95');
+        setTimeout(() => {
+          if (dropdown.classList.contains('opacity-0')) {
+            dropdown.classList.add('hidden');
+          }
+        }, 200);
+      }
     }
-  });
 
-  async function logoutUser() {
-    localStorage.removeItem('username');
-    try {
-      await fetch('/api/logout', { method: 'POST', credentials: 'include' });
-    } catch(e) {}
-    window.location.href = 'index.html';
-  }
+    // Hide dropdown on click outside
+    document.addEventListener('click', function (event) {
+      const dropdown = document.getElementById('profile-dropdown');
+      const container = document.getElementById('profile-btn-container');
+      if (dropdown && !dropdown.classList.contains('hidden') && container && !container.contains(event.target)) {
+        dropdown.classList.remove('opacity-100', 'scale-100');
+        dropdown.classList.add('opacity-0', 'scale-95');
+        setTimeout(() => {
+          if (dropdown.classList.contains('opacity-0')) {
+            dropdown.classList.add('hidden');
+          }
+        }, 200);
+      }
+    });
 
-  function renderStorefront(userName) {
-    let cardsHtml = courseCatalog.map((c, i) => createStorefrontCard(c, i)).join('');
-    document.getElementById('dashboard-content').innerHTML = `
+    async function logoutUser() {
+      localStorage.removeItem('username');
+      try {
+        await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+      } catch (e) { }
+      window.location.href = 'index.html';
+    }
+
+    function renderStorefront(userName) {
+      let cardsHtml = courseCatalog.map((c, i) => createStorefrontCard(c, i)).join('');
+      document.getElementById('dashboard-content').innerHTML = `
       <section class="relative bg-[var(--purple-pale)] overflow-hidden border-b border-[var(--line)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center min-h-[500px]">
           <div class="py-14 md:py-20 md:pr-10 z-20 w-full md:w-1/2">
@@ -1412,16 +1373,16 @@
         </div>
       </section>
     `;
-  }
+    }
 
-  function renderMyLearning(userName, enrolledCourseName) {
-    const normalizedCourse = (enrolledCourseName || '').toLowerCase();
-    let course = (normalizedCourse === 'ai-school' ? aiSchoolDemo : null) || courseCatalog.find(c => c.id === normalizedCourse) || courseCatalog.find(c => normalizedCourse.includes(c.id)) || courseCatalog.find(c => normalizedCourse.includes(c.title.split(' ')[0].toLowerCase())) || courseCatalog[0]; 
-    let otherCourses = courseCatalog.filter(c => c.id !== course.id);
-    let recommendationHtml = otherCourses.map((c, i) => createStorefrontCard(c, i, false)).join('');
-    const mockProgress = Math.floor(Math.random() * 50) + 20; 
+    function renderMyLearning(userName, enrolledCourseName) {
+      const normalizedCourse = (enrolledCourseName || '').toLowerCase();
+      let course = (normalizedCourse === 'ai-school' ? aiSchoolDemo : null) || courseCatalog.find(c => c.id === normalizedCourse) || courseCatalog.find(c => normalizedCourse.includes(c.id)) || courseCatalog.find(c => normalizedCourse.includes(c.title.split(' ')[0].toLowerCase())) || courseCatalog[0];
+      let otherCourses = courseCatalog.filter(c => c.id !== course.id);
+      let recommendationHtml = otherCourses.map((c, i) => createStorefrontCard(c, i, false)).join('');
+      const mockProgress = Math.floor(Math.random() * 50) + 20;
 
-    document.getElementById('dashboard-content').innerHTML = `
+      document.getElementById('dashboard-content').innerHTML = `
       <section class="bg-[var(--ink)] text-white pt-8 pb-1 shadow-inner">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
@@ -1622,238 +1583,248 @@
       </section>
     `;
 
-    // Initialize Quiz Engine to render the grid
-    if (window.AGS_QUIZ_ENGINE) {
-      window.AGS_QUIZ_ENGINE.init();
+      // Initialize Quiz Engine to render the grid
+      if (window.AGS_QUIZ_ENGINE) {
+        window.AGS_QUIZ_ENGINE.init();
+      }
     }
-  }
 
-  function switchDashboardTab(tab) {
-    window.currentDashboardTab = tab;
-    const coursesSection = document.getElementById('my-courses-section');
-    const quizSection = document.getElementById('quiz-section');
-    const tabCoursesBtn = document.getElementById('tab-btn-courses');
-    const tabQuizBtn = document.getElementById('tab-btn-quizzes');
-
-    if (tab === 'quizzes') {
-      if (coursesSection) coursesSection.classList.add('hidden');
-      if (quizSection) quizSection.classList.remove('hidden');
-      if (tabCoursesBtn) {
-        tabCoursesBtn.className = 'pb-3 border-b-2 border-transparent text-[#B9B7C2] hover:text-white transition flex items-center gap-2';
-      }
-      if (tabQuizBtn) {
-        tabQuizBtn.className = 'pb-3 border-b-2 border-[var(--purple)] text-white font-bold flex items-center gap-2 transition';
-      }
-      if (window.AGS_QUIZ_ENGINE) window.AGS_QUIZ_ENGINE.renderQuizGrid();
-      quizSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      if (coursesSection) coursesSection.classList.remove('hidden');
-      if (quizSection) quizSection.classList.remove('hidden'); // allow scrolling down
-      if (tabCoursesBtn) {
-        tabCoursesBtn.className = 'pb-3 border-b-2 border-[var(--purple)] text-white font-bold flex items-center gap-2 transition';
-      }
-      if (tabQuizBtn) {
-        tabQuizBtn.className = 'pb-3 border-b-2 border-transparent text-[#B9B7C2] hover:text-white transition flex items-center gap-2';
-      }
-      coursesSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  function handleQuizNavClick() {
-    if (window.isUserPaid || (!window.userEmail && localStorage.getItem('isPaidUser') === 'true')) {
+    function switchDashboardTab(tab) {
+      window.currentDashboardTab = tab;
+      const coursesSection = document.getElementById('my-courses-section');
       const quizSection = document.getElementById('quiz-section');
-      if (quizSection) {
-        switchDashboardTab('quizzes');
+      const tabCoursesBtn = document.getElementById('tab-btn-courses');
+      const tabQuizBtn = document.getElementById('tab-btn-quizzes');
+
+      if (tab === 'quizzes') {
+        if (coursesSection) coursesSection.classList.add('hidden');
+        if (quizSection) quizSection.classList.remove('hidden');
+        if (tabCoursesBtn) {
+          tabCoursesBtn.className = 'pb-3 border-b-2 border-transparent text-[#B9B7C2] hover:text-white transition flex items-center gap-2';
+        }
+        if (tabQuizBtn) {
+          tabQuizBtn.className = 'pb-3 border-b-2 border-[var(--purple)] text-white font-bold flex items-center gap-2 transition';
+        }
+        if (window.AGS_QUIZ_ENGINE) window.AGS_QUIZ_ENGINE.renderQuizGrid();
+        quizSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
-        renderMyLearning(window.userName || 'Student', 'frontend');
-        setTimeout(() => {
+        if (coursesSection) coursesSection.classList.remove('hidden');
+        if (quizSection) quizSection.classList.remove('hidden'); // allow scrolling down
+        if (tabCoursesBtn) {
+          tabCoursesBtn.className = 'pb-3 border-b-2 border-[var(--purple)] text-white font-bold flex items-center gap-2 transition';
+        }
+        if (tabQuizBtn) {
+          tabQuizBtn.className = 'pb-3 border-b-2 border-transparent text-[#B9B7C2] hover:text-white transition flex items-center gap-2';
+        }
+        coursesSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function handleQuizNavClick() {
+      if (window.isUserPaid || (!window.userEmail && localStorage.getItem('isPaidUser') === 'true')) {
+        const quizSection = document.getElementById('quiz-section');
+        if (quizSection) {
           switchDashboardTab('quizzes');
-        }, 100);
-      }
-    } else {
-      const modal = document.getElementById('premium-modal');
-      const title = modal.querySelector('h3');
-      const desc = modal.querySelector('p');
-      if (title) title.textContent = 'Quiz Arena - Paid Student Feature';
-      if (desc) desc.textContent = 'The Quiz Section contains all 12 course quizzes and 11 core programming question topics with real-time scoring and solutions. Enroll in any course to unlock full access!';
-      modal.classList.remove('hidden');
-      setTimeout(() => {
-        if (modal.children[1]) {
-          modal.children[1].classList.remove('scale-95');
-          modal.children[1].classList.add('scale-100');
+        } else {
+          renderMyLearning(window.userName || 'Student', 'frontend');
+          setTimeout(() => {
+            switchDashboardTab('quizzes');
+          }, 100);
         }
-      }, 10);
-    }
-  }
-
-  function togglePaidSimulation() {
-    const current = localStorage.getItem('isPaidUser') === 'true';
-    const next = !current;
-    localStorage.setItem('isPaidUser', next ? 'true' : 'false');
-    alert(`Simulation switched: You are now viewing as ${next ? 'PAID STUDENT (Quiz Arena & Courses Unlocked)' : 'FREE USER (Storefront View)'}`);
-    initializeDashboard();
-  }
-
-  async function initializeDashboard() {
-    let name = 'Student';
-    let isPaid = false;
-    let enrolledCourseName = null;
-    let userEmail = '';
-
-    // Check if user came from email link or login redirect with user parameters
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.has('user') || urlParams.has('name')) {
-      const incomingUser = decodeURIComponent(urlParams.get('user') || urlParams.get('name') || '').trim();
-      if (incomingUser && incomingUser.toLowerCase() !== 'student') {
-        localStorage.setItem('username', incomingUser);
-        name = incomingUser;
-        window.userName = incomingUser;
-      }
-    }
-    if (urlParams.has('email')) {
-      const incomingEmail = decodeURIComponent(urlParams.get('email') || '').trim();
-      if (incomingEmail) {
-        userEmail = incomingEmail.toLowerCase();
-        window.userEmail = userEmail;
-      }
-    }
-
-    if (name === 'Student' && localStorage.getItem('username')) {
-      name = localStorage.getItem('username');
-      window.userName = name;
-    }
-
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2000);
-      const res = await fetch('/api/me', { credentials: 'include', signal: controller.signal });
-      clearTimeout(timeoutId);
-      if(res.ok) {
-        const data = await res.json();
-        if (data && data.user) {
-          name = data.user.displayName || data.user.name || name;
-          window.userName = name;
-          userEmail = (data.user.email || userEmail || '').toLowerCase().trim();
-          window.userEmail = userEmail;
-          localStorage.setItem('username', name);
-
-          // ONLY gokuleshkumar878@gmail.com is paid, all other accounts are unpaid
-          if (userEmail === 'gokuleshkumar878@gmail.com') {
-            isPaid = true;
-            enrolledCourseName = data.user.course || 'frontend'; 
-            localStorage.setItem('isPaidUser', 'true');
-          } else {
-            isPaid = false;
-            localStorage.removeItem('isPaidUser');
+      } else {
+        const modal = document.getElementById('premium-modal');
+        const title = modal.querySelector('h3');
+        const desc = modal.querySelector('p');
+        if (title) title.textContent = 'Quiz Arena - Paid Student Feature';
+        if (desc) desc.textContent = 'The Quiz Section contains all 12 course quizzes and 11 core programming question topics with real-time scoring and solutions. Enroll in any course to unlock full access!';
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+          if (modal.children[1]) {
+            modal.children[1].classList.remove('scale-95');
+            modal.children[1].classList.add('scale-100');
           }
+        }, 10);
+      }
+    }
+
+    function togglePaidSimulation() {
+      const current = localStorage.getItem('isPaidUser') === 'true';
+      const next = !current;
+      localStorage.setItem('isPaidUser', next ? 'true' : 'false');
+      alert(`Simulation switched: You are now viewing as ${next ? 'PAID STUDENT (Quiz Arena & Courses Unlocked)' : 'FREE USER (Storefront View)'}`);
+      initializeDashboard();
+    }
+
+    async function initializeDashboard() {
+      let name = 'Student';
+      let isPaid = false;
+      let enrolledCourseName = null;
+      let userEmail = '';
+
+      // Check if user came from email link or login redirect with user parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('user') || urlParams.has('name')) {
+        const incomingUser = decodeURIComponent(urlParams.get('user') || urlParams.get('name') || '').trim();
+        if (incomingUser && incomingUser.toLowerCase() !== 'student') {
+          localStorage.setItem('username', incomingUser);
+          name = incomingUser;
+          window.userName = incomingUser;
         }
       }
-    } catch (err) {
-      if(localStorage.getItem('username')) {
+      if (urlParams.has('email')) {
+        const incomingEmail = decodeURIComponent(urlParams.get('email') || '').trim();
+        if (incomingEmail) {
+          userEmail = incomingEmail.toLowerCase();
+          window.userEmail = userEmail;
+        }
+      }
+
+      if (name === 'Student' && localStorage.getItem('username')) {
         name = localStorage.getItem('username');
         window.userName = name;
       }
-    }
 
-    // Only allow simulation if no specific user email is logged in or if email is gokuleshkumar878@gmail.com
-    if (userEmail && userEmail !== 'gokuleshkumar878@gmail.com') {
-      isPaid = false;
-      localStorage.removeItem('isPaidUser');
-    } else if (!userEmail && localStorage.getItem('isPaidUser') === 'true') {
-      isPaid = true;
-      if (!enrolledCourseName) enrolledCourseName = 'frontend';
-    }
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2000);
+        const res = await fetch('/api/me', { credentials: 'include', signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.user) {
+            name = data.user.displayName || data.user.name || name;
+            window.userName = name;
+            userEmail = (data.user.email || userEmail || '').toLowerCase().trim();
+            window.userEmail = userEmail;
+            localStorage.setItem('username', name);
 
-    const cleanName = (name || localStorage.getItem('username') || 'Student').trim();
-    const displayName = cleanName.split(' ')[0] || cleanName; 
-    const navUserEl = document.getElementById('nav-username');
-    if (navUserEl) navUserEl.textContent = displayName;
+            // ONLY gokuleshkumar878@gmail.com is paid, all other accounts are unpaid
+            if (userEmail === 'gokuleshkumar878@gmail.com') {
+              isPaid = true;
+              enrolledCourseName = data.user.course || 'frontend';
+              localStorage.setItem('isPaidUser', 'true');
+            } else {
+              isPaid = false;
+              localStorage.removeItem('isPaidUser');
+            }
+          }
+        }
+      } catch (err) {
+        if (localStorage.getItem('username')) {
+          name = localStorage.getItem('username');
+          window.userName = name;
+        }
+      }
 
-    const dropdownDisplay = document.getElementById('dropdown-user-display');
-    if (dropdownDisplay) dropdownDisplay.textContent = name;
+      // Only allow simulation if no specific user email is logged in or if email is gokuleshkumar878@gmail.com
+      if (userEmail && userEmail !== 'gokuleshkumar878@gmail.com') {
+        isPaid = false;
+        localStorage.removeItem('isPaidUser');
+      } else if (!userEmail && localStorage.getItem('isPaidUser') === 'true') {
+        isPaid = true;
+        if (!enrolledCourseName) enrolledCourseName = 'frontend';
+      }
 
-    const statusBadge = document.getElementById('dropdown-status-badge');
-    if (statusBadge) {
+      const cleanName = (name || localStorage.getItem('username') || 'Student').trim();
+      const displayName = cleanName.split(' ')[0] || cleanName;
+      const navUserEl = document.getElementById('nav-username');
+      if (navUserEl) navUserEl.textContent = displayName;
+
+      const dropdownDisplay = document.getElementById('dropdown-user-display');
+      if (dropdownDisplay) dropdownDisplay.textContent = name;
+
+      const statusBadge = document.getElementById('dropdown-status-badge');
+      if (statusBadge) {
+        if (isPaid) {
+          statusBadge.className = 'inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+          statusBadge.innerHTML = '<i class="fas fa-check-circle"></i> Paid Member (VIP)';
+        } else {
+          statusBadge.className = 'inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600';
+          statusBadge.innerHTML = '<i class="fas fa-user"></i> Free User';
+        }
+      }
+
+      const navInitialEl = document.getElementById('nav-initial');
+      if (navInitialEl && displayName && displayName.length > 0) {
+        navInitialEl.textContent = displayName.charAt(0).toUpperCase();
+      }
+
+      window.isUserPaid = isPaid;
+
       if (isPaid) {
-        statusBadge.className = 'inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
-        statusBadge.innerHTML = '<i class="fas fa-check-circle"></i> Paid Member (VIP)';
+        renderMyLearning(displayName, enrolledCourseName);
       } else {
-        statusBadge.className = 'inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600';
-        statusBadge.innerHTML = '<i class="fas fa-user"></i> Free User';
+        renderStorefront(displayName);
       }
     }
 
-    const navInitialEl = document.getElementById('nav-initial');
-    if (navInitialEl && displayName && displayName.length > 0) {
-      navInitialEl.textContent = displayName.charAt(0).toUpperCase();
+    function handleForumClick() {
+      if (window.isUserPaid || (!window.userEmail && localStorage.getItem('isPaidUser') === 'true')) {
+        const nameParam = window.userName ? encodeURIComponent(window.userName) : 'Student';
+        const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        const targetBase = window.AI_DISCUSS_URL || (isLocal ? 'http://localhost:8001' : 'https://ags-ai-discuss.onrender.com');
+        window.open(`${targetBase}/?autoLogin=true&name=${nameParam}`, "_blank");
+      } else {
+        const modal = document.getElementById('premium-modal');
+        const title = modal.querySelector('h3');
+        const desc = modal.querySelector('p');
+        if (title) title.textContent = 'AI Discuss & Doubt Forum';
+        if (desc) desc.textContent = 'The AI Discuss & Doubt Forum is an exclusive feature for enrolled students. Upgrade your learning journey to unlock 24/7 AI assistance!';
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+          if (modal.children[1]) {
+            modal.children[1].classList.remove('scale-95');
+            modal.children[1].classList.add('scale-100');
+          }
+        }, 10);
+      }
     }
 
-    window.isUserPaid = isPaid;
-
-    if (isPaid) {
-      renderMyLearning(displayName, enrolledCourseName);
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initializeDashboard);
     } else {
-      renderStorefront(displayName);
+      initializeDashboard();
     }
-  }
-
-  function handleForumClick() {
-    if (window.isUserPaid || (!window.userEmail && localStorage.getItem('isPaidUser') === 'true')) {
-      const nameParam = window.userName ? encodeURIComponent(window.userName) : 'Student';
-      const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-      const targetBase = window.AI_DISCUSS_URL || (isLocal ? 'http://localhost:8001' : 'https://ags-ai-discuss.onrender.com');
-      window.open(`${targetBase}/?autoLogin=true&name=${nameParam}`, "_blank");
-    } else {
-      const modal = document.getElementById('premium-modal');
-      const title = modal.querySelector('h3');
-      const desc = modal.querySelector('p');
-      if (title) title.textContent = 'AI Discuss & Doubt Forum';
-      if (desc) desc.textContent = 'The AI Discuss & Doubt Forum is an exclusive feature for enrolled students. Upgrade your learning journey to unlock 24/7 AI assistance!';
-      modal.classList.remove('hidden');
-      setTimeout(() => {
-        if (modal.children[1]) {
-          modal.children[1].classList.remove('scale-95');
-          modal.children[1].classList.add('scale-100');
-        }
-      }, 10);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    window.addEventListener('DOMContentLoaded', initializeDashboard);
-  } else {
-    initializeDashboard();
-  }
-</script>
+  </script>
 
   <!-- Premium Required Modal -->
   <div id="premium-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden">
-    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="document.getElementById('premium-modal').classList.add('hidden')"></div>
-    <div class="bg-white rounded-2xl p-8 max-w-md w-full relative z-10 transform scale-95 transition-transform duration-300 shadow-xl">
-      <button onclick="document.getElementById('premium-modal').classList.add('hidden')" class="absolute top-4 right-4 text-[#B9B7C2] hover:text-[var(--ink)] transition">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+      onclick="document.getElementById('premium-modal').classList.add('hidden')"></div>
+    <div
+      class="bg-white rounded-2xl p-8 max-w-md w-full relative z-10 transform scale-95 transition-transform duration-300 shadow-xl">
+      <button onclick="document.getElementById('premium-modal').classList.add('hidden')"
+        class="absolute top-4 right-4 text-[#B9B7C2] hover:text-[var(--ink)] transition">
         <i class="fas fa-times text-xl"></i>
       </button>
       <div class="w-16 h-16 bg-[var(--purple-pale)] rounded-2xl flex items-center justify-center mx-auto mb-6">
         <i class="fas fa-crown text-3xl text-[var(--purple-deep)]"></i>
       </div>
       <h3 class="font-display text-2xl font-700 text-center text-[var(--ink)] mb-2">Premium Feature</h3>
-      <p class="text-center text-[var(--ink-soft)] mb-8">The AI Discuss & Doubt Forum is an exclusive feature for enrolled students. Upgrade your learning journey to unlock 24/7 AI assistance!</p>
-      <button onclick="document.getElementById('premium-modal').classList.add('hidden'); document.getElementById('storefront-carousel')?.scrollIntoView({behavior: 'smooth', block: 'center'})" class="w-full py-3 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white rounded-lg font-semibold transition">
+      <p class="text-center text-[var(--ink-soft)] mb-8">The AI Discuss & Doubt Forum is an exclusive feature for
+        enrolled students. Upgrade your learning journey to unlock 24/7 AI assistance!</p>
+      <button
+        onclick="document.getElementById('premium-modal').classList.add('hidden'); document.getElementById('storefront-carousel')?.scrollIntoView({behavior: 'smooth', block: 'center'})"
+        class="w-full py-3 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white rounded-lg font-semibold transition">
         Explore Courses
       </button>
     </div>
   </div>
 
   <!-- Gopu Chatbot UI -->
-  <button id="gopu-chatbot-toggle" class="fixed bottom-24 right-6 w-14 h-14 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 z-50">
+  <button id="gopu-chatbot-toggle"
+    class="fixed bottom-24 right-6 w-14 h-14 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 z-50">
     <i class="fa-solid fa-message text-xl"></i>
   </button>
 
-  <div id="gopu-chatbot-container" class="hidden fixed bottom-40 right-6 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl overflow-hidden z-50 flex flex-col border border-[var(--line)]" style="height: 500px; max-height: 75vh;">
+  <div id="gopu-chatbot-container"
+    class="hidden fixed bottom-40 right-6 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl overflow-hidden z-50 flex flex-col border border-[var(--line)]"
+    style="height: 500px; max-height: 75vh;">
     <div class="bg-[var(--purple)] text-white p-4 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center overflow-hidden">
-           <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=ffffff" alt="Gopu" class="w-10 h-10">
+          <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=ffffff" alt="Gopu"
+            class="w-10 h-10">
         </div>
         <div>
           <h3 class="font-display font-700 text-lg leading-tight">Gopu</h3>
@@ -1864,23 +1835,29 @@
         <i class="fa-solid fa-times text-lg"></i>
       </button>
     </div>
-    
+
     <div id="gopu-chatbot-messages" class="flex-1 p-4 overflow-y-auto bg-[var(--paper)] flex flex-col gap-2">
       <div class="flex w-full mb-4 justify-start">
-          <div class="flex items-end gap-2 max-w-[80%]">
-              <div class="w-8 h-8 rounded-full bg-white border border-[var(--line)] flex items-center justify-center shrink-0 mb-1 overflow-hidden">
-                  <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=ffffff" alt="Gopu" class="w-8 h-8">
-              </div>
-              <div class="bg-white text-[var(--ink)] border border-[var(--line)] rounded-2xl rounded-tl-sm px-4 py-2 text-sm shadow-sm">
-                  Hi there! I'm Gopu, your personal assistant at AGS Academys. You can ask me about courses, timings, cohorts, fees, or help!
-              </div>
+        <div class="flex items-end gap-2 max-w-[80%]">
+          <div
+            class="w-8 h-8 rounded-full bg-white border border-[var(--line)] flex items-center justify-center shrink-0 mb-1 overflow-hidden">
+            <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=ffffff" alt="Gopu"
+              class="w-8 h-8">
           </div>
+          <div
+            class="bg-white text-[var(--ink)] border border-[var(--line)] rounded-2xl rounded-tl-sm px-4 py-2 text-sm shadow-sm">
+            Hi there! I'm Gopu, your personal assistant at AGS Academys. You can ask me about courses, timings, cohorts,
+            fees, or help!
+          </div>
+        </div>
       </div>
     </div>
-    
+
     <div class="p-3 bg-white border-t border-[var(--line)] flex gap-2">
-      <input type="text" id="gopu-chatbot-input" placeholder="Type your message..." class="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--purple)]">
-      <button id="gopu-chatbot-send" class="w-10 h-10 rounded-full bg-[var(--purple)] text-white flex items-center justify-center hover:bg-[var(--purple-deep)] transition">
+      <input type="text" id="gopu-chatbot-input" placeholder="Type your message..."
+        class="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--purple)]">
+      <button id="gopu-chatbot-send"
+        class="w-10 h-10 rounded-full bg-[var(--purple)] text-white flex items-center justify-center hover:bg-[var(--purple-deep)] transition">
         <i class="fa-solid fa-paper-plane text-sm"></i>
       </button>
     </div>
@@ -1890,24 +1867,32 @@
   <!-- QUIZ RUNNER INTERACTIVE DIALOG (Native HTML5 <dialog> with closedby="any") -->
   <!-- ==================================================== -->
   <dialog id="quiz-runner-dialog" closedby="any" aria-labelledby="quiz-modal-title">
-    <div class="bg-white rounded-2xl shadow-xl border border-[var(--line)] overflow-hidden flex flex-col max-h-[90vh] w-full">
+    <div
+      class="bg-white rounded-2xl shadow-xl border border-[var(--line)] overflow-hidden flex flex-col max-h-[90vh] w-full">
       <!-- Modal Top Navigation Bar -->
-      <div class="px-4 sm:px-5 py-2.5 bg-[var(--ink)] text-white flex items-center justify-between border-b border-gray-800">
+      <div
+        class="px-4 sm:px-5 py-2.5 bg-[var(--ink)] text-white flex items-center justify-between border-b border-gray-800">
         <div class="flex items-center gap-2.5">
-          <div class="w-7 h-7 rounded-lg bg-purple-600/30 text-purple-400 border border-purple-500/40 flex items-center justify-center text-xs">
+          <div
+            class="w-7 h-7 rounded-lg bg-purple-600/30 text-purple-400 border border-purple-500/40 flex items-center justify-center text-xs">
             <i class="fas fa-brain"></i>
           </div>
           <div>
-            <h3 id="quiz-modal-title" class="font-display font-semibold text-sm sm:text-[15px] leading-tight text-white line-clamp-1">Quiz Arena</h3>
+            <h3 id="quiz-modal-title"
+              class="font-display font-semibold text-sm sm:text-[15px] leading-tight text-white line-clamp-1">Quiz Arena
+            </h3>
             <p id="quiz-question-counter" class="text-[11px] text-purple-300 font-medium">Question 1 of 5</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2.5">
-          <div id="quiz-timer-display" class="font-mono text-xs font-bold text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-0.5 rounded-full">
+          <div id="quiz-timer-display"
+            class="font-mono text-xs font-bold text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-0.5 rounded-full">
             10:00
           </div>
-          <button onclick="window.AGS_QUIZ_ENGINE.exitQuiz()" class="text-gray-400 hover:text-white transition w-7 h-7 rounded-lg flex items-center justify-center hover:bg-white/10" title="Exit Quiz">
+          <button onclick="window.AGS_QUIZ_ENGINE.exitQuiz()"
+            class="text-gray-400 hover:text-white transition w-7 h-7 rounded-lg flex items-center justify-center hover:bg-white/10"
+            title="Exit Quiz">
             <i class="fas fa-times text-sm"></i>
           </button>
         </div>
@@ -1915,11 +1900,14 @@
 
       <!-- Linear Progress Bar -->
       <div class="w-full bg-gray-100 h-1 overflow-hidden">
-        <div id="quiz-progress-bar" class="bg-gradient-to-r from-[var(--purple)] to-indigo-500 h-full transition-all duration-300" style="width: 20%;"></div>
+        <div id="quiz-progress-bar"
+          class="bg-gradient-to-r from-[var(--purple)] to-indigo-500 h-full transition-all duration-300"
+          style="width: 20%;"></div>
       </div>
 
       <!-- Question Palette / Jump Numbers -->
-      <div class="px-4 sm:px-5 py-1.5 bg-gray-50 border-b border-gray-200/80 flex items-center justify-between gap-2 overflow-x-auto">
+      <div
+        class="px-4 sm:px-5 py-1.5 bg-gray-50 border-b border-gray-200/80 flex items-center justify-between gap-2 overflow-x-auto">
         <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider shrink-0 mr-1">Questions:</span>
         <div id="quiz-palette-container" class="flex items-center gap-1 overflow-x-auto py-0.5"></div>
       </div>
@@ -1931,32 +1919,37 @@
 
       <!-- Footer Action Bar -->
       <div class="px-4 sm:px-5 py-2.5 bg-white border-t border-[var(--line)] flex items-center justify-between gap-2.5">
-        <button id="quiz-btn-prev" onclick="window.AGS_QUIZ_ENGINE.prevQuestion()" class="px-3.5 py-1.5 rounded-lg border border-gray-300 hover:bg-gray-50 text-[var(--ink)] font-semibold text-xs transition flex items-center gap-1.5">
+        <button id="quiz-btn-prev" onclick="window.AGS_QUIZ_ENGINE.prevQuestion()"
+          class="px-3.5 py-1.5 rounded-lg border border-gray-300 hover:bg-gray-50 text-[var(--ink)] font-semibold text-xs transition flex items-center gap-1.5">
           <i class="fas fa-chevron-left text-[10px]"></i> Previous
         </button>
 
         <div class="flex items-center gap-2">
-          <button id="quiz-btn-next" onclick="window.AGS_QUIZ_ENGINE.nextQuestion()" class="px-4 py-1.5 rounded-lg bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white font-semibold text-xs shadow-xs transition flex items-center gap-1.5">
+          <button id="quiz-btn-next" onclick="window.AGS_QUIZ_ENGINE.nextQuestion()"
+            class="px-4 py-1.5 rounded-lg bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white font-semibold text-xs shadow-xs transition flex items-center gap-1.5">
             Next <i class="fas fa-chevron-right text-[10px]"></i>
           </button>
-          <button id="quiz-btn-submit" onclick="window.AGS_QUIZ_ENGINE.submitQuiz(false)" class="hidden px-5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5">
+          <button id="quiz-btn-submit" onclick="window.AGS_QUIZ_ENGINE.submitQuiz(false)"
+            class="hidden px-5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5">
             <i class="fas fa-check-circle text-xs"></i> Submit Quiz
           </button>
         </div>
       </div>
     </div>
   </dialog>
- 
+
   <!-- ==================================================== -->
   <!-- 2-MINUTE COURSE DEMO INTRO VIDEO MODAL DIALOG -->
   <!-- ==================================================== -->
   <dialog id="course-demo-dialog" closedby="any" aria-labelledby="demo-modal-title">
-    <div class="bg-[#100C1A] text-white rounded-2xl shadow-2xl border border-purple-800/40 overflow-hidden flex flex-col max-h-[92vh] w-full relative">
-      
+    <div
+      class="bg-[#100C1A] text-white rounded-2xl shadow-2xl border border-purple-800/40 overflow-hidden flex flex-col max-h-[92vh] w-full relative">
+
       <!-- Top Header Bar -->
       <div class="px-4 sm:px-6 py-3 bg-[#1A1429] border-b border-purple-900/40 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center shrink-0 shadow-md">
+          <div
+            class="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center shrink-0 shadow-md">
             <i class="fas fa-play text-white text-xs ml-0.5"></i>
           </div>
           <div class="min-w-0">
@@ -1967,38 +1960,48 @@
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
-          <div id="demo-time-counter" class="font-mono text-xs font-bold text-purple-300 bg-purple-950/80 border border-purple-700/50 px-2.5 py-1 rounded-lg">
+          <div id="demo-time-counter"
+            class="font-mono text-xs font-bold text-purple-300 bg-purple-950/80 border border-purple-700/50 px-2.5 py-1 rounded-lg">
             00:00 / 02:00
           </div>
-          <button onclick="closeCourseDemoModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white transition flex items-center justify-center" title="Close Preview">
+          <button onclick="closeCourseDemoModal()"
+            class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white transition flex items-center justify-center"
+            title="Close Preview">
             <i class="fas fa-times text-sm"></i>
           </button>
         </div>
       </div>
 
       <!-- Video & Audio Display Container -->
-      <div id="demo-video-stage" class="relative bg-[#0A0713] w-full aspect-video max-h-[52vh] flex items-center justify-center overflow-hidden select-none">
+      <div id="demo-video-stage"
+        class="relative bg-[#0A0713] w-full aspect-video max-h-[52vh] flex items-center justify-center overflow-hidden select-none">
         <!-- 60FPS Video Canvas -->
         <canvas id="course-demo-canvas" width="960" height="540" class="w-full h-full object-contain"></canvas>
 
         <!-- Big Center Play/Replay Overlay Button -->
-        <button id="demo-center-play-btn" onclick="toggleDemoPlayback()" class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-500 text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 z-10 border-2 border-white/60">
+        <button id="demo-center-play-btn" onclick="toggleDemoPlayback()"
+          class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-500 text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 z-10 border-2 border-white/60">
           <i id="demo-center-play-icon" class="fas fa-play text-xl ml-1"></i>
         </button>
 
         <!-- Video & Audio Controls Bar -->
-        <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col gap-1.5 z-10">
+        <div
+          class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col gap-1.5 z-10">
           <!-- Scrubber Progress Bar -->
-          <div class="relative w-full h-1.5 bg-white/20 hover:h-2 rounded-full cursor-pointer transition-all" onclick="handleScrubberClick(event)">
-            <div id="demo-scrubber-fill" class="h-full bg-gradient-to-r from-purple-500 to-amber-400 rounded-full transition-all" style="width: 0%;"></div>
+          <div class="relative w-full h-1.5 bg-white/20 hover:h-2 rounded-full cursor-pointer transition-all"
+            onclick="handleScrubberClick(event)">
+            <div id="demo-scrubber-fill"
+              class="h-full bg-gradient-to-r from-purple-500 to-amber-400 rounded-full transition-all"
+              style="width: 0%;"></div>
           </div>
-          
+
           <div class="flex items-center justify-between text-white text-xs pt-1">
             <div class="flex items-center gap-3">
               <button onclick="toggleDemoPlayback()" class="text-white hover:text-purple-300 transition">
                 <i id="demo-ctrl-play-icon" class="fas fa-play"></i>
               </button>
-              <button onclick="toggleDemoMute()" class="text-white hover:text-purple-300 transition flex items-center gap-1">
+              <button onclick="toggleDemoMute()"
+                class="text-white hover:text-purple-300 transition flex items-center gap-1">
                 <i id="demo-ctrl-volume-icon" class="fas fa-volume-high"></i>
               </button>
               <span id="demo-ctrl-time" class="font-mono text-[11px] text-purple-200">00:00 / 02:00</span>
@@ -2010,16 +2013,20 @@
         <audio id="course-demo-voice" src="./videos/narrator_default.mp3" preload="auto"></audio>
 
         <!-- End Screen Completion Overlay -->
-        <div id="demo-end-overlay" class="hidden absolute inset-0 bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white text-3xl shadow-xl mb-3 animate-bounce">
+        <div id="demo-end-overlay"
+          class="hidden absolute inset-0 bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20">
+          <div
+            class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white text-3xl shadow-xl mb-3 animate-bounce">
             <i class="fas fa-graduation-cap"></i>
           </div>
           <h4 class="font-display font-bold text-xl text-white mb-2">Ready to Master This Course?</h4>
           <div class="flex items-center gap-3">
-            <button onclick="replayDemoVideo()" class="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs rounded-xl transition flex items-center gap-1.5">
+            <button onclick="replayDemoVideo()"
+              class="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs rounded-xl transition flex items-center gap-1.5">
               <i class="fas fa-redo text-xs"></i> Replay Audio
             </button>
-            <a id="demo-end-enroll-btn" href="#" class="px-7 py-2.5 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-purple-950 font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5">
+            <a id="demo-end-enroll-btn" href="#"
+              class="px-7 py-2.5 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-purple-950 font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5">
               Enroll in Full Course <i class="fas fa-arrow-right text-xs"></i>
             </a>
           </div>
@@ -2034,7 +2041,8 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-3 shrink-0 sm:self-center border-t sm:border-t-0 border-purple-900/40 pt-3 sm:pt-0">
+        <div
+          class="flex items-center gap-3 shrink-0 sm:self-center border-t sm:border-t-0 border-purple-900/40 pt-3 sm:pt-0">
           <div class="text-right">
             <div class="flex items-baseline gap-1.5 justify-end">
               <span id="demo-modal-price" class="font-display font-black text-xl text-white">₹4,999</span>
@@ -2042,7 +2050,8 @@
             </div>
             <p class="text-[10px] text-emerald-400 font-semibold">Special Offer</p>
           </div>
-          <a id="demo-modal-enroll-btn" href="#" class="px-6 py-2.5 bg-gradient-to-r from-[var(--purple)] to-purple-600 hover:from-[var(--purple-deep)] hover:to-purple-700 text-white font-bold text-sm rounded-xl shadow-lg transition flex items-center gap-1.5">
+          <a id="demo-modal-enroll-btn" href="#"
+            class="px-6 py-2.5 bg-gradient-to-r from-[var(--purple)] to-purple-600 hover:from-[var(--purple-deep)] hover:to-purple-700 text-white font-bold text-sm rounded-xl shadow-lg transition flex items-center gap-1.5">
             Enroll Now <i class="fas fa-arrow-right text-xs"></i>
           </a>
         </div>
@@ -2055,5 +2064,5 @@
   <script src="course-animated-video.js"></script>
   <script src="gopu-chatbot.js"></script>
 </body>
-</html>
 
+</html>
