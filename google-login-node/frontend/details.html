@@ -692,6 +692,111 @@
     </div>
   </section>
 
+  <!-- Placement & Recruitment Drives Collage -->
+  <section id="placement-collage" class="py-12 sm:py-16 bg-[#f8fafc] border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800 uppercase tracking-wider mb-2 border border-purple-200">
+          <i class="fas fa-camera text-[10px]"></i> Real Campus Drives &amp; Results
+        </span>
+        <h2 class="font-display font-800 text-2xl sm:text-3xl text-slate-900 tracking-tight">
+          Inside Our Placement Drives &amp; Selected Students
+        </h2>
+        <p class="text-slate-600 text-xs sm:text-sm mt-1.5">
+          Glimpses from AGS Academys recruiter visits, expert talk sessions, and students selected in campus placements. Click any photo to view full size.
+        </p>
+      </div>
+
+      <!-- Styled 2x2 Photo Collage Frame -->
+      <div class="bg-white p-3 sm:p-4 rounded-3xl border border-slate-200 shadow-lg">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+
+          <!-- Photo 1: Honeywell Drive Banner -->
+          <button type="button" onclick="openCollageLightbox('placement_collage/honeywell_drive_2025.jpg', 'AGS Academys Training & Placement Cell — Honeywell Drive (25.07.2025)')"
+            class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/11] text-left focus:outline-none focus:ring-2 focus:ring-purple-500">
+            <img src="placement_collage/honeywell_drive_2025.jpg" alt="AGS Academys Training and Placement Cell organizes Honeywell drive on 25.07.2025"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-3 sm:p-4">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1">Campus Drive</span>
+              <p class="text-white text-xs sm:text-sm font-bold leading-snug">Honeywell Expert Team Welcome &bull; 25.07.2025</p>
+            </div>
+          </button>
+
+          <!-- Photo 2: Infosys Selected Students Poster -->
+          <button type="button" onclick="openCollageLightbox('placement_collage/selected_students_2026.jpg', 'Congratulations to 2026 Batch Students Selected in Campus Placement at Infosys (17.11.2026)')"
+            class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/11] text-left focus:outline-none focus:ring-2 focus:ring-purple-500">
+            <img src="placement_collage/selected_students_2026.jpg" alt="Congratulations to 2026 batch students selected in campus placement in Infosys"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-3 sm:p-4">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1">Selected Students</span>
+              <p class="text-white text-xs sm:text-sm font-bold leading-snug">2026 Batch Campus Selections &bull; Infosys</p>
+            </div>
+          </button>
+
+          <!-- Photo 3: Live Session Address -->
+          <button type="button" onclick="openCollageLightbox('placement_collage/placement_session_talk.jpg', 'Placement Cell Faculty & Expert Panel Addressing Students')"
+            class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/11] text-left focus:outline-none focus:ring-2 focus:ring-purple-500">
+            <img src="placement_collage/placement_session_talk.jpg" alt="Placement session speaker addressing students with expert panel"
+              class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-3 sm:p-4">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-purple-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1">Orientation</span>
+              <p class="text-white text-xs sm:text-sm font-bold leading-snug">Expert Panel &amp; Placement Cell Guidance</p>
+            </div>
+          </button>
+
+          <!-- Photo 4: Recruiter Pre-Placement Talk -->
+          <button type="button" onclick="openCollageLightbox('placement_collage/recruiter_presentation.jpg', 'Pre-Placement Presentation & Live Recruiter Interaction')"
+            class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/11] text-left focus:outline-none focus:ring-2 focus:ring-purple-500">
+            <img src="placement_collage/recruiter_presentation.jpg" alt="Pre-placement presentation with recruiting team panel"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-3 sm:p-4">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-sky-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1">Live Drive</span>
+              <p class="text-white text-xs sm:text-sm font-bold leading-snug">Pre-Placement Talk &amp; Company Briefing</p>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Lightbox Modal for Collage Photos -->
+  <div id="collageLightbox" class="fixed inset-0 z-[10060] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Placement photo preview">
+    <div class="relative max-w-4xl w-full">
+      <button type="button" id="closeCollageLightbox" aria-label="Close photo preview"
+        class="absolute -top-11 right-0 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/30 text-white text-xs font-bold border border-white/20 transition">
+        Close &times;
+      </button>
+      <img id="collageLightboxImg" src="" alt="" class="w-full max-h-[78vh] object-contain rounded-2xl shadow-2xl border border-white/15 bg-slate-900" />
+      <p id="collageLightboxCaption" class="text-center text-slate-200 text-xs sm:text-sm mt-3 font-medium"></p>
+    </div>
+  </div>
+  <script>
+    (function initCollageLightbox() {
+      const box = document.getElementById('collageLightbox');
+      const img = document.getElementById('collageLightboxImg');
+      const cap = document.getElementById('collageLightboxCaption');
+      const closeBtn = document.getElementById('closeCollageLightbox');
+      if (!box || !img) return;
+      window.openCollageLightbox = function (src, caption) {
+        img.src = src;
+        img.alt = caption || '';
+        if (cap) cap.textContent = caption || '';
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+      };
+      function close() {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      box.addEventListener('click', (e) => { if (e.target === box) close(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    })();
+  </script>
+
   <!-- Transparent All-Inclusive Pricing & Enrollment -->
   <section class="py-12 sm:py-16 bg-[#0f172a] text-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
