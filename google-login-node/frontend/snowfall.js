@@ -285,24 +285,11 @@
       document.body.appendChild(controlsWrap);
     }
 
-    let toggleBtn = document.getElementById('snowToggleBtn');
-    let toggleLabel = document.getElementById('snowToggleLabel');
-    if (!toggleBtn) {
-      toggleBtn = document.createElement('button');
-      toggleBtn.id = 'snowToggleBtn';
-      toggleBtn.type = 'button';
-      const iconSpan = document.createElement('span');
-      iconSpan.setAttribute('aria-hidden', 'true');
-      iconSpan.innerHTML = '&#10052;';
-      toggleLabel = document.createElement('span');
-      toggleLabel.id = 'snowToggleLabel';
-      toggleLabel.textContent = 'Pause snow';
-      toggleBtn.appendChild(iconSpan);
-      toggleBtn.appendChild(toggleLabel);
-      controlsWrap.appendChild(toggleBtn);
-    } else if (!toggleLabel) {
-      toggleLabel = toggleBtn;
-    }
+    // Remove any legacy Pause snow button if present
+    const existingSnowBtn = document.getElementById('snowToggleBtn');
+    if (existingSnowBtn) existingSnowBtn.remove();
+    const toggleBtn = null;
+    const toggleLabel = null;
 
     // Add White/Dark toggle button on all pages that don't already have [data-theme-toggle] in navbar
     const hasNavbarThemeBtn = document.querySelector('[data-theme-toggle]');
