@@ -488,11 +488,8 @@
         accepted.push(el);
         if (!cardStateMap.has(el)) {
           const colsCount = Math.max(8, Math.ceil(rect.width / CARD_COL_WIDTH));
+          // Start empty (0) so snow forms SLOWLY instead of appearing full by default
           const cols = new Float32Array(colsCount);
-          for (let c = 0; c < colsCount; c++) {
-            const edgeFade = Math.min(1, Math.min(c + 1, colsCount - c) / 2.2);
-            cols[c] = (0.78 + Math.random() * 0.22) * edgeFade;
-          }
           cardStateMap.set(el, {
             cols,
             lastWidth: rect.width,
@@ -513,7 +510,7 @@
             const oldIdx = Math.min(state.cols.length - 1, Math.floor((c / needed) * state.cols.length));
             cols[c] = state.cols[oldIdx];
           } else {
-            cols[c] = 0.85;
+            cols[c] = 0;
           }
         }
         state = { cols, lastWidth: widthPx, regrowSeed: state ? state.regrowSeed : Math.random() * 10 };
@@ -686,30 +683,48 @@
       ctx.restore();
     }
 
+    function getStickyTopLimit() {
+      let limit = 0;
+      const header = document.querySelector('header');
+      if (header) {
+        const hr = header.getBoundingClientRect();
+        if (hr.bottom > 0 && hr.top <= 4) limit = Math.max(limit, hr.bottom);
+      }
+      const stickyBar = document.querySelector('.sticky.z-40');
+      if (stickyBar) {
+        const sr = stickyBar.getBoundingClientRect();
+        if (sr.bottom > 0 && sr.top <= limit + 8) limit = Math.max(limit, sr.bottom);
+      }
+      return limit + 6;
+    }
+
     function drawCardSnowCaps(darkTheme) {
-      // Hide card snow caps if the 3s Christmas splash is still visible
+      // Hide card snow caps if the Christmas splash poster is still visible
       const splash = document.getElementById('christmasSplash');
       if (splash && !splash.classList.contains('is-hidden') && splash.style.display !== 'none') {
         return;
       }
+
+      const stickyLimit = getStickyTopLimit();
 
       for (let i = 0; i < trackedCards.length; i++) {
         const el = trackedCards[i];
         if (!el.isConnected) continue;
         const rect = el.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > height || rect.width < 120) continue;
-        // Skip cards scrolled beneath sticky top bar
-        if (rect.top < 64) continue;
+        // Skip cards scrolled beneath sticky navbar or category strip
+        if (rect.top < stickyLimit) continue;
 
         const state = ensureCardCols(el, rect.width);
         const cols = state.cols;
         const colW = rect.width / cols.length;
 
-        // Slowly regrow snow on card tops when snowfall is active
+        // Slowly form snow on card tops over time (organic gentle accumulation)
         for (let c = 0; c < cols.length; c++) {
           const edgeFade = Math.min(1, Math.min(c + 1, cols.length - c) / 2.2);
           if (cols[c] < edgeFade) {
-            cols[c] = Math.min(edgeFade, cols[c] + 0.00055);
+            const organicWave = 0.55 + 0.45 * Math.sin(c * 0.7 + state.regrowSeed);
+            cols[c] = Math.min(edgeFade, cols[c] + 0.00038 * organicWave);
           }
         }
 
