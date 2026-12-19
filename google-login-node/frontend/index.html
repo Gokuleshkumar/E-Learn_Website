@@ -708,10 +708,8 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.14), transparent 40%),
-        radial-gradient(circle at 80% 15%, rgba(220, 38, 38, 0.22), transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.2), transparent 45%),
-        linear-gradient(180deg, #050b1f 0%, #0d1b3d 55%, #162447 100%);
+        linear-gradient(180deg, rgba(5, 11, 31, 0.35) 0%, rgba(5, 11, 31, 0.55) 100%),
+        url('christmas_scenes/poster_bg.jpg') center/cover no-repeat;
       overflow: hidden;
       padding: 1rem;
       opacity: 1;
@@ -881,85 +879,98 @@
       position: relative;
       border-radius: 1.75rem;
       overflow: hidden;
+      background: #050b1f;
+      border: 2px solid rgba(253, 224, 71, 0.55);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 60px rgba(250, 204, 21, 0.12);
+    }
+    .xmas-cinema-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #050b1f;
+    }
+    .xmas-cinema-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.0);
+      transition: opacity 0.95s ease-in-out, transform 4.5s ease-out;
+      will-change: opacity, transform;
+    }
+    .xmas-cinema-slide.is-active {
+      opacity: 1;
+      z-index: 1;
+    }
+    .xmas-cinema-slide[data-scene="1"].is-active {
+      transform: scale(1.08) translateX(1.2%);
+    }
+    .xmas-cinema-slide[data-scene="2"].is-active {
+      transform: scale(1.07) translateX(-1%);
+    }
+    .xmas-cinema-slide[data-scene="3"].is-active {
+      transform: scale(1.05);
+    }
+    .xmas-cinema-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
       background:
-        radial-gradient(circle at 82% 18%, rgba(254, 240, 138, 0.22), transparent 32%),
-        radial-gradient(circle at 18% 22%, rgba(220, 38, 38, 0.16), transparent 36%),
-        linear-gradient(180deg, #061028 0%, #0f2046 60%, #1b3660 100%);
-      border: 2px solid rgba(253, 224, 71, 0.45);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        linear-gradient(180deg, rgba(5, 11, 31, 0.52) 0%, rgba(5, 11, 31, 0) 24%, rgba(5, 11, 31, 0) 64%, rgba(5, 11, 31, 0.88) 100%);
     }
-    .xmas-sleigh-arrival {
-      transform: translateX(-260px);
-      opacity: 0;
-      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    .xmas-cinema-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 4;
+      padding: 1rem 1.25rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
     }
-    #christmas-gifts.phase-arrive .xmas-sleigh-arrival,
-    #christmas-gifts.phase-handover .xmas-sleigh-arrival,
-    #christmas-gifts.phase-open .xmas-sleigh-arrival {
-      transform: translateX(0);
-      opacity: 1;
+    .xmas-chapter-dot {
+      height: 5px;
+      flex: 1;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      cursor: pointer;
+      border: none;
+      padding: 0;
     }
-    .xmas-santa-arm {
-      transform-origin: 36px 46px;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    .xmas-chapter-dot-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fde047, #f59e0b);
+      border-radius: 9999px;
     }
-    #christmas-gifts.phase-handover .xmas-santa-arm,
-    #christmas-gifts.phase-open .xmas-santa-arm {
-      transform: rotate(-16deg) translateX(6px);
+    .xmas-chapter-dot.is-done .xmas-chapter-dot-fill {
+      width: 100% !important;
+      transition: none;
     }
-    .xmas-santa-gift-1 {
-      opacity: 0;
-      transform: translate(0, 0) scale(0.7);
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    .xmas-chapter-dot.is-playing .xmas-chapter-dot-fill {
+      width: 100%;
+      transition: width 3.2s linear;
     }
-    #christmas-gifts.phase-handover .xmas-santa-gift-1 {
-      opacity: 1;
-      transform: translate(118px, 14px) scale(1);
+    .xmas-sparkle-float {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fef08a 0%, rgba(253, 224, 71, 0) 70%);
+      pointer-events: none;
+      z-index: 3;
+      animation: cinemaSparkle 3.2s ease-in-out infinite;
     }
-    #christmas-gifts.phase-open .xmas-santa-gift-1 {
-      opacity: 1;
-      transform: translate(128px, 24px) scale(1.06);
-    }
-    .xmas-santa-gift-2 {
-      opacity: 0;
-      transform: translate(0, 0) scale(0.7);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.5s ease 0.12s;
-    }
-    #christmas-gifts.phase-handover .xmas-santa-gift-2 {
-      opacity: 1;
-      transform: translate(236px, 10px) scale(1);
-    }
-    #christmas-gifts.phase-open .xmas-santa-gift-2 {
-      opacity: 1;
-      transform: translate(246px, 20px) scale(1.06);
-    }
-    .xmas-gift-lid-anim {
-      transform-origin: left bottom;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #christmas-gifts.phase-open .xmas-gift-lid-anim {
-      transform: translateY(-20px) rotate(-32deg);
-    }
-    .xmas-people-cheer {
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #christmas-gifts.phase-open .xmas-people-cheer {
-      animation: peopleJoy 0.85s ease-in-out 2;
-    }
-    @keyframes peopleJoy {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
-    }
-    .xmas-speech {
-      opacity: 0;
-      transform: translateY(10px) scale(0.92);
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #christmas-gifts.phase-arrive .xmas-speech,
-    #christmas-gifts.phase-handover .xmas-speech,
-    #christmas-gifts.phase-open .xmas-speech {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+    @keyframes cinemaSparkle {
+      0%, 100% { opacity: 0.15; transform: translateY(0) scale(0.8); }
+      50% { opacity: 0.95; transform: translateY(-18px) scale(1.35); }
     }
     .xmas-offer-reveal {
       opacity: 0;
@@ -967,19 +978,13 @@
       max-height: 0;
       overflow: hidden;
       pointer-events: none;
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.75s ease;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.8s ease;
     }
     #christmas-gifts.phase-open .xmas-offer-reveal {
       opacity: 1;
       transform: translateY(0) scale(1);
-      max-height: 900px;
+      max-height: 920px;
       pointer-events: auto;
-    }
-    .xmas-story-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #ef4444, #fde047, #10b981);
-      transition: width 0.6s linear;
     }
 
     /* ================= GIFT REVEAL MODAL ================= */
@@ -1023,59 +1028,9 @@
 
 <body class="flex flex-col min-h-screen">
 
-  <!-- ================= 3-SECOND CHRISTMAS SPLASH POSTER ================= -->
+  <!-- ================= CHRISTMAS SPECIAL POSTER (No Auto-Timer) ================= -->
   <div id="christmasSplash" role="dialog" aria-modal="true" aria-label="AGS Academys Christmas Special Poster">
     <div class="splash-stars"></div>
-
-    <!-- Left Animated Christmas Tree -->
-    <svg class="splash-tree splash-tree-left" viewBox="0 0 220 300" fill="none" aria-hidden="true">
-      <rect x="92" y="242" width="36" height="46" rx="4" fill="#6B3F1D" />
-      <polygon points="110,26 52,118 168,118" fill="#15803D" />
-      <polygon points="110,74 36,184 184,184" fill="#166534" />
-      <polygon points="110,130 18,248 202,248" fill="#14532D" />
-      <!-- Snow on branches -->
-      <path d="M110 26 L88 60 Q98 66 110 56 Q122 66 132 60 Z" fill="#F8FAFC" opacity="0.92" />
-      <path d="M52 118 Q82 128 110 118 Q138 128 168 118 L158 106 Q110 118 62 106 Z" fill="#F8FAFC" opacity="0.82" />
-      <path d="M36 184 Q74 196 110 184 Q146 196 184 184 L172 170 Q110 184 48 170 Z" fill="#F8FAFC" opacity="0.78" />
-      <!-- Star Topper -->
-      <polygon points="110,2 116,18 133,18 119,28 124,44 110,34 96,44 101,28 87,18 104,18" fill="#FDE047" />
-      <!-- Ornaments -->
-      <circle cx="96" cy="96" r="7" fill="#EF4444" class="splash-light-blink" />
-      <circle cx="128" cy="102" r="6" fill="#FACC15" class="splash-light-blink-alt" />
-      <circle cx="80" cy="158" r="7.5" fill="#38BDF8" class="splash-light-blink-alt" />
-      <circle cx="114" cy="148" r="7" fill="#FACC15" class="splash-light-blink" />
-      <circle cx="146" cy="166" r="7.5" fill="#EF4444" class="splash-light-blink" />
-      <circle cx="64" cy="222" r="8" fill="#FACC15" class="splash-light-blink" />
-      <circle cx="102" cy="216" r="8" fill="#EC4899" class="splash-light-blink-alt" />
-      <circle cx="138" cy="228" r="7.5" fill="#38BDF8" class="splash-light-blink" />
-      <circle cx="164" cy="216" r="7" fill="#EF4444" class="splash-light-blink-alt" />
-    </svg>
-
-    <!-- Right Animated Christmas Tree -->
-    <svg class="splash-tree splash-tree-right" viewBox="0 0 220 300" fill="none" aria-hidden="true">
-      <rect x="92" y="242" width="36" height="46" rx="4" fill="#6B3F1D" />
-      <polygon points="110,26 52,118 168,118" fill="#15803D" />
-      <polygon points="110,74 36,184 184,184" fill="#166534" />
-      <polygon points="110,130 18,248 202,248" fill="#14532D" />
-      <!-- Snow on branches -->
-      <path d="M110 26 L88 60 Q98 66 110 56 Q122 66 132 60 Z" fill="#F8FAFC" opacity="0.92" />
-      <path d="M52 118 Q82 128 110 118 Q138 128 168 118 L158 106 Q110 118 62 106 Z" fill="#F8FAFC" opacity="0.82" />
-      <path d="M36 184 Q74 196 110 184 Q146 196 184 184 L172 170 Q110 184 48 170 Z" fill="#F8FAFC" opacity="0.78" />
-      <!-- Star Topper -->
-      <polygon points="110,2 116,18 133,18 119,28 124,44 110,34 96,44 101,28 87,18 104,18" fill="#FDE047" />
-      <!-- Ornaments -->
-      <circle cx="102" cy="94" r="6.5" fill="#FACC15" class="splash-light-blink-alt" />
-      <circle cx="128" cy="104" r="7" fill="#EF4444" class="splash-light-blink" />
-      <circle cx="76" cy="162" r="7.5" fill="#EF4444" class="splash-light-blink" />
-      <circle cx="118" cy="152" r="7" fill="#38BDF8" class="splash-light-blink-alt" />
-      <circle cx="148" cy="168" r="7" fill="#FACC15" class="splash-light-blink" />
-      <circle cx="62" cy="224" r="8" fill="#38BDF8" class="splash-light-blink-alt" />
-      <circle cx="104" cy="218" r="8" fill="#FACC15" class="splash-light-blink" />
-      <circle cx="142" cy="224" r="7.5" fill="#EF4444" class="splash-light-blink-alt" />
-      <circle cx="166" cy="218" r="7" fill="#EC4899" class="splash-light-blink" />
-    </svg>
-
-    <div class="splash-snow-ground"></div>
 
     <!-- Attractive Christmas Special Poster Card -->
     <div class="splash-poster">
@@ -1693,216 +1648,61 @@
           </p>
         </div>
 
-        <!-- AUTO-PLAYING ANIMATED STORY VIDEO STAGE -->
+        <!-- CINEMATIC AUTO-PLAYING CHRISTMAS MOVIE STAGE -->
         <div class="xmas-story-frame max-w-5xl mx-auto">
-          <!-- Stage Confetti Layer -->
-          <div id="stageConfettiLayer" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+          <div class="xmas-cinema-viewport">
+            <!-- Scene 1: Santa Arrives with White Horse & Sleigh -->
+            <img src="christmas_scenes/scene1_santa_arrival.jpg" data-scene="1" alt="Christmas Uncle arriving by white horse sleigh toward smiling students" class="xmas-cinema-slide is-active" />
+            <!-- Scene 2: Santa Personally Handing Gifts to School & College Students -->
+            <img src="christmas_scenes/scene2_santa_giving_gifts.jpg" data-scene="2" alt="Christmas Uncle handing glowing emerald and crimson gifts to students" class="xmas-cinema-slide" />
+            <!-- Scene 3: Students Joyfully Opening Glowing Gifts (Final Stay Frame!) -->
+            <img src="christmas_scenes/scene3_gifts_opened.jpg" data-scene="3" alt="School student and college student opening glowing Christmas gifts with Santa smiling" class="xmas-cinema-slide" />
 
-          <!-- Top Video Status Bar -->
-          <div class="relative z-10 flex items-center justify-between px-4 sm:px-6 pt-4 pb-2">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/45 border border-white/15 backdrop-blur-sm text-xs font-bold text-yellow-200">
-              <span id="storyStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="storyStatusText">Christmas Story</span>
+            <!-- Soft Cinema Vignette -->
+            <div class="xmas-cinema-vignette"></div>
+
+            <!-- Floating Golden Sparkles -->
+            <span class="xmas-sparkle-float" style="left:16%;top:32%;animation-delay:0s"></span>
+            <span class="xmas-sparkle-float" style="left:32%;top:58%;animation-delay:0.8s"></span>
+            <span class="xmas-sparkle-float" style="left:52%;top:42%;animation-delay:1.4s"></span>
+            <span class="xmas-sparkle-float" style="left:68%;top:28%;animation-delay:0.4s"></span>
+            <span class="xmas-sparkle-float" style="left:82%;top:52%;animation-delay:1.9s"></span>
+
+            <!-- Stage Confetti Burst Layer -->
+            <div id="stageConfettiLayer" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+            <!-- Top Video Player HUD -->
+            <div class="absolute top-0 left-0 right-0 z-10 flex items-center justify-between p-3.5 sm:p-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/55 border border-white/20 backdrop-blur-md text-xs font-bold text-yellow-200 shadow-lg">
+                <span id="storyStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="storyStatusText">Scene 1 / 3 &bull; Playing</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="replayStoryBtn"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/55 hover:bg-black/80 border border-white/25 backdrop-blur-md text-xs font-bold text-white shadow-lg transition">
+                  &#8635; Replay Story
+                </button>
+              </div>
             </div>
-            <button type="button" id="replayStoryBtn"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 text-xs font-bold text-white transition">
-              Replay Story &#8635;
-            </button>
-          </div>
 
-          <!-- Animated SVG Story Scene: Horse + Sleigh + Christmas Uncle (Santa) Giving Gifts to Students -->
-          <div class="px-2 sm:px-5 pb-2">
-            <svg viewBox="0 0 960 320" class="w-full h-auto" role="img" aria-label="Christmas Uncle arriving by horse sleigh and handing gifts to a school student and a college student">
-              <defs>
-                <linearGradient id="moonGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FEF9C3" />
-                  <stop offset="100%" stop-color="#FACC15" />
-                </linearGradient>
-                <linearGradient id="sleighGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#DC2626" />
-                  <stop offset="100%" stop-color="#7F1D1D" />
-                </linearGradient>
-                <linearGradient id="horseGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FFFFFF" />
-                  <stop offset="100%" stop-color="#CBD5E1" />
-                </linearGradient>
-              </defs>
-
-              <!-- Glowing Moon -->
-              <circle cx="842" cy="64" r="42" fill="url(#moonGrad2)" opacity="0.92" />
-              <circle cx="842" cy="64" r="68" fill="#FDE047" opacity="0.14" />
-
-              <!-- Background Pine Trees -->
-              <polygon points="74,218 52,258 96,258" fill="#166534" />
-              <polygon points="74,196 56,230 92,230" fill="#15803D" />
-              <polygon points="122,226 104,260 140,260" fill="#14532D" />
-              <polygon points="884,212 856,260 912,260" fill="#166534" />
-              <polygon points="884,188 862,226 906,226" fill="#15803D" />
-
-              <!-- Snowy Ground Hills -->
-              <path d="M0 264 Q240 232 480 258 Q740 284 960 240 L960 320 L0 320 Z" fill="#CBD5E1" />
-              <path d="M0 278 Q260 252 540 274 Q780 294 960 262 L960 320 L0 320 Z" fill="#F8FAFC" />
-
-              <!-- ARRIVING HORSE + SLEIGH + CHRISTMAS UNCLE (SANTA) -->
-              <g class="xmas-sleigh-arrival">
-                <!-- Festive Sleigh -->
-                <g transform="translate(26, 162)">
-                  <path d="M12 44 Q0 42 4 24 Q14 22 22 36 L146 52 Q168 54 176 34 Q186 34 182 58 Q174 86 144 90 L38 90 Q16 88 12 44 Z" fill="url(#sleighGrad2)" stroke="#FDE047" stroke-width="3" />
-                  <path d="M4 102 Q20 112 44 108 L158 108 Q186 106 198 84" fill="none" stroke="#FACC15" stroke-width="6" stroke-linecap="round" />
-                  <line x1="50" y1="90" x2="50" y2="108" stroke="#FACC15" stroke-width="5" />
-                  <line x1="132" y1="90" x2="132" y2="108" stroke="#FACC15" stroke-width="5" />
-                  <circle cx="182" cy="40" r="7" fill="#FEF08A" />
-                </g>
-
-                <!-- White Christmas Horse pulling sleigh -->
-                <g class="horse-gallop" transform="translate(216, 134)">
-                  <path d="M22 72 Q-14 68 -18 96 Q4 90 22 82 Z" fill="#FDE047" />
-                  <path d="M30 88 L14 128 L6 126" fill="none" stroke="#CBD5E1" stroke-width="11" stroke-linecap="round" />
-                  <path d="M46 88 L42 132 L52 135" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round" />
-                  <path d="M104 86 L122 126 L134 122" fill="none" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round" />
-                  <path d="M92 88 L104 132 L114 136" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
-                  <circle cx="6" cy="126" r="5" fill="#FACC15" />
-                  <circle cx="52" cy="135" r="5" fill="#FACC15" />
-                  <circle cx="134" cy="122" r="5" fill="#FACC15" />
-                  <circle cx="114" cy="136" r="5" fill="#FACC15" />
-                  <ellipse cx="68" cy="76" rx="46" ry="22" fill="url(#horseGrad2)" />
-                  <path d="M44 58 Q68 52 92 58 L90 82 Q68 88 46 82 Z" fill="#DC2626" stroke="#FDE047" stroke-width="2.5" />
-                  <path d="M92 64 Q114 42 122 24 L142 32 Q128 58 110 82 Z" fill="url(#horseGrad2)" />
-                  <ellipse cx="142" cy="28" rx="20" ry="12" transform="rotate(14 142 28)" fill="#FFFFFF" />
-                  <polygon points="126,18 122,6 134,14" fill="#E2E8F0" />
-                  <path d="M118 18 Q128 -4 146 12 Z" fill="#DC2626" />
-                  <circle cx="117" cy="18" r="4" fill="#FFFFFF" />
-                  <circle cx="144" cy="25" r="2.4" fill="#0F172A" />
-                </g>
-
-                <!-- Golden Reins -->
-                <path d="M208 206 Q268 214 334 186" fill="none" stroke="#FACC15" stroke-width="3" stroke-dasharray="5 4" />
-
-                <!-- CHRISTMAS UNCLE (SANTA CLAUS) STANDING & HANDING GIFTS -->
-                <g transform="translate(382, 118)">
-                  <!-- Speech Bubble -->
-                  <g class="xmas-speech" transform="translate(-40, -68)">
-                    <rect x="0" y="0" width="214" height="44" rx="18" fill="#FFFFFF" stroke="#FDE047" stroke-width="2.5" />
-                    <polygon points="84,44 96,58 106,44" fill="#FFFFFF" />
-                    <text id="santaSpeechText" x="107" y="27" text-anchor="middle" fill="#0F172A" font-size="13.5" font-weight="800" font-family="Sora, Inter, sans-serif">
-                      Ho Ho Ho! Merry Christmas!
-                    </text>
-                  </g>
-                  <!-- Santa Boots -->
-                  <ellipse cx="32" cy="148" rx="14" ry="8" fill="#0F172A" />
-                  <ellipse cx="64" cy="148" rx="14" ry="8" fill="#0F172A" />
-                  <!-- Santa Red Coat Body -->
-                  <path d="M16 66 Q48 52 80 66 L86 142 Q48 152 10 142 Z" fill="#DC2626" />
-                  <!-- White Coat Trim -->
-                  <rect x="42" y="64" width="12" height="78" fill="#FFFFFF" />
-                  <rect x="8" y="134" width="80" height="10" rx="5" fill="#FFFFFF" />
-                  <!-- Black Belt & Gold Buckle -->
-                  <rect x="12" y="102" width="72" height="12" fill="#0F172A" />
-                  <rect x="38" y="100" width="20" height="16" rx="3" fill="#FACC15" />
-                  <rect x="43" y="104" width="10" height="8" rx="1.5" fill="#0F172A" />
-                  <!-- Santa Left Arm -->
-                  <path d="M18 76 Q-2 92 6 112" fill="none" stroke="#DC2626" stroke-width="16" stroke-linecap="round" />
-                  <circle cx="6" cy="112" r="8" fill="#FFFFFF" />
-                  <!-- Santa Right Arm (Extending to give gifts!) -->
-                  <g class="xmas-santa-arm">
-                    <path d="M76 74 Q102 74 122 86" fill="none" stroke="#DC2626" stroke-width="16" stroke-linecap="round" />
-                    <circle cx="122" cy="86" r="9" fill="#FFFFFF" />
-                  </g>
-                  <!-- Santa Head -->
-                  <circle cx="48" cy="40" r="24" fill="#FDE6C4" />
-                  <!-- Rosy Cheeks -->
-                  <circle cx="34" cy="44" r="4.5" fill="#FB7185" opacity="0.55" />
-                  <circle cx="62" cy="44" r="4.5" fill="#FB7185" opacity="0.55" />
-                  <!-- Glasses & Eyes -->
-                  <circle cx="39" cy="36" r="5" fill="none" stroke="#92400E" stroke-width="1.5" />
-                  <circle cx="57" cy="36" r="5" fill="none" stroke="#92400E" stroke-width="1.5" />
-                  <circle cx="39" cy="36" r="2.2" fill="#0F172A" />
-                  <circle cx="57" cy="36" r="2.2" fill="#0F172A" />
-                  <!-- Fluffy White Beard & Mustache -->
-                  <path d="M22 44 Q48 92 74 44 Q62 56 48 52 Q34 56 22 44 Z" fill="#FFFFFF" />
-                  <path d="M32 46 Q48 40 64 46 Q56 54 48 49 Q40 54 32 46 Z" fill="#F8FAFC" />
-                  <!-- Santa Hat -->
-                  <path d="M24 28 Q48 -14 82 14 L74 28 Z" fill="#DC2626" />
-                  <rect x="22" y="22" width="52" height="10" rx="5" fill="#FFFFFF" />
-                  <circle cx="84" cy="14" r="7" fill="#FFFFFF" />
-                </g>
-              </g>
-
-              <!-- FLYING / DELIVERED GIFT #1 (School Student) -->
-              <g class="xmas-santa-gift-1" transform="translate(490, 178)">
-                <rect x="0" y="16" width="52" height="40" rx="6" fill="#10B981" stroke="#FDE047" stroke-width="2.5" />
-                <rect x="21" y="16" width="10" height="40" fill="#FDE047" />
-                <rect x="0" y="32" width="52" height="8" fill="#FDE047" />
-                <g class="xmas-gift-lid-anim">
-                  <rect x="-4" y="6" width="60" height="14" rx="4" fill="#059669" stroke="#FDE047" stroke-width="2.5" />
-                  <path d="M26 6 C14 -12, 4 0, 20 6 Z" fill="#FDE047" />
-                  <path d="M26 6 C38 -12, 48 0, 32 6 Z" fill="#FDE047" />
-                </g>
-                <text x="26" y="74" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="800" font-family="Inter, sans-serif">School Gift</text>
-              </g>
-
-              <!-- FLYING / DELIVERED GIFT #2 (College / Job Seekers) -->
-              <g class="xmas-santa-gift-2" transform="translate(498, 178)">
-                <rect x="0" y="16" width="54" height="40" rx="6" fill="#E11D48" stroke="#FDE047" stroke-width="2.5" />
-                <rect x="22" y="16" width="10" height="40" fill="#FDE047" />
-                <rect x="0" y="32" width="54" height="8" fill="#FDE047" />
-                <g class="xmas-gift-lid-anim">
-                  <rect x="-4" y="6" width="62" height="14" rx="4" fill="#BE123C" stroke="#FDE047" stroke-width="2.5" />
-                  <path d="M27 6 C15 -12, 5 0, 21 6 Z" fill="#FDE047" />
-                  <path d="M27 6 C39 -12, 49 0, 33 6 Z" fill="#FDE047" />
-                </g>
-                <text x="27" y="74" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="800" font-family="Inter, sans-serif">College Gift</text>
-              </g>
-
-              <!-- SMILING SCHOOL STUDENT (RECEIVING GIFT #1) -->
-              <g class="xmas-people-cheer" transform="translate(652, 162)">
-                <!-- Backpack -->
-                <rect x="-8" y="42" width="18" height="36" rx="6" fill="#F59E0B" />
-                <!-- Legs -->
-                <rect x="12" y="84" width="10" height="32" rx="4" fill="#1E293B" />
-                <rect x="28" y="84" width="10" height="32" rx="4" fill="#1E293B" />
-                <!-- School Shirt/Uniform -->
-                <rect x="8" y="40" width="34" height="48" rx="10" fill="#3B82F6" />
-                <!-- Happy Waving Arms -->
-                <path d="M8 50 L-10 34" stroke="#FDE6C4" stroke-width="8" stroke-linecap="round" />
-                <path d="M42 50 L58 34" stroke="#FDE6C4" stroke-width="8" stroke-linecap="round" />
-                <!-- Head -->
-                <circle cx="25" cy="22" r="18" fill="#FDE6C4" />
-                <path d="M8 20 Q25 0 42 20 Q34 10 25 12 Q16 10 8 20 Z" fill="#1E293B" />
-                <circle cx="19" cy="20" r="2.2" fill="#0F172A" />
-                <circle cx="31" cy="20" r="2.2" fill="#0F172A" />
-                <path d="M18 28 Q25 35 32 28" fill="none" stroke="#9A3412" stroke-width="2" stroke-linecap="round" />
-                <text x="25" y="132" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">School Student</text>
-              </g>
-
-              <!-- SMILING COLLEGE / JOB SEEKER (RECEIVING GIFT #2) -->
-              <g class="xmas-people-cheer" transform="translate(794, 148)">
-                <!-- Legs -->
-                <rect x="14" y="96" width="11" height="34" rx="4" fill="#0F172A" />
-                <rect x="31" y="96" width="11" height="34" rx="4" fill="#0F172A" />
-                <!-- Blazer Body -->
-                <rect x="8" y="44" width="40" height="56" rx="11" fill="#4F46E5" />
-                <!-- Tie -->
-                <polygon points="28,48 23,68 28,74 33,68" fill="#FDE047" />
-                <!-- Cheering Arms -->
-                <path d="M8 56 L-12 36" stroke="#FDE6C4" stroke-width="9" stroke-linecap="round" />
-                <path d="M48 56 L66 36" stroke="#FDE6C4" stroke-width="9" stroke-linecap="round" />
-                <!-- Head -->
-                <circle cx="28" cy="24" r="19" fill="#FDE6C4" />
-                <!-- Graduation Cap -->
-                <polygon points="28,-4 2,8 28,18 54,8" fill="#0F172A" />
-                <line x1="52" y1="9" x2="52" y2="24" stroke="#FACC15" stroke-width="2.5" />
-                <circle cx="22" cy="24" r="2.2" fill="#0F172A" />
-                <circle cx="34" cy="24" r="2.2" fill="#0F172A" />
-                <path d="M21 32 Q28 39 35 32" fill="none" stroke="#9A3412" stroke-width="2" stroke-linecap="round" />
-                <text x="28" y="146" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">College / Job Seeker</text>
-              </g>
-            </svg>
-          </div>
-
-          <!-- Video Story Progress Bar -->
-          <div class="w-full h-1.5 bg-white/15">
-            <div id="xmasStoryBarFill" class="xmas-story-bar-fill"></div>
+            <!-- Bottom Movie Caption + 3-Chapter Progress Bars -->
+            <div class="xmas-cinema-caption">
+              <div class="flex items-end justify-between gap-4">
+                <div>
+                  <div id="storyChapterLabel" class="text-[11px] font-extrabold uppercase tracking-widest text-yellow-300">
+                    Chapter 1 &bull; The Arrival
+                  </div>
+                  <p id="storyCaptionText" class="text-white font-display font-bold text-base sm:text-xl md:text-2xl drop-shadow-lg leading-snug mt-0.5">
+                    &ldquo;Ho Ho Ho! Christmas Uncle has arrived with special gifts!&rdquo;
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 mt-1" aria-label="Story chapters">
+                <button type="button" class="xmas-chapter-dot" data-jump="1" aria-label="Scene 1"><span class="xmas-chapter-dot-fill"></span></button>
+                <button type="button" class="xmas-chapter-dot" data-jump="2" aria-label="Scene 2"><span class="xmas-chapter-dot-fill"></span></button>
+                <button type="button" class="xmas-chapter-dot" data-jump="3" aria-label="Scene 3"><span class="xmas-chapter-dot-fill"></span></button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -2785,16 +2585,39 @@
       });
     })();
 
-    // ========== Auto-Playing Christmas Uncle Gift Story (Plays Once & STAYS OPEN!) ==========
+    // ========== Auto-Playing Cinematic Christmas Movie Player (Plays Once & STAYS ON SCENE 3!) ==========
     (function initChristmasStoryPlayer() {
       const section = document.getElementById('christmas-gifts');
+      const slides = Array.from(document.querySelectorAll('.xmas-cinema-slide'));
+      const dots = Array.from(document.querySelectorAll('.xmas-chapter-dot'));
       const statusText = document.getElementById('storyStatusText');
       const statusDot = document.getElementById('storyStatusDot');
-      const speechText = document.getElementById('santaSpeechText');
-      const barFill = document.getElementById('xmasStoryBarFill');
+      const chapterLabel = document.getElementById('storyChapterLabel');
+      const captionText = document.getElementById('storyCaptionText');
       const replayBtn = document.getElementById('replayStoryBtn');
       const confettiLayer = document.getElementById('stageConfettiLayer');
-      if (!section) return;
+      if (!section || slides.length === 0) return;
+
+      const SCENES = [
+        {
+          num: 1,
+          status: 'Scene 1 / 3 • Playing',
+          chapter: 'Chapter 1 • The Magical Arrival',
+          caption: '“Ho Ho Ho! Christmas Uncle has arrived with his white horse & special gifts!”'
+        },
+        {
+          num: 2,
+          status: 'Scene 2 / 3 • Playing',
+          chapter: 'Chapter 2 • Sharing Christmas Joy',
+          caption: '“A special gift for School Students & a career gift for College / Job Seekers!”'
+        },
+        {
+          num: 3,
+          status: '✨ Story Complete • Gifts Open',
+          chapter: 'Chapter 3 • Gifts Unlocked!',
+          caption: '“Merry Christmas! Both AGS Academys festive offers are now open below!”'
+        }
+      ];
 
       let timers = [];
       let hasPlayedOnce = false;
@@ -2808,18 +2631,49 @@
         if (!confettiLayer) return;
         confettiLayer.innerHTML = '';
         const colors = ['#FDE047', '#EF4444', '#10B981', '#38BDF8', '#F472B6', '#FFFFFF'];
-        for (let i = 0; i < 42; i++) {
+        for (let i = 0; i < 48; i++) {
           const piece = document.createElement('span');
           piece.className = 'confetti-piece';
-          piece.style.left = (i % 2 === 0 ? '62%' : '76%');
-          piece.style.top = '52%';
+          piece.style.left = (i % 2 === 0 ? '36%' : '64%');
+          piece.style.top = '58%';
           piece.style.background = colors[i % colors.length];
           const angle = Math.random() * Math.PI * 2;
-          const dist = 70 + Math.random() * 190;
+          const dist = 80 + Math.random() * 220;
           piece.style.setProperty('--tx', Math.round(Math.cos(angle) * dist) + 'px');
           piece.style.setProperty('--ty', Math.round(Math.sin(angle) * dist + 40) + 'px');
-          piece.style.animationDelay = (Math.random() * 0.2) + 's';
+          piece.style.animationDelay = (Math.random() * 0.25) + 's';
           confettiLayer.appendChild(piece);
+        }
+      }
+
+      function showScene(sceneNum, isFinalStay) {
+        const meta = SCENES[sceneNum - 1];
+        if (!meta) return;
+        slides.forEach((img) => {
+          img.classList.toggle('is-active', Number(img.dataset.scene) === sceneNum);
+        });
+        dots.forEach((dot) => {
+          const n = Number(dot.dataset.jump);
+          dot.classList.remove('is-playing', 'is-done');
+          // force reflow for clean bar restart
+          void dot.offsetWidth;
+          if (n < sceneNum || (isFinalStay && n === sceneNum)) {
+            dot.classList.add('is-done');
+          } else if (n === sceneNum) {
+            dot.classList.add('is-playing');
+          }
+        });
+        if (statusText) statusText.textContent = meta.status;
+        if (chapterLabel) chapterLabel.textContent = meta.chapter;
+        if (captionText) captionText.textContent = meta.caption;
+        if (statusDot) {
+          statusDot.className = sceneNum === 3
+            ? 'w-2 h-2 rounded-full bg-yellow-300'
+            : 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        }
+        if (sceneNum === 3) {
+          section.classList.add('phase-open');
+          burstStageConfetti();
         }
       }
 
@@ -2829,48 +2683,33 @@
         clearStoryTimers();
 
         section.classList.add('is-inview');
-        section.classList.remove('phase-arrive', 'phase-handover', 'phase-open');
-        if (barFill) {
-          barFill.style.transition = 'none';
-          barFill.style.width = '0%';
+        if (forceReplay) {
+          section.classList.remove('phase-open');
         }
-        if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
 
-        // Phase 1: Horse, sleigh & Christmas Uncle arrive!
-        timers.push(setTimeout(() => {
-          section.classList.add('phase-arrive');
-          if (statusText) statusText.textContent = 'Playing: Santa Arrives!';
-          if (speechText) speechText.textContent = 'Ho Ho Ho! Merry Christmas!';
-          if (barFill) {
-            barFill.style.transition = 'width 1.4s linear';
-            barFill.style.width = '36%';
-          }
-        }, 80));
+        // Scene 1: Santa Arrives (0s - 3.2s)
+        showScene(1, false);
 
-        // Phase 2: Christmas Uncle hands gifts to School Student & College/Job Seeker
+        // Scene 2: Santa Gives Gifts to School & College Students (3.2s - 6.4s)
         timers.push(setTimeout(() => {
-          section.classList.add('phase-handover');
-          if (statusText) statusText.textContent = 'Playing: Giving Gifts!';
-          if (speechText) speechText.textContent = 'Special gifts for everyone!';
-          if (barFill) {
-            barFill.style.transition = 'width 1.5s linear';
-            barFill.style.width = '74%';
-          }
-        }, 1600));
+          showScene(2, false);
+        }, 3200));
 
-        // Phase 3: Gifts pop open with confetti and STAY OPEN permanently!
+        // Scene 3: Gifts Open + Confetti + Offer Cards STAY OPEN permanently! (6.4s+)
         timers.push(setTimeout(() => {
-          section.classList.add('phase-open');
-          if (statusText) statusText.textContent = '✨ Gifts Delivered!';
-          if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-yellow-300';
-          if (speechText) speechText.textContent = 'Enjoy your Christmas offers!';
-          if (barFill) {
-            barFill.style.transition = 'width 0.9s ease';
-            barFill.style.width = '100%';
-          }
-          burstStageConfetti();
-        }, 3250));
+          showScene(3, true);
+        }, 6400));
       }
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const target = Number(dot.dataset.jump);
+          clearStoryTimers();
+          hasPlayedOnce = true;
+          section.classList.add('is-inview');
+          showScene(target, target === 3);
+        });
+      });
 
       if ('IntersectionObserver' in window) {
         const obs = new IntersectionObserver((entries) => {
@@ -2880,7 +2719,7 @@
               obs.unobserve(section);
             }
           });
-        }, { threshold: 0.22 });
+        }, { threshold: 0.2 });
         obs.observe(section);
       } else {
         playStory(false);
