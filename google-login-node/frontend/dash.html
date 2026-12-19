@@ -160,8 +160,8 @@
 
     dialog#quiz-runner-dialog::backdrop {
       background-color: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
     }
 
     dialog#quiz-runner-dialog[open] {
@@ -181,8 +181,8 @@
 
     dialog#course-demo-dialog::backdrop {
       background-color: rgba(10, 10, 15, 0.85);
-      backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
     }
 
     dialog#course-demo-dialog[open] {
@@ -223,6 +223,7 @@
       border-left: 2px dashed rgba(202, 138, 4, 0.45);
       border-right: 2px dashed rgba(202, 138, 4, 0.45);
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+      -webkit-backdrop-filter: blur(1px);
       backdrop-filter: blur(1px);
       z-index: 2;
     }
@@ -499,20 +500,152 @@
         title: 'Java Programming',
         instructor: 'AGS Academys Experts',
         image: './course_image/java_banner.jpg',
-
-  const aiSchoolDemo = {
-    id: 'ai-school',
-    title: 'Learn AI Course in Live (School Students)',
-    instructor: 'AGS Academys Mentors',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop',
-    rating: 4.9,
-    price: '₹3,000',
-    oldPrice: '₹7,999',
-    badge: 'School Students Only',
-    link: 'ai-school.html',
-    demoTagline: 'Exclusively for School Students: 3-Month Live Artificial Intelligence program taught in English with fun hands-on AI projects.',
-    demoKeyTopics: ['Only for School Students', 'Duration: 3 Months', 'Language: English', '100% Live Interactive Classes']
-  };
+        rating: 4.9,
+        reviews: '15,102',
+        price: '₹7,499',
+        oldPrice: '₹11,999',
+        badge: 'Highest Rated',
+        link: 'java.html',
+        progress: 0,
+        demoTagline: 'Master enterprise-grade Java 21, Spring Boot microservices, Spring Security, Hibernate ORM, and production database modeling.',
+        demoKeyTopics: ['Java 21 Virtual Threads & OOP', 'Spring Boot 3 RESTful Microservices', 'Hibernate & Spring Data JPA', 'Enterprise Security & Testing']
+      },
+      {
+        id: 'python',
+        title: 'Python Programming',
+        instructor: 'AGS Academys Experts',
+        image: './course_image/python_banner.webp',
+        rating: 4.6,
+        reviews: '9,211',
+        price: '₹7,499',
+        oldPrice: '₹10,999',
+        badge: null,
+        link: 'python.html',
+        progress: 0,
+        demoTagline: 'From zero coding to deploying dynamic full-stack Django web applications, REST framework APIs, database modeling, and task queues.',
+        demoKeyTopics: ['Python OOP & Advanced Data Structures', 'Django MVC/MVT Architecture', 'Django REST Framework (DRF)', 'PostgreSQL Integration & Deployment']
+      },
+      {
+        id: 'ai',
+        title: 'Artificial Intelligence',
+        instructor: 'AGS Academys Experts',
+        image: 'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=600&h=400&fit=crop',
+        rating: 4.9,
+        reviews: '4,521',
+        price: '₹9,999',
+        oldPrice: '₹14,999',
+        badge: 'Trending',
+        link: 'ai.html',
+        progress: 0,
+        demoTagline: 'Explore the frontiers of AI with Gemini LLMs, Multimodal agents, prompt engineering, fine-tuning, and neural networks.',
+        demoKeyTopics: ['Gemini 2.5 Flash & Multimodal APIs', 'LLM Prompt Engineering & Agents', 'Computer Vision & Deep Learning', 'Production AI App Deployment']
+      },
+      {
+        id: 'datascience',
+        title: 'Data Science',
+        instructor: 'AGS Academys Experts',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop',
+        rating: 4.8,
+        reviews: '6,124',
+        price: '₹8,999',
+        oldPrice: '₹13,999',
+        badge: 'Bestseller',
+        link: 'datascience.html',
+        progress: 0,
+        demoTagline: 'Turn complex data into strategic business insights using Python, NumPy, Pandas, Seaborn, SQL, and predictive analytics models.',
+        demoKeyTopics: ['Pandas Data Wrangling & Cleaning', 'Interactive Visualizations & BI', 'Hypothesis Testing & Statistics', 'Predictive Modeling & Scikit-Learn']
+      },
+      {
+        id: 'cybersecurity',
+        title: 'Cybersecurity',
+        instructor: 'AGS Academys Experts',
+        image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop',
+        rating: 4.7,
+        reviews: '3,892',
+        price: '₹11,499',
+        oldPrice: '₹18,999',
+        badge: null,
+        link: 'cybersecurity.html',
+        progress: 0,
+        demoTagline: 'Learn real-world defensive and offensive cyber security, penetration testing tools, Wireshark packet analysis, and network protection.',
+        demoKeyTopics: ['Ethical Hacking & Reconnaissance', 'Vulnerability Scanning & Metasploit', 'Network Security & Firewalls', 'Security Incident & Event Management']
+      },
+      {
+        id: 'uiux',
+        title: 'UI/UX Design',
+        instructor: 'AGS Academys Experts',
+        image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop',
+        rating: 4.8,
+        reviews: '7,433',
+        price: '₹5,999',
+        oldPrice: '₹9,999',
+        badge: 'Bestseller',
+        link: 'uiux.html',
+        progress: 0,
+        demoTagline: 'Craft intuitive, visually stunning digital experiences using Figma components, user journey mapping, design systems, and wireframing.',
+        demoKeyTopics: ['Figma Auto-Layout & Component Libraries', 'Design Systems & Color Typography', 'User Research & Usability Testing', 'Interactive Micro-Animations']
+      },
+      {
+        id: 'ml',
+        title: 'Machine Learning',
+        instructor: 'AGS Academys Experts',
+        image: 'https://images.unsplash.com/photo-1527474305487-b87b222841cc?w=600&h=400&fit=crop',
+        rating: 4.7,
+        reviews: '5,302',
+        price: '₹8,999',
+        oldPrice: '₹12,999',
+        badge: 'Hot',
+        link: 'ml.html',
+        progress: 0,
+        demoTagline: 'Comprehensive machine learning guide: regression, classification, clustering, ensemble models, and hyperparameter tuning.',
+        demoKeyTopics: ['Supervised & Unsupervised Learning', 'Decision Trees, Random Forests, XGBoost', 'Model Evaluation & Cross-Validation', 'Deployment of ML Models via APIs']
+      },
+      {
+        id: 'dsa',
+        title: 'Problem Solving Using DSA',
+        instructor: 'AGS Academys Experts',
+        image: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=600&h=400&fit=crop',
+        rating: 4.9,
+        reviews: '11,200',
+        price: '₹6,499',
+        oldPrice: '₹9,999',
+        badge: 'Highest Rated',
+        link: 'dsa.html',
+        progress: 0,
+        demoTagline: 'Crush technical coding interviews with deep problem solving in Arrays, Trees, Graphs, Dynamic Programming, and Big-O efficiency.',
+        demoKeyTopics: ['Time & Space Complexity (Big-O)', 'Trees, Heaps, and Graph Traversals', 'Dynamic Programming Patterns', 'FAANG-Level LeetCode Strategies']
+      },
+      {
+        id: 'quantum',
+        title: 'Quantum Computing',
+        instructor: 'AGS Academys Experts',
+        image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop',
+        rating: 4.5,
+        reviews: '1,204',
+        price: '₹12,499',
+        oldPrice: '₹19,999',
+        badge: 'New',
+        link: 'quantum.html',
+        progress: 0,
+        demoTagline: 'Understand quantum mechanics foundations, qubits, quantum gates, entanglement, and write quantum code on IBM Qiskit.',
+        demoKeyTopics: ['Qubits & Quantum Superposition', 'Quantum Logic Gates & Circuits', 'Shor & Grover Algorithms', 'Hands-on IBM Qiskit Programming']
+      },
+      {
+        id: 'webdev',
+        title: 'Web Development',
+        instructor: 'AGS Academys Experts',
+        image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop',
+        rating: 4.8,
+        reviews: '18,490',
+        price: '₹5,499',
+        oldPrice: '₹8,999',
+        badge: 'Bestseller',
+        link: 'webdev.html',
+        progress: 0,
+        demoTagline: 'The all-in-one web development journey: Frontend HTML/CSS/JS, Backend servers, databases, security, authentication, and deployment.',
+        demoKeyTopics: ['Full-Stack MERN Architecture', 'Database Design & Integration', 'Authentication & Authorization', 'Full Production Cloud Deployment']
+      }
+    ];
 
     const aiSchoolDemo = {
       id: 'ai-school',
@@ -542,8 +675,6 @@
       demoKeyTopics: ['Guaranteed Placement Drives', '1-on-1 Mentorship & Mock Interviews', 'Production Grade Full-Stack Projects', 'Resume & LinkedIn Optimization']
     };
 
-    let demoVideoTimer = null;
-
     function openCourseDemoModal(courseId) {
       let course = courseCatalog.find(c => c.id === courseId);
       if (!course && courseId === 'training-placement') {
@@ -554,46 +685,46 @@
       }
       if (!course) course = courseCatalog[0];
 
-      const dialog = document.getElementById('course-demo-dialog');
-      const titleEl = document.getElementById('demo-modal-title');
-      const badgeEl = document.getElementById('demo-modal-badge');
-      const taglineEl = document.getElementById('demo-modal-tagline');
-      const topicsEl = document.getElementById('demo-modal-topics');
-      const enrollBtn = document.getElementById('demo-modal-enroll-btn');
-      const endEnrollBtn = document.getElementById('demo-end-enroll-btn');
-      const priceEl = document.getElementById('demo-modal-price');
-      const oldPriceEl = document.getElementById('demo-modal-oldprice');
+    const dialog = document.getElementById('course-demo-dialog');
+    const titleEl = document.getElementById('demo-modal-title');
+    const badgeEl = document.getElementById('demo-modal-badge');
+    const taglineEl = document.getElementById('demo-modal-tagline');
+    const topicsEl = document.getElementById('demo-modal-topics');
+    const enrollBtn = document.getElementById('demo-modal-enroll-btn');
+    const endEnrollBtn = document.getElementById('demo-end-enroll-btn');
+    const priceEl = document.getElementById('demo-modal-price');
+    const oldPriceEl = document.getElementById('demo-modal-oldprice');
 
-      if (!dialog) return;
+    if (!dialog) return;
 
-      if (titleEl) titleEl.textContent = course.title;
-      if (badgeEl) badgeEl.textContent = course.id === 'training-placement' ? 'Exclusive Placement Track' : (course.badge || 'Demo Preview');
-      if (taglineEl) taglineEl.textContent = course.demoTagline || 'Watch this interactive course preview.';
-      if (priceEl) priceEl.textContent = course.price;
-      if (oldPriceEl) oldPriceEl.textContent = course.oldPrice;
+    if (titleEl) titleEl.textContent = course.title;
+    if (badgeEl) badgeEl.textContent = course.id === 'training-placement' ? 'Exclusive Placement Track' : (course.badge || 'Demo Preview');
+    if (taglineEl) taglineEl.textContent = course.demoTagline || 'Watch this interactive course preview.';
+    if (priceEl) priceEl.textContent = course.price;
+    if (oldPriceEl) oldPriceEl.textContent = course.oldPrice;
 
-      const targetUrl = course.id === 'training-placement' ? 'details.html' : (course.id === 'ai-school' ? 'ai-school.html' : `enroll.html?course=${course.id}`);
-      if (enrollBtn) {
-        enrollBtn.href = targetUrl;
-        enrollBtn.innerHTML = `Enroll Now &bull; ${course.price} <i class="fas fa-arrow-right ml-1"></i>`;
-      }
-      if (endEnrollBtn) {
-        endEnrollBtn.href = targetUrl;
-      }
+    const targetUrl = course.id === 'training-placement' ? 'details.html' : (course.id === 'ai-school' ? 'ai-school.html' : `enroll.html?course=${course.id}`);
+    if (enrollBtn) {
+      enrollBtn.href = targetUrl;
+      enrollBtn.innerHTML = `Enroll Now &bull; ${course.price} <i class="fas fa-arrow-right ml-1"></i>`;
+    }
+    if (endEnrollBtn) {
+      endEnrollBtn.href = targetUrl;
+    }
 
-      if (topicsEl && course.demoKeyTopics) {
-        topicsEl.innerHTML = course.demoKeyTopics.map(t => `
+    if (topicsEl && course.demoKeyTopics) {
+      topicsEl.innerHTML = course.demoKeyTopics.map(t => `
         <span class="inline-flex items-center gap-1 text-[11px] bg-white/10 text-purple-200 border border-purple-400/20 px-2 py-0.5 rounded-full">
           <i class="fas fa-check text-emerald-400 text-[9px]"></i> ${t}
         </span>
       `).join('');
-      }
+    }
 
-      dialog.showModal();
+    dialog.showModal();
 
-      if (window.CourseVideoEngine) {
-        window.CourseVideoEngine.open(course);
-      }
+    if (window.CourseVideoEngine) {
+      window.CourseVideoEngine.open(course);
+    }
     }
 
     function closeCourseDemoModal() {
@@ -732,7 +863,7 @@
       const container = document.getElementById(containerId);
       if (container) {
         if (filtered.length > 0) {
-          container.innerHTML = filtered.map((c, i) => isStorefront ? createStorefrontCard(c, i) : createStorefrontCard(c, i)).join('');
+          container.innerHTML = filtered.map((c, i) => createStorefrontCard(c, i, isStorefront)).join('');
         } else {
           container.innerHTML = '<p class="text-[var(--ink-soft)] font-medium py-10 w-full text-center text-lg">No courses found matching your search.</p>';
         }
@@ -1751,10 +1882,22 @@
 
       window.isUserPaid = isPaid;
 
-      if (isPaid) {
-        renderMyLearning(displayName, enrolledCourseName);
-      } else {
-        renderStorefront(displayName);
+      try {
+        if (isPaid) {
+          renderMyLearning(displayName, enrolledCourseName);
+        } else {
+          renderStorefront(displayName);
+        }
+      } catch (renderErr) {
+        console.error('Dashboard render error:', renderErr);
+        try {
+          renderStorefront(displayName || 'Student');
+        } catch (fallbackErr) {
+          const contentEl = document.getElementById('dashboard-content');
+          if (contentEl) {
+            contentEl.innerHTML = '<div class="max-w-xl mx-auto my-16 p-6 bg-white rounded-xl border border-red-200 text-center"><h2 class="font-display font-bold text-lg text-gray-900 mb-2">Unable to load dashboard</h2><p class="text-sm text-gray-600 mb-4">Please refresh the page or return to login.</p><a href="login.html" class="inline-block px-5 py-2 bg-[var(--purple)] text-white rounded-lg font-semibold text-sm">Back to Login</a></div>';
+          }
+        }
       }
     }
 

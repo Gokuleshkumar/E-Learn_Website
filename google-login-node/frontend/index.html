@@ -4,6 +4,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const storedScheme = localStorage.getItem("color-scheme");
+      if (storedScheme === "light" || storedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = storedScheme;
+      }
+    } catch (_) {}
+  </script>
   <title>AGS Academys - Learning & Getting Job</title>
   <!-- Favicon / Brand Logo -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -122,15 +131,158 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --ink: #141417;
-      --ink-soft: #3c3d42;
-      --purple: #7C3AED;
-      --purple-deep: #5B21B6;
-      --purple-pale: #F1EBFE;
-      --paper: #FAFAFB;
-      --line: #E7E5EA;
-      --gold: #B4690E;
-      --green: #0F7B4F;
+      color-scheme: light dark;
+
+      --ink-light: #141417;
+      --ink-dark: #F4F4F8;
+      --ink-soft-light: #3c3d42;
+      --ink-soft-dark: #B8B6C8;
+      --paper-light: #FAFAFB;
+      --paper-dark: #09090D;
+      --surface-light: #FFFFFF;
+      --surface-dark: #14141D;
+      --line-light: #E7E5EA;
+      --line-dark: #2A2A38;
+      --purple-light: #7C3AED;
+      --purple-dark: #8B5CF6;
+      --purple-deep-light: #5B21B6;
+      --purple-deep-dark: #7C3AED;
+      --purple-pale-light: #F1EBFE;
+      --purple-pale-dark: #1E1535;
+      --green-light: #0F7B4F;
+      --green-dark: #34D399;
+      --gold-light: #B4690E;
+      --gold-dark: #FBBF24;
+
+      --nav-bg-light: rgba(255, 255, 255, 0.94);
+      --nav-bg-dark: rgba(17, 17, 24, 0.94);
+      --nav-text-light: #141417;
+      --nav-text-dark: #F4F4F8;
+      --nav-muted-light: #4B4C54;
+      --nav-muted-dark: #D8D6E0;
+      --nav-input-light: #F3F2F7;
+      --nav-input-dark: #23232D;
+      --nav-border-light: #E7E5EA;
+      --nav-border-dark: #2B2B3A;
+      --band-dark-light: #141417;
+      --band-dark-dark: #0D0D14;
+
+      --ink: var(--ink-light);
+      --ink-soft: var(--ink-soft-light);
+      --paper: var(--paper-light);
+      --surface: var(--surface-light);
+      --line: var(--line-light);
+      --purple: var(--purple-light);
+      --purple-deep: var(--purple-deep-light);
+      --purple-pale: var(--purple-pale-light);
+      --green: var(--green-light);
+      --gold: var(--gold-light);
+      --nav-bg: var(--nav-bg-light);
+      --nav-text: var(--nav-text-light);
+      --nav-muted: var(--nav-muted-light);
+      --nav-input: var(--nav-input-light);
+      --nav-border: var(--nav-border-light);
+      --band-dark: var(--band-dark-light);
+      --chip-active-bg: #141417;
+      --card-hover-border: #D9CDF8;
+      --color-scrollbar-track: #eee;
+      --color-scrollbar-thumb: #6b6b6b;
+
+      @media (prefers-color-scheme: dark) {
+        --ink: var(--ink-dark);
+        --ink-soft: var(--ink-soft-dark);
+        --paper: var(--paper-dark);
+        --surface: var(--surface-dark);
+        --line: var(--line-dark);
+        --purple: var(--purple-dark);
+        --purple-deep: var(--purple-deep-dark);
+        --purple-pale: var(--purple-pale-dark);
+        --green: var(--green-dark);
+        --gold: var(--gold-dark);
+        --nav-bg: var(--nav-bg-dark);
+        --nav-text: var(--nav-text-dark);
+        --nav-muted: var(--nav-muted-dark);
+        --nav-input: var(--nav-input-dark);
+        --nav-border: var(--nav-border-dark);
+        --band-dark: var(--band-dark-dark);
+        --chip-active-bg: #7C3AED;
+        --card-hover-border: #6D28D9;
+        --color-scrollbar-track: #181822;
+        --color-scrollbar-thumb: #8a8a9c;
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --ink-soft: light-dark(var(--ink-soft-light), var(--ink-soft-dark));
+        --paper: light-dark(var(--paper-light), var(--paper-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --line: light-dark(var(--line-light), var(--line-dark));
+        --purple: light-dark(var(--purple-light), var(--purple-dark));
+        --purple-deep: light-dark(var(--purple-deep-light), var(--purple-deep-dark));
+        --purple-pale: light-dark(var(--purple-pale-light), var(--purple-pale-dark));
+        --green: light-dark(var(--green-light), var(--green-dark));
+        --gold: light-dark(var(--gold-light), var(--gold-dark));
+        --nav-bg: light-dark(var(--nav-bg-light), var(--nav-bg-dark));
+        --nav-text: light-dark(var(--nav-text-light), var(--nav-text-dark));
+        --nav-muted: light-dark(var(--nav-muted-light), var(--nav-muted-dark));
+        --nav-input: light-dark(var(--nav-input-light), var(--nav-input-dark));
+        --nav-border: light-dark(var(--nav-border-light), var(--nav-border-dark));
+        --band-dark: light-dark(var(--band-dark-light), var(--band-dark-dark));
+        --chip-active-bg: light-dark(#141417, #7C3AED);
+        --card-hover-border: light-dark(#D9CDF8, #6D28D9);
+        --color-scrollbar-track: light-dark(#eee, #181822);
+        --color-scrollbar-thumb: light-dark(#6b6b6b, #8a8a9c);
+      }
+
+      &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+        --ink: var(--ink-dark);
+        --ink-soft: var(--ink-soft-dark);
+        --paper: var(--paper-dark);
+        --surface: var(--surface-dark);
+        --line: var(--line-dark);
+        --purple: var(--purple-dark);
+        --purple-deep: var(--purple-deep-dark);
+        --purple-pale: var(--purple-pale-dark);
+        --green: var(--green-dark);
+        --gold: var(--gold-dark);
+        --nav-bg: var(--nav-bg-dark);
+        --nav-text: var(--nav-text-dark);
+        --nav-muted: var(--nav-muted-dark);
+        --nav-input: var(--nav-input-dark);
+        --nav-border: var(--nav-border-dark);
+        --band-dark: var(--band-dark-dark);
+        --chip-active-bg: #7C3AED;
+        --card-hover-border: #6D28D9;
+        --color-scrollbar-track: #181822;
+        --color-scrollbar-thumb: #8a8a9c;
+      }
+
+      &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+        --ink: var(--ink-light);
+        --ink-soft: var(--ink-soft-light);
+        --paper: var(--paper-light);
+        --surface: var(--surface-light);
+        --line: var(--line-light);
+        --purple: var(--purple-light);
+        --purple-deep: var(--purple-deep-light);
+        --purple-pale: var(--purple-pale-light);
+        --green: var(--green-light);
+        --gold: var(--gold-light);
+        --nav-bg: var(--nav-bg-light);
+        --nav-text: var(--nav-text-light);
+        --nav-muted: var(--nav-muted-light);
+        --nav-input: var(--nav-input-light);
+        --nav-border: var(--nav-border-light);
+        --band-dark: var(--band-dark-light);
+        --chip-active-bg: #141417;
+        --card-hover-border: #D9CDF8;
+        --color-scrollbar-track: #eee;
+        --color-scrollbar-thumb: #6b6b6b;
+      }
+
+      scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
     }
 
     html {
@@ -141,6 +293,7 @@
       font-family: 'Inter', sans-serif;
       color: var(--ink);
       background: var(--paper);
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     h1,
@@ -154,16 +307,16 @@
     /* ---------- Navbar ---------- */
     nav a.nav-link {
       position: relative;
-      color: #D8D6E0;
+      color: var(--nav-muted);
       transition: color .2s ease;
     }
 
     nav a.nav-link:hover {
-      color: #fff;
+      color: var(--nav-text);
     }
 
     nav a.nav-link.active {
-      color: #fff;
+      color: var(--nav-text);
     }
 
     nav a.nav-link.active::after {
@@ -174,6 +327,99 @@
       bottom: -14px;
       height: 2px;
       background: var(--purple);
+    }
+
+    /* ---------- Dark / White Theme Toggle ---------- */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 9999px;
+      border: 1px solid var(--nav-border);
+      background: var(--nav-input);
+      color: var(--nav-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--purple);
+    }
+
+    .theme-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      line-height: 1;
+    }
+
+    .theme-toggle-action-dark,
+    .theme-toggle-action-light {
+      display: none;
+    }
+
+    /* Light (White) active by default */
+    .theme-toggle-pill[data-mode="light"] {
+      background: #FFFFFF;
+      color: #141417;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+    .theme-toggle-action-dark {
+      display: inline;
+    }
+
+    /* When Dark is active (via OS preference without explicit light override, or explicit dark override) */
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle-pill[data-mode="light"] {
+        background: transparent;
+        color: var(--nav-muted);
+        box-shadow: none;
+      }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle-pill[data-mode="dark"] {
+        background: var(--purple);
+        color: #FFFFFF;
+        box-shadow: 0 1px 4px rgba(124, 58, 237, 0.4);
+      }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle-action-dark {
+        display: none;
+      }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle-action-light {
+        display: inline;
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle-pill[data-mode="light"] {
+      background: transparent;
+      color: var(--nav-muted);
+      box-shadow: none;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle-pill[data-mode="dark"] {
+      background: var(--purple);
+      color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(124, 58, 237, 0.4);
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle-action-dark {
+      display: none;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle-action-light {
+      display: inline;
+    }
+
+    /* ---------- Snowfall Overlay Canvas ---------- */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
     }
 
     /* ---------- Seamless Marquee ---------- */
@@ -228,14 +474,14 @@
     /* ---------- Course cards ---------- */
     .course-card {
       border: 1px solid var(--line);
-      background: #fff;
-      transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease, opacity .5s ease;
+      background: var(--surface);
+      transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease, opacity .5s ease, background-color .25s ease;
     }
 
     .course-card:hover {
       box-shadow: 0 18px 34px -16px rgba(20, 20, 23, .35);
       transform: translateY(-4px);
-      border-color: #D9CDF8;
+      border-color: var(--card-hover-border);
     }
 
     /* ---------- 3D Course Carousel ---------- */
@@ -332,7 +578,7 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: var(--ink);
+      background: var(--band-dark);
       color: #fff;
       border: 2px solid rgba(124, 58, 237, 0.5);
       display: flex;
@@ -432,9 +678,9 @@
 
     .chip.active,
     .chip:hover {
-      background: var(--ink);
+      background: var(--chip-active-bg);
       color: #fff;
-      border-color: var(--ink);
+      border-color: var(--chip-active-bg);
     }
 
     .faq-btn svg {
@@ -467,9 +713,12 @@
 
 <body class="flex flex-col min-h-screen">
 
+  <!-- ================= SNOWFALL CANVAS ================= -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
   <!-- ================= NAVBAR ================= -->
-  <header class="sticky top-0 z-50 bg-[var(--ink)]">
-    <div class="max-w-7xl mx-auto px-4 lg:px-6 py-3 flex items-center gap-6">
+  <header class="sticky top-0 z-50 bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--nav-border)] transition-colors">
+    <div class="max-w-7xl mx-auto px-4 lg:px-6 py-3 flex items-center gap-4 xl:gap-6">
       <a href="#Home" class="flex items-center gap-2 shrink-0">
         <svg xmlns="http://www.svg.org/2000/svg" viewBox="0 0 100 100" class="h-10 w-auto">
           <defs>
@@ -485,60 +734,98 @@
           <circle cx="70" cy="70" r="8" fill="#3b82f6" />
         </svg>
         <div class="flex items-baseline gap-1">
-          <span class="font-display text-xl sm:text-2xl font-800 text-white">AGS</span>
+          <span class="font-display text-xl sm:text-2xl font-800 text-[var(--nav-text)]">AGS</span>
           <span class="font-display text-xl sm:text-2xl font-800 text-[var(--purple)]">Academys</span>
         </div>
       </a>
 
       <!-- search (desktop) -->
-      <div class="hidden lg:flex flex-1 max-w-md min-w-[260px]">
+      <div class="hidden lg:flex flex-1 max-w-sm min-w-[200px]">
         <div
-          class="w-full flex items-center bg-[#232327] rounded-full px-4 py-2 text-sm text-[#B9B7C2] focus-within:ring-2 focus-within:ring-[var(--purple)]">
+          class="w-full flex items-center bg-[var(--nav-input)] rounded-full px-4 py-2 text-sm text-[var(--nav-muted)] focus-within:ring-2 focus-within:ring-[var(--purple)] transition-colors">
           <svg class="w-4 h-4 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input type="text" id="desktop-search" placeholder="Search for Python, Java, React..."
-            class="bg-transparent outline-none w-full placeholder-[#8B899A]" onkeyup="handleIndexSearch(event)">
+            class="bg-transparent outline-none w-full text-[var(--nav-text)] placeholder-[#8B899A]" onkeyup="handleIndexSearch(event)">
         </div>
       </div>
 
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium ml-2">
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium ml-1 shrink-0">
         <a href="#courses" class="nav-link active">Courses</a>
         <a href="#demand" class="nav-link">Career Paths</a>
         <a href="#reviews" class="nav-link">Reviews</a>
         <a href="#faq" class="nav-link">Help</a>
       </nav>
 
-      <div class="hidden lg:flex items-center gap-3 ml-auto">
+      <div class="hidden lg:flex items-center gap-2.5 ml-auto shrink-0">
+        <!-- Dark / White Theme Toggle -->
+        <button type="button" data-theme-toggle class="theme-toggle-btn" title="Switch between White and Dark theme">
+          <span class="theme-toggle-pill" data-mode="light" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" stroke-width="2" />
+              <path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+            <span>White</span>
+          </span>
+          <span class="theme-toggle-pill" data-mode="dark" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+            <span>Dark</span>
+          </span>
+          <span class="sr-only theme-toggle-action-dark">Switch to Dark theme</span>
+          <span class="sr-only theme-toggle-action-light">Switch to White theme</span>
+        </button>
+
         <a href="login.html"
-          class="px-4 py-2 text-sm font-semibold text-white border border-[#4A4850] rounded-full hover:border-white transition">Log
+          class="px-4 py-2 text-sm font-semibold text-[var(--nav-text)] border border-[var(--nav-border)] rounded-full hover:border-[var(--purple)] transition">Log
           in</a>
         <a href="signup.html"
-          class="px-4 py-2 text-sm font-semibold text-[var(--ink)] bg-white rounded-full hover:bg-[var(--purple-pale)] transition">Sign
+          class="px-4 py-2 text-sm font-semibold text-white bg-[var(--purple)] rounded-full hover:bg-[var(--purple-deep)] transition">Sign
           up</a>
       </div>
 
-      <button id="menu-btn" class="lg:hidden ml-auto text-white">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+      <div class="lg:hidden ml-auto flex items-center gap-2">
+        <button type="button" data-theme-toggle class="theme-toggle-btn" title="Switch between White and Dark theme">
+          <span class="theme-toggle-pill" data-mode="light" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" stroke-width="2" />
+              <path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+            <span>White</span>
+          </span>
+          <span class="theme-toggle-pill" data-mode="dark" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+            <span>Dark</span>
+          </span>
+          <span class="sr-only theme-toggle-action-dark">Switch to Dark theme</span>
+          <span class="sr-only theme-toggle-action-light">Switch to White theme</span>
+        </button>
+        <button id="menu-btn" class="text-[var(--nav-text)] p-1" aria-label="Open menu">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4 bg-[var(--ink)] text-[#D8D6E0] space-y-1">
-      <a href="#courses" class="block py-2">Courses</a>
-      <a href="#demand" class="block py-2">Career Paths</a>
-      <a href="#reviews" class="block py-2">Reviews</a>
-      <a href="#faq" class="block py-2">Help</a>
-      <a href="login.html" class="block py-2 text-white font-semibold">Log in</a>
-      <a href="signup.html" class="block py-2 text-white font-semibold">Sign up</a>
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4 bg-[var(--nav-bg)] text-[var(--nav-muted)] border-t border-[var(--nav-border)] space-y-1">
+      <a href="#courses" class="block py-2 hover:text-[var(--nav-text)]">Courses</a>
+      <a href="#demand" class="block py-2 hover:text-[var(--nav-text)]">Career Paths</a>
+      <a href="#reviews" class="block py-2 hover:text-[var(--nav-text)]">Reviews</a>
+      <a href="#faq" class="block py-2 hover:text-[var(--nav-text)]">Help</a>
+      <a href="login.html" class="block py-2 text-[var(--nav-text)] font-semibold">Log in</a>
+      <a href="signup.html" class="block py-2 text-[var(--purple)] font-semibold">Sign up</a>
     </div>
   </header>
 
   <section id="Home">
     <!-- ================= HERO ================= -->
-    <div class="bg-[var(--ink)] text-white overflow-hidden">
+    <div class="bg-[var(--band-dark)] text-white overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 lg:px-6 py-14 lg:py-20 grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <p class="text-[var(--purple)] font-semibold text-sm tracking-wide mb-4">Live cohort-based learning</p>
@@ -564,19 +851,19 @@
 
         <!-- Illustration: stacked course cards -->
         <div class="relative hidden md:block h-80">
-          <div class="stack-card absolute left-4 top-6 w-52 bg-white text-[var(--ink)] p-4"
+          <div class="stack-card absolute left-4 top-6 w-52 bg-[var(--surface)] text-[var(--ink)] p-4"
             style="--r:-6deg; transform:rotate(-6deg);">
             <div class="h-2 w-10 bg-[var(--purple)] rounded-full mb-3"></div>
             <p class="font-display font-700 text-sm mb-1">Python Programming</p>
             <p class="text-xs text-[var(--ink-soft)]">Automation · AI · Data</p>
           </div>
-          <div class="stack-card absolute right-2 top-0 w-52 bg-white text-[var(--ink)] p-4"
+          <div class="stack-card absolute right-2 top-0 w-52 bg-[var(--surface)] text-[var(--ink)] p-4"
             style="--r:5deg; transform:rotate(5deg); animation-delay:1s;">
             <div class="h-2 w-10 bg-[#0F7B4F] rounded-full mb-3"></div>
             <p class="font-display font-700 text-sm mb-1">Backend Development</p>
             <p class="text-xs text-[var(--ink-soft)]">Node · Django · APIs</p>
           </div>
-          <div class="stack-card absolute left-16 bottom-0 w-52 bg-white text-[var(--ink)] p-4"
+          <div class="stack-card absolute left-16 bottom-0 w-52 bg-[var(--surface)] text-[var(--ink)] p-4"
             style="--r:-3deg; transform:rotate(-3deg); animation-delay:2s;">
             <div class="h-2 w-10 bg-[#B4690E] rounded-full mb-3"></div>
             <p class="font-display font-700 text-sm mb-1">Java Programming</p>
@@ -607,7 +894,7 @@
   </section>
 
   <!-- ================= CATEGORY STRIP ================= -->
-  <div class="border-b border-[var(--line)] bg-white sticky top-[64px] z-40">
+  <div class="border-b border-[var(--line)] bg-[var(--surface)] sticky top-[64px] z-40 transition-colors">
     <div class="max-w-7xl mx-auto px-4 lg:px-6 py-3 flex gap-2 overflow-x-auto">
       <span class="chip active px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer">All courses</span>
       <span class="chip px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer">Frontend</span>
@@ -627,7 +914,7 @@
   <div class="flex-grow">
 
     <!-- ================= COURSES ================= -->
-    <section id="courses" class="py-16" style="background: linear-gradient(180deg, var(--paper) 0%, #fff 100%);">
+    <section id="courses" class="py-16" style="background: linear-gradient(180deg, var(--paper) 0%, var(--surface) 100%);">
       <div class="max-w-7xl mx-auto px-4 lg:px-6">
         <div class="text-center mb-10">
           <h2 class="font-display font-700 text-3xl text-[var(--ink)]">Explore our courses</h2>
@@ -857,7 +1144,7 @@
     </section>
 
     <!-- ================= FEATURED HIGHLIGHT BANNERS ================= -->
-    <section class="py-16 bg-white">
+    <section class="py-16 bg-[var(--surface)] transition-colors">
       <div class="max-w-6xl mx-auto px-4 lg:px-6 space-y-8">
 
         <!-- NEW HIGHLIGHT CARD: LEARN AI COURSE IN LIVE (SCHOOL STUDENTS ONLY) -->
@@ -984,7 +1271,7 @@
 
 
     <!-- ================= CAREER DEMAND ================= -->
-    <section id="demand" class="bg-white border-y border-[var(--line)] py-16">
+    <section id="demand" class="bg-[var(--surface)] border-y border-[var(--line)] py-16 transition-colors">
       <div class="max-w-6xl mx-auto px-4 lg:px-6">
         <h2 class="font-display font-700 text-3xl text-center mb-2">Where these skills lead</h2>
         <p class="text-center text-[var(--ink-soft)] mb-10">Salary ranges and demand levels for each track, based on
@@ -1170,7 +1457,7 @@
     </section>
 
     <!-- ================= STATS ================= -->
-    <section class="bg-[var(--ink)] text-white py-14">
+    <section class="bg-[var(--band-dark)] text-white py-14">
       <div class="max-w-6xl mx-auto px-4 lg:px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
         <div>
           <p class="font-display font-800 text-3xl text-[var(--purple)]">1000+</p>
@@ -1199,7 +1486,7 @@
 
           <!-- CARD LIST (Original 7 Cards) -->
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">The live classes actually kept me accountable. I went from
               zero
@@ -1208,7 +1495,7 @@
             <p class="text-xs text-[var(--ink-soft)]">Frontend Development</p>
           </div>
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">Instructors respond fast and the internship after the course
               gave me real experience to put on my resume.</p>
@@ -1216,7 +1503,7 @@
             <p class="text-xs text-[var(--ink-soft)]">Backend Development</p>
           </div>
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">Best learning experience. The Python course covered exactly
               what I needed for my data analyst interview.</p>
@@ -1224,7 +1511,7 @@
             <p class="text-xs text-[var(--ink-soft)]">Python Programming</p>
           </div>
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">The hands-on projects with real datasets made learning Pandas
               and Machine Learning incredibly practical and fun.</p>
@@ -1232,7 +1519,7 @@
             <p class="text-xs text-[var(--ink-soft)]">Data Science</p>
           </div>
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">Learning Figma from scratch to advanced prototyping helped me
               land a job as a Junior Product Designer.</p>
@@ -1240,7 +1527,7 @@
             <p class="text-xs text-[var(--ink-soft)]">UI/UX Design</p>
           </div>
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">From zero coding knowledge to building a full-stack
               e-commerce
@@ -1251,7 +1538,7 @@
 
           <!-- DUPLICATE LIST (For Seamless Loop) -->
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">The live classes actually kept me accountable. I went from
               zero
@@ -1260,7 +1547,7 @@
             <p class="text-xs text-[var(--ink-soft)]">Frontend Development</p>
           </div>
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">Instructors respond fast and the internship after the course
               gave me real experience to put on my resume.</p>
@@ -1268,7 +1555,7 @@
             <p class="text-xs text-[var(--ink-soft)]">Backend Development</p>
           </div>
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">Best learning experience. The Python course covered exactly
               what I needed for my data analyst interview.</p>
@@ -1276,7 +1563,7 @@
             <p class="text-xs text-[var(--ink-soft)]">Python Programming</p>
           </div>
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">The hands-on projects with real datasets made learning Pandas
               and Machine Learning incredibly practical and fun.</p>
@@ -1284,7 +1571,7 @@
             <p class="text-xs text-[var(--ink-soft)]">Data Science</p>
           </div>
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">Learning Figma from scratch to advanced prototyping helped me
               land a job as a Junior Product Designer.</p>
@@ -1292,7 +1579,7 @@
             <p class="text-xs text-[var(--ink-soft)]">UI/UX Design</p>
           </div>
           <div
-            class="border border-[var(--line)] rounded-xl p-5 bg-white w-80 flex-shrink-0 whitespace-normal shadow-sm">
+            class="border border-[var(--line)] rounded-xl p-5 bg-[var(--surface)] w-80 flex-shrink-0 whitespace-normal shadow-sm transition-colors">
             <div class="stars mb-2 text-yellow-500">★★★★★</div>
             <p class="text-sm text-[var(--ink-soft)] mb-4">From zero coding knowledge to building a full-stack
               e-commerce
@@ -1306,7 +1593,7 @@
     </section>
 
     <!-- ================= FAQ ================= -->
-    <section id="faq" class="bg-white border-t border-[var(--line)] py-16">
+    <section id="faq" class="bg-[var(--surface)] border-t border-[var(--line)] py-16 transition-colors">
       <div class="max-w-3xl mx-auto px-4 lg:px-6">
         <h2 class="font-display font-700 text-3xl text-center mb-8">Frequently asked questions</h2>
 
@@ -1416,16 +1703,23 @@
 
   </div>
 
-  <!-- ================= BACK TO TOP ================= -->
+  <!-- ================= SNOW TOGGLE & BACK TO TOP ================= -->
+  <button id="snowToggleBtn" type="button"
+    class="fixed bottom-8 left-6 z-50 flex items-center gap-2 px-3.5 py-2 rounded-full bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] shadow-lg text-xs font-semibold hover:border-[var(--purple)] transition">
+    <span aria-hidden="true">&#10052;</span>
+    <span id="snowToggleLabel">Pause snow</span>
+  </button>
+
   <button id="backToTopBtn"
-    class="hidden fixed bottom-8 right-8 bg-[var(--purple)] text-white p-3 rounded-full shadow-lg hover:bg-[var(--purple-deep)] transition duration-300">
+    class="hidden fixed bottom-8 right-8 z-50 bg-[var(--purple)] text-white p-3 rounded-full shadow-lg hover:bg-[var(--purple-deep)] transition duration-300"
+    aria-label="Back to top">
     <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
     </svg>
   </button>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="w-full bg-[var(--ink)] text-white py-12">
+  <footer class="w-full bg-[var(--band-dark)] text-white py-12">
     <div class="max-w-6xl mx-auto px-4 lg:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
       <div class="md:col-span-2">
         <a href="#Home" class="flex items-center gap-2 mb-3">
@@ -1678,6 +1972,300 @@
           }
         })
         .catch(() => { });
+    })();
+
+    // ========== Dark / White Theme Toggle ==========
+    (function initThemeToggle() {
+      const metaEl = document.querySelector('meta[name="color-scheme"]');
+      const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function getStoredScheme() {
+        try {
+          const val = localStorage.getItem('color-scheme');
+          return (val === 'light' || val === 'dark') ? val : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function getResolvedScheme() {
+        const stored = getStoredScheme();
+        if (stored) return stored;
+        return systemDarkQuery.matches ? 'dark' : 'light';
+      }
+
+      function applyMetaScheme(scheme) {
+        if (metaEl) {
+          metaEl.setAttribute('content', scheme || 'light dark');
+        }
+      }
+
+      function toggleColorScheme() {
+        const current = getResolvedScheme();
+        const target = current === 'dark' ? 'light' : 'dark';
+        const systemScheme = systemDarkQuery.matches ? 'dark' : 'light';
+
+        try {
+          if (target !== systemScheme) {
+            localStorage.setItem('color-scheme', target);
+          } else {
+            localStorage.removeItem('color-scheme');
+          }
+        } catch (_) {}
+
+        applyMetaScheme(target !== systemScheme ? target : 'light dark');
+      }
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', toggleColorScheme);
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'color-scheme') {
+          const val = (e.newValue === 'light' || e.newValue === 'dark') ? e.newValue : 'light dark';
+          applyMetaScheme(val);
+        }
+      });
+
+      window.__agsIsDarkTheme = () => getResolvedScheme() === 'dark';
+    })();
+
+    // ========== Home Page Snowfall + Mouse-Move Snow ==========
+    (function initSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const toggleBtn = document.getElementById('snowToggleBtn');
+      const toggleLabel = document.getElementById('snowToggleLabel');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let isSnowActive = !reducedMotionQuery.matches;
+      let rafId = null;
+
+      const ambientFlakes = [];
+      const mouseFlakes = [];
+      const MAX_MOUSE_FLAKES = 160;
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        syncAmbientFlakeCount();
+      }
+
+      function createAmbientFlake(startTop) {
+        return {
+          x: Math.random() * width,
+          y: startTop ? -Math.random() * 40 : Math.random() * height,
+          r: 1.5 + Math.random() * 3.1,
+          vy: 0.65 + Math.random() * 1.35,
+          vx: (Math.random() - 0.5) * 0.35,
+          swayAmp: 0.25 + Math.random() * 0.55,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.012 + Math.random() * 0.02,
+          alpha: 0.45 + Math.random() * 0.5,
+          isCrystal: Math.random() < 0.22,
+          spin: Math.random() * Math.PI,
+          spinSpeed: (Math.random() - 0.5) * 0.025
+        };
+      }
+
+      function syncAmbientFlakeCount() {
+        const targetCount = Math.min(85, Math.max(36, Math.floor(width / 18)));
+        while (ambientFlakes.length < targetCount) {
+          ambientFlakes.push(createAmbientFlake(false));
+        }
+        if (ambientFlakes.length > targetCount) {
+          ambientFlakes.length = targetCount;
+        }
+      }
+
+      function spawnMouseSnow(x, y, dx, dy) {
+        if (!isSnowActive) return;
+        const burst = 2 + Math.floor(Math.random() * 2);
+        for (let i = 0; i < burst; i++) {
+          if (mouseFlakes.length >= MAX_MOUSE_FLAKES) {
+            mouseFlakes.shift();
+          }
+          const angle = Math.random() * Math.PI * 2;
+          const spread = 4 + Math.random() * 12;
+          mouseFlakes.push({
+            x: x + Math.cos(angle) * spread,
+            y: y + Math.sin(angle) * spread,
+            r: 1.6 + Math.random() * 3.0,
+            vx: (dx * 0.06) + (Math.random() - 0.5) * 1.3,
+            vy: Math.max(0.4, (dy * 0.04) + 0.6 + Math.random() * 1.4),
+            alpha: 0.7 + Math.random() * 0.3,
+            life: 0,
+            maxLife: 75 + Math.floor(Math.random() * 45),
+            isCrystal: Math.random() < 0.3,
+            spin: Math.random() * Math.PI,
+            spinSpeed: (Math.random() - 0.5) * 0.05
+          });
+        }
+      }
+
+      function drawSnowflake(flake, opacity, darkTheme) {
+        ctx.save();
+        ctx.translate(flake.x, flake.y);
+
+        if (darkTheme) {
+          ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+          ctx.strokeStyle = `rgba(219, 234, 254, ${opacity * 0.9})`;
+        } else {
+          // Soft frost-blue outline/glow so flakes are clearly visible on white AND dark sections
+          ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, opacity + 0.15)})`;
+          ctx.strokeStyle = `rgba(99, 102, 241, ${opacity * 0.65})`;
+        }
+
+        if (flake.isCrystal && flake.r >= 2.6) {
+          ctx.rotate(flake.spin);
+          const arm = flake.r * 1.45;
+          ctx.lineWidth = darkTheme ? 1.1 : 1.35;
+          ctx.beginPath();
+          for (let k = 0; k < 3; k++) {
+            const a = (k * Math.PI) / 3;
+            const cx = Math.cos(a) * arm;
+            const cy = Math.sin(a) * arm;
+            ctx.moveTo(-cx, -cy);
+            ctx.lineTo(cx, cy);
+          }
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, flake.r * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          if (!darkTheme) {
+            ctx.beginPath();
+            ctx.arc(0, 0, flake.r + 0.9, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(129, 140, 248, ${opacity * 0.42})`;
+            ctx.fill();
+          }
+          ctx.beginPath();
+          ctx.arc(0, 0, flake.r, 0, Math.PI * 2);
+          ctx.fillStyle = darkTheme
+            ? `rgba(255, 255, 255, ${opacity})`
+            : `rgba(255, 255, 255, ${Math.min(1, opacity + 0.2)})`;
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        if (!isSnowActive) {
+          rafId = null;
+          return;
+        }
+
+        const darkTheme = window.__agsIsDarkTheme ? window.__agsIsDarkTheme() : false;
+
+        // Update & draw ambient snowfall
+        for (let i = 0; i < ambientFlakes.length; i++) {
+          const f = ambientFlakes[i];
+          f.swayPhase += f.swaySpeed;
+          f.x += f.vx + Math.sin(f.swayPhase) * f.swayAmp;
+          f.y += f.vy;
+          f.spin += f.spinSpeed;
+
+          if (f.y > height + 10) {
+            f.y = -10;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 10) f.x = -10;
+          if (f.x < -10) f.x = width + 10;
+
+          drawSnowflake(f, f.alpha, darkTheme);
+        }
+
+        // Update & draw mouse-move snow
+        for (let i = mouseFlakes.length - 1; i >= 0; i--) {
+          const mf = mouseFlakes[i];
+          mf.life++;
+          if (mf.life >= mf.maxLife || mf.y > height + 20) {
+            mouseFlakes.splice(i, 1);
+            continue;
+          }
+
+          mf.vx *= 0.985;
+          mf.vy = Math.min(2.6, mf.vy + 0.018);
+          mf.x += mf.vx + Math.sin(mf.life * 0.12) * 0.35;
+          mf.y += mf.vy;
+          mf.spin += mf.spinSpeed;
+
+          const fade = 1 - mf.life / mf.maxLife;
+          drawSnowflake(mf, mf.alpha * fade, darkTheme);
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function updateSnowControlUI() {
+        if (toggleLabel) {
+          toggleLabel.textContent = isSnowActive ? 'Pause snow' : 'Play snow';
+        }
+      }
+
+      function setSnowActive(active) {
+        isSnowActive = active;
+        updateSnowControlUI();
+        if (isSnowActive && !rafId) {
+          rafId = requestAnimationFrame(tick);
+        } else if (!isSnowActive) {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          mouseFlakes.length = 0;
+          ctx.clearRect(0, 0, width, height);
+        }
+      }
+
+      let lastMouseX = null;
+      let lastMouseY = null;
+      window.addEventListener('pointermove', (e) => {
+        if (!isSnowActive) return;
+        if (lastMouseX === null || lastMouseY === null) {
+          lastMouseX = e.clientX;
+          lastMouseY = e.clientY;
+          spawnMouseSnow(e.clientX, e.clientY, 0, 0);
+          return;
+        }
+        const dx = e.clientX - lastMouseX;
+        const dy = e.clientY - lastMouseY;
+        if (dx * dx + dy * dy >= 16) {
+          spawnMouseSnow(e.clientX, e.clientY, dx, dy);
+          lastMouseX = e.clientX;
+          lastMouseY = e.clientY;
+        }
+      }, { passive: true });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          setSnowActive(!isSnowActive);
+        });
+      }
+
+      reducedMotionQuery.addEventListener('change', (e) => {
+        setSnowActive(!e.matches);
+      });
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      resizeCanvas();
+      updateSnowControlUI();
+      if (isSnowActive) {
+        rafId = requestAnimationFrame(tick);
+      }
     })();
   </script>
 </body>
