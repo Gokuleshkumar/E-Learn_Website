@@ -412,16 +412,6 @@
       display: inline;
     }
 
-    /* ---------- Snowfall Overlay Canvas ---------- */
-    #snow-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 60;
-    }
-
     /* ---------- Seamless Marquee ---------- */
     .marquee-container {
       overflow: hidden;
@@ -712,9 +702,6 @@
 </head>
 
 <body class="flex flex-col min-h-screen">
-
-  <!-- ================= SNOWFALL CANVAS ================= -->
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
   <!-- ================= NAVBAR ================= -->
   <header class="sticky top-0 z-50 bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--nav-border)] transition-colors">
@@ -1144,70 +1131,69 @@
     </section>
 
     <!-- ================= FEATURED HIGHLIGHT BANNERS ================= -->
-    <section class="py-16 bg-[var(--surface)] transition-colors">
-      <div class="max-w-6xl mx-auto px-4 lg:px-6 space-y-8">
+    <section class="py-10 bg-[var(--surface)] transition-colors">
+      <div class="max-w-5xl mx-auto px-4 lg:px-6 space-y-5">
 
         <!-- NEW HIGHLIGHT CARD: LEARN AI COURSE IN LIVE (SCHOOL STUDENTS ONLY) -->
         <article aria-labelledby="school-ai-heading"
-          class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#5B21B6] via-[#6D28D9] to-[#2563EB] shadow-xl p-6 sm:p-8 md:px-10 md:py-8 flex flex-col md:flex-row items-center justify-between gap-6"
+          class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#5B21B6] via-[#6D28D9] to-[#2563EB] shadow-lg p-5 sm:p-6 md:px-7 md:py-6 flex flex-col md:flex-row items-center justify-between gap-5"
           style="container-type: inline-size;">
 
           <!-- Soft Decorative Glows -->
-          <div class="absolute -top-20 -left-16 w-64 h-64 bg-[#FDE047] rounded-full mix-blend-screen filter blur-[90px] opacity-20 pointer-events-none"></div>
-          <div class="absolute -bottom-20 right-10 w-72 h-72 bg-[#38BDF8] rounded-full mix-blend-screen filter blur-[90px] opacity-25 pointer-events-none"></div>
+          <div class="absolute -top-16 -left-16 w-48 h-48 bg-[#FDE047] rounded-full mix-blend-screen filter blur-[70px] opacity-20 pointer-events-none"></div>
+          <div class="absolute -bottom-16 right-10 w-52 h-52 bg-[#38BDF8] rounded-full mix-blend-screen filter blur-[70px] opacity-25 pointer-events-none"></div>
 
-          <div class="relative z-10 max-w-xl text-center md:text-left">
+          <div class="relative z-10 max-w-lg text-center md:text-left">
             <div
-              class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-bold uppercase tracking-wider mb-3">
-              <span class="w-2 h-2 rounded-full bg-[#FDE047] animate-pulse"></span>
+              class="inline-flex flex-wrap items-center justify-center md:justify-start gap-1.5 px-3 py-0.5 rounded-full bg-white/15 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wider mb-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FDE047] animate-pulse"></span>
               <span>Only for School Students</span>
               <span class="text-white/40">&bull;</span>
               <span class="text-[#FDE047]">Live Interactive</span>
             </div>
 
             <h2 id="school-ai-heading"
-              class="font-display font-black text-white mb-2 leading-tight tracking-tight"
-              style="font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);">
+              class="font-display font-black text-white text-xl sm:text-2xl md:text-[1.65rem] mb-1.5 leading-tight tracking-tight">
               Learn AI Course <span class="text-[#FDE047]">in Live</span>
             </h2>
 
-            <p class="text-white/90 text-sm sm:text-base leading-relaxed mb-4">
+            <p class="text-white/90 text-xs sm:text-sm leading-relaxed mb-3">
               Build cool AI projects, smart chatbots &amp; future tech skills live with mentors — made exclusively for school students, no coding experience needed!
             </p>
 
             <!-- Compact Spec Pills -->
-            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs font-bold">
-              <span class="px-3 py-1.5 rounded-full bg-white text-[#4C1D95] shadow-xs">
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 text-[11px] font-bold">
+              <span class="px-2.5 py-1 rounded-full bg-white text-[#4C1D95] shadow-xs">
                 Duration: 3 Months
               </span>
-              <span class="px-3 py-1.5 rounded-full bg-white text-[#4C1D95] shadow-xs">
+              <span class="px-2.5 py-1 rounded-full bg-white text-[#4C1D95] shadow-xs">
                 Language: English
               </span>
-              <span class="px-3 py-1.5 rounded-full bg-white/15 text-white border border-white/25">
+              <span class="px-2.5 py-1 rounded-full bg-white/15 text-white border border-white/25">
                 Only School Students
               </span>
             </div>
           </div>
 
           <div
-            class="relative z-10 w-full md:w-auto md:min-w-[270px] bg-white/12 backdrop-blur-md border border-white/25 rounded-2xl p-5 sm:p-6 flex flex-col items-center md:items-end justify-center text-center md:text-right shrink-0">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#FDE047] mb-1">
+            class="relative z-10 w-full md:w-auto md:min-w-[230px] bg-white/12 backdrop-blur-md border border-white/25 rounded-xl p-4 sm:p-5 flex flex-col items-center md:items-end justify-center text-center md:text-right shrink-0">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FDE047] mb-1">
               School Student Special Fee
             </span>
-            <div class="flex items-baseline gap-2 mb-4">
-              <span class="text-sm text-white/70 line-through">₹7,999</span>
-              <span class="font-display font-black text-3xl sm:text-4xl text-white">₹3,000</span>
+            <div class="flex items-baseline gap-2 mb-3">
+              <span class="text-xs text-white/70 line-through">₹7,999</span>
+              <span class="font-display font-black text-2xl sm:text-3xl text-white">₹3,000</span>
             </div>
 
             <a href="enroll.html?course=ai-school"
-              class="w-full flex items-center justify-center gap-2 bg-[#FDE047] hover:bg-[#FEF08A] text-[#1E1B4B] px-6 py-3 rounded-xl font-extrabold text-sm sm:text-base transition-transform hover:scale-[1.03] duration-200 mb-2.5 shadow-lg">
+              class="w-full flex items-center justify-center gap-1.5 bg-[#FDE047] hover:bg-[#FEF08A] text-[#1E1B4B] px-4 py-2.5 rounded-lg font-extrabold text-xs sm:text-sm transition-transform hover:scale-[1.02] duration-200 mb-2 shadow-md">
               Enroll Now &mdash; ₹3,000
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
             <a href="ai-school.html"
-              class="w-full flex items-center justify-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-5 py-2 rounded-lg font-semibold text-xs sm:text-sm transition">
+              class="w-full flex items-center justify-center gap-1 bg-white/15 hover:bg-white/25 text-white px-4 py-1.5 rounded-lg font-semibold text-xs transition">
               View Course Details &rarr;
             </a>
           </div>
@@ -1215,53 +1201,53 @@
 
         <!-- TRAINING & PLACEMENT BANNER -->
         <div
-          class="relative overflow-hidden rounded-[2.5rem] bg-[#0F172A] border border-[#1E293B] shadow-2xl p-10 md:p-14 flex flex-col md:flex-row items-center justify-between">
+          class="relative overflow-hidden rounded-2xl bg-[#0F172A] border border-[#1E293B] shadow-lg p-5 sm:p-6 md:px-7 md:py-6 flex flex-col md:flex-row items-center justify-between gap-5">
 
           <!-- Subtle Grid Background -->
           <div class="absolute inset-0 opacity-[0.03]"
-            style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 32px 32px;"></div>
+            style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"></div>
 
           <!-- Accent Glows -->
           <div
-            class="absolute top-0 right-1/4 w-[30rem] h-[30rem] bg-[var(--purple)] rounded-full mix-blend-screen filter blur-[100px] opacity-20 pointer-events-none">
+            class="absolute top-0 right-1/4 w-48 h-48 bg-[var(--purple)] rounded-full mix-blend-screen filter blur-[70px] opacity-20 pointer-events-none">
           </div>
           <div
-            class="absolute bottom-0 left-1/4 w-[30rem] h-[30rem] bg-indigo-500 rounded-full mix-blend-screen filter blur-[100px] opacity-10 pointer-events-none">
+            class="absolute bottom-0 left-1/4 w-48 h-48 bg-indigo-500 rounded-full mix-blend-screen filter blur-[70px] opacity-10 pointer-events-none">
           </div>
 
-          <div class="relative z-10 max-w-xl text-center md:text-left mb-10 md:mb-0">
+          <div class="relative z-10 max-w-lg text-center md:text-left">
             <div
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/90 text-xs font-bold uppercase tracking-wider mb-6">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/90 text-[11px] font-bold uppercase tracking-wider mb-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               <span><strong id="indexTpVisitorCount" class="text-emerald-400">593+</strong> Students Visited Details
                 Page</span>
               <span class="text-white/30">&bull;</span>
               <span>Exclusive Opportunity</span>
             </div>
-            <h2 class="font-display font-black text-4xl sm:text-5xl text-white mb-6 leading-[1.15] tracking-tight">
+            <h2 class="font-display font-black text-xl sm:text-2xl md:text-[1.65rem] text-white mb-1.5 leading-tight tracking-tight">
               Training <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">&amp;
                 Placement</span> Program
             </h2>
-            <p class="text-[#94A3B8] text-lg leading-relaxed max-w-md mx-auto md:mx-0">
+            <p class="text-[#94A3B8] text-xs sm:text-sm leading-relaxed max-w-lg mx-auto md:mx-0">
               Bridge the gap between learning and earning. Gain hands-on industry experience and secure guaranteed
               placement support upon completion.
             </p>
           </div>
 
           <div
-            class="relative z-10 w-full md:w-auto bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 flex flex-col items-center md:items-end justify-center">
-            <div class="mb-6 text-center md:text-right">
-              <p class="text-white font-bold text-xl">Guaranteed Placement Support</p>
+            class="relative z-10 w-full md:w-auto md:min-w-[230px] bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl p-4 sm:p-5 flex flex-col items-center md:items-end justify-center shrink-0">
+            <div class="mb-3 text-center md:text-right">
+              <p class="text-white font-bold text-sm sm:text-base">Guaranteed Placement Support</p>
             </div>
             <a href="details.html"
-              class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white px-8 py-4 rounded-xl font-bold text-lg transition-transform hover:scale-105 duration-300 mb-3 shadow-lg">
+              class="w-full flex items-center justify-center gap-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm transition-transform hover:scale-[1.02] duration-200 mb-2 shadow-md">
               View Program Details
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
             <a href="login.html"
-              class="w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white/90 px-6 py-2.5 rounded-lg font-semibold text-sm transition">
+              class="w-full flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white/90 px-4 py-1.5 rounded-lg font-semibold text-xs transition">
               Apply / Student Login &rarr;
             </a>
           </div>
@@ -1703,13 +1689,7 @@
 
   </div>
 
-  <!-- ================= SNOW TOGGLE & BACK TO TOP ================= -->
-  <button id="snowToggleBtn" type="button"
-    class="fixed bottom-8 left-6 z-50 flex items-center gap-2 px-3.5 py-2 rounded-full bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] shadow-lg text-xs font-semibold hover:border-[var(--purple)] transition">
-    <span aria-hidden="true">&#10052;</span>
-    <span id="snowToggleLabel">Pause snow</span>
-  </button>
-
+  <!-- ================= BACK TO TOP ================= -->
   <button id="backToTopBtn"
     class="hidden fixed bottom-8 right-8 z-50 bg-[var(--purple)] text-white p-3 rounded-full shadow-lg hover:bg-[var(--purple-deep)] transition duration-300"
     aria-label="Back to top">
@@ -2029,245 +2009,8 @@
 
       window.__agsIsDarkTheme = () => getResolvedScheme() === 'dark';
     })();
-
-    // ========== Home Page Snowfall + Mouse-Move Snow ==========
-    (function initSnowfall() {
-      const canvas = document.getElementById('snow-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const toggleBtn = document.getElementById('snowToggleBtn');
-      const toggleLabel = document.getElementById('snowToggleLabel');
-
-      let width = window.innerWidth;
-      let height = window.innerHeight;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      let isSnowActive = !reducedMotionQuery.matches;
-      let rafId = null;
-
-      const ambientFlakes = [];
-      const mouseFlakes = [];
-      const MAX_MOUSE_FLAKES = 160;
-
-      function resizeCanvas() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        syncAmbientFlakeCount();
-      }
-
-      function createAmbientFlake(startTop) {
-        return {
-          x: Math.random() * width,
-          y: startTop ? -Math.random() * 40 : Math.random() * height,
-          r: 1.5 + Math.random() * 3.1,
-          vy: 0.65 + Math.random() * 1.35,
-          vx: (Math.random() - 0.5) * 0.35,
-          swayAmp: 0.25 + Math.random() * 0.55,
-          swayPhase: Math.random() * Math.PI * 2,
-          swaySpeed: 0.012 + Math.random() * 0.02,
-          alpha: 0.45 + Math.random() * 0.5,
-          isCrystal: Math.random() < 0.22,
-          spin: Math.random() * Math.PI,
-          spinSpeed: (Math.random() - 0.5) * 0.025
-        };
-      }
-
-      function syncAmbientFlakeCount() {
-        const targetCount = Math.min(85, Math.max(36, Math.floor(width / 18)));
-        while (ambientFlakes.length < targetCount) {
-          ambientFlakes.push(createAmbientFlake(false));
-        }
-        if (ambientFlakes.length > targetCount) {
-          ambientFlakes.length = targetCount;
-        }
-      }
-
-      function spawnMouseSnow(x, y, dx, dy) {
-        if (!isSnowActive) return;
-        const burst = 2 + Math.floor(Math.random() * 2);
-        for (let i = 0; i < burst; i++) {
-          if (mouseFlakes.length >= MAX_MOUSE_FLAKES) {
-            mouseFlakes.shift();
-          }
-          const angle = Math.random() * Math.PI * 2;
-          const spread = 4 + Math.random() * 12;
-          mouseFlakes.push({
-            x: x + Math.cos(angle) * spread,
-            y: y + Math.sin(angle) * spread,
-            r: 1.6 + Math.random() * 3.0,
-            vx: (dx * 0.06) + (Math.random() - 0.5) * 1.3,
-            vy: Math.max(0.4, (dy * 0.04) + 0.6 + Math.random() * 1.4),
-            alpha: 0.7 + Math.random() * 0.3,
-            life: 0,
-            maxLife: 75 + Math.floor(Math.random() * 45),
-            isCrystal: Math.random() < 0.3,
-            spin: Math.random() * Math.PI,
-            spinSpeed: (Math.random() - 0.5) * 0.05
-          });
-        }
-      }
-
-      function drawSnowflake(flake, opacity, darkTheme) {
-        ctx.save();
-        ctx.translate(flake.x, flake.y);
-
-        if (darkTheme) {
-          ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
-          ctx.strokeStyle = `rgba(219, 234, 254, ${opacity * 0.9})`;
-        } else {
-          // Soft frost-blue outline/glow so flakes are clearly visible on white AND dark sections
-          ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, opacity + 0.15)})`;
-          ctx.strokeStyle = `rgba(99, 102, 241, ${opacity * 0.65})`;
-        }
-
-        if (flake.isCrystal && flake.r >= 2.6) {
-          ctx.rotate(flake.spin);
-          const arm = flake.r * 1.45;
-          ctx.lineWidth = darkTheme ? 1.1 : 1.35;
-          ctx.beginPath();
-          for (let k = 0; k < 3; k++) {
-            const a = (k * Math.PI) / 3;
-            const cx = Math.cos(a) * arm;
-            const cy = Math.sin(a) * arm;
-            ctx.moveTo(-cx, -cy);
-            ctx.lineTo(cx, cy);
-          }
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(0, 0, flake.r * 0.45, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          if (!darkTheme) {
-            ctx.beginPath();
-            ctx.arc(0, 0, flake.r + 0.9, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(129, 140, 248, ${opacity * 0.42})`;
-            ctx.fill();
-          }
-          ctx.beginPath();
-          ctx.arc(0, 0, flake.r, 0, Math.PI * 2);
-          ctx.fillStyle = darkTheme
-            ? `rgba(255, 255, 255, ${opacity})`
-            : `rgba(255, 255, 255, ${Math.min(1, opacity + 0.2)})`;
-          ctx.fill();
-        }
-
-        ctx.restore();
-      }
-
-      function tick() {
-        ctx.clearRect(0, 0, width, height);
-        if (!isSnowActive) {
-          rafId = null;
-          return;
-        }
-
-        const darkTheme = window.__agsIsDarkTheme ? window.__agsIsDarkTheme() : false;
-
-        // Update & draw ambient snowfall
-        for (let i = 0; i < ambientFlakes.length; i++) {
-          const f = ambientFlakes[i];
-          f.swayPhase += f.swaySpeed;
-          f.x += f.vx + Math.sin(f.swayPhase) * f.swayAmp;
-          f.y += f.vy;
-          f.spin += f.spinSpeed;
-
-          if (f.y > height + 10) {
-            f.y = -10;
-            f.x = Math.random() * width;
-          }
-          if (f.x > width + 10) f.x = -10;
-          if (f.x < -10) f.x = width + 10;
-
-          drawSnowflake(f, f.alpha, darkTheme);
-        }
-
-        // Update & draw mouse-move snow
-        for (let i = mouseFlakes.length - 1; i >= 0; i--) {
-          const mf = mouseFlakes[i];
-          mf.life++;
-          if (mf.life >= mf.maxLife || mf.y > height + 20) {
-            mouseFlakes.splice(i, 1);
-            continue;
-          }
-
-          mf.vx *= 0.985;
-          mf.vy = Math.min(2.6, mf.vy + 0.018);
-          mf.x += mf.vx + Math.sin(mf.life * 0.12) * 0.35;
-          mf.y += mf.vy;
-          mf.spin += mf.spinSpeed;
-
-          const fade = 1 - mf.life / mf.maxLife;
-          drawSnowflake(mf, mf.alpha * fade, darkTheme);
-        }
-
-        rafId = requestAnimationFrame(tick);
-      }
-
-      function updateSnowControlUI() {
-        if (toggleLabel) {
-          toggleLabel.textContent = isSnowActive ? 'Pause snow' : 'Play snow';
-        }
-      }
-
-      function setSnowActive(active) {
-        isSnowActive = active;
-        updateSnowControlUI();
-        if (isSnowActive && !rafId) {
-          rafId = requestAnimationFrame(tick);
-        } else if (!isSnowActive) {
-          if (rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = null;
-          }
-          mouseFlakes.length = 0;
-          ctx.clearRect(0, 0, width, height);
-        }
-      }
-
-      let lastMouseX = null;
-      let lastMouseY = null;
-      window.addEventListener('pointermove', (e) => {
-        if (!isSnowActive) return;
-        if (lastMouseX === null || lastMouseY === null) {
-          lastMouseX = e.clientX;
-          lastMouseY = e.clientY;
-          spawnMouseSnow(e.clientX, e.clientY, 0, 0);
-          return;
-        }
-        const dx = e.clientX - lastMouseX;
-        const dy = e.clientY - lastMouseY;
-        if (dx * dx + dy * dy >= 16) {
-          spawnMouseSnow(e.clientX, e.clientY, dx, dy);
-          lastMouseX = e.clientX;
-          lastMouseY = e.clientY;
-        }
-      }, { passive: true });
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-          setSnowActive(!isSnowActive);
-        });
-      }
-
-      reducedMotionQuery.addEventListener('change', (e) => {
-        setSnowActive(!e.matches);
-      });
-
-      window.addEventListener('resize', resizeCanvas, { passive: true });
-      resizeCanvas();
-      updateSnowControlUI();
-      if (isSnowActive) {
-        rafId = requestAnimationFrame(tick);
-      }
-    })();
   </script>
+  <script src="snowfall.js" defer></script>
 </body>
 
 </html>
