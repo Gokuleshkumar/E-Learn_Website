@@ -1028,8 +1028,8 @@
 
 <body class="flex flex-col min-h-screen">
 
-  <!-- ================= CHRISTMAS SPECIAL POSTER (No Auto-Timer) ================= -->
-  <div id="christmasSplash" role="dialog" aria-modal="true" aria-label="AGS Academys Christmas Special Poster">
+  <!-- ================= CHRISTMAS SPECIAL POSTER (Appears After 6s Active) ================= -->
+  <div id="christmasSplash" class="is-hidden" style="display: none;" role="dialog" aria-modal="true" aria-label="AGS Academys Christmas Special Poster">
     <div class="splash-stars"></div>
 
     <!-- Attractive Christmas Special Poster Card -->
@@ -1546,66 +1546,94 @@
           </div>
         </div>
 
-        <!-- TWO COMPACT, SLEEK, REALISTIC OFFER CARDS (Always Visible!) -->
+        <!-- TWO COMPACT CLICK-TO-OPEN GIFTS (Hidden Offers Until User Clicks!) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mt-5">
 
           <!-- GIFT 1: SCHOOL STUDENTS -->
-          <div class="rounded-2xl p-4 sm:p-5 bg-slate-900/80 backdrop-blur-md border border-emerald-400/40 hover:border-yellow-300/80 shadow-xl transition-all duration-200 hover:-translate-y-0.5 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
-                &#127873; School Students
+          <div class="rounded-2xl overflow-hidden shadow-xl">
+            <!-- Closed Gift Cover (Shown by Default) -->
+            <button type="button" id="giftCoverSchool" onclick="revealChristmasGift('school')"
+              class="w-full h-full min-h-[168px] p-5 bg-gradient-to-br from-emerald-800/95 via-emerald-700/90 to-teal-900/95 border-2 border-yellow-300/60 hover:border-yellow-300 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group">
+              <span class="text-4xl mb-2 transition-transform duration-300 group-hover:scale-110">&#127873;</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                Gift #1 &bull; School Students
               </span>
-              <span class="px-2 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-extrabold">
-                85% OFF
-              </span>
-            </div>
-            <h3 class="font-display font-bold text-lg text-white leading-snug">AI Course in Live</h3>
-            <p class="text-slate-300 text-xs mt-1 leading-relaxed flex-1">
-              Live interactive AI classes designed exclusively for school students with certificate.
-            </p>
-            <div class="flex items-baseline gap-2 mt-3 mb-3.5">
-              <span class="text-xs text-slate-400 line-through">&#8377;20,000</span>
-              <span class="font-display font-800 text-2xl text-yellow-300">&#8377;3,000</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <a href="enroll.html?course=ai-school"
-                class="flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 font-extrabold text-xs transition">
-                Enroll Now &rarr;
-              </a>
-              <a href="signup.html"
-                class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/15 transition">
-                Details
-              </a>
+              <span class="font-display font-bold text-base text-white">Tap to Open Your Gift</span>
+              <span class="text-emerald-100/85 text-[11px] mt-1">Click to reveal Santa&rsquo;s surprise offer &rarr;</span>
+            </button>
+
+            <!-- Opened Offer Card (Hidden Until Clicked!) -->
+            <div id="giftOfferSchool" class="hidden rounded-2xl p-4 sm:p-5 bg-slate-900/90 backdrop-blur-md border border-emerald-400/50 hover:border-yellow-300/80 shadow-xl transition-all duration-200 flex-col h-full">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
+                  &#127873; School Students
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-extrabold">
+                  85% OFF
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white leading-snug">AI Course in Live</h3>
+              <p class="text-slate-300 text-xs mt-1 leading-relaxed flex-1">
+                Live interactive AI classes designed exclusively for school students with certificate.
+              </p>
+              <div class="flex items-baseline gap-2 mt-3 mb-3.5">
+                <span class="text-xs text-slate-400 line-through">&#8377;20,000</span>
+                <span class="font-display font-800 text-2xl text-yellow-300">&#8377;3,000</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="enroll.html?course=ai-school"
+                  class="flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 font-extrabold text-xs transition">
+                  Enroll Now &rarr;
+                </a>
+                <a href="signup.html"
+                  class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/15 transition">
+                  Details
+                </a>
+              </div>
             </div>
           </div>
 
           <!-- GIFT 2: COLLEGE / JOB SEEKERS -->
-          <div class="rounded-2xl p-4 sm:p-5 bg-slate-900/80 backdrop-blur-md border border-rose-400/40 hover:border-yellow-300/80 shadow-xl transition-all duration-200 hover:-translate-y-0.5 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-[10px] font-extrabold uppercase tracking-wider">
-                &#127873; College / Job Seekers
+          <div class="rounded-2xl overflow-hidden shadow-xl">
+            <!-- Closed Gift Cover (Shown by Default) -->
+            <button type="button" id="giftCoverCollege" onclick="revealChristmasGift('college')"
+              class="w-full h-full min-h-[168px] p-5 bg-gradient-to-br from-rose-800/95 via-red-700/90 to-purple-900/95 border-2 border-yellow-300/60 hover:border-yellow-300 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group">
+              <span class="text-4xl mb-2 transition-transform duration-300 group-hover:scale-110">&#127873;</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                Gift #2 &bull; College / Job Seekers
               </span>
-              <span class="px-2 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-extrabold">
-                75% OFF
-              </span>
-            </div>
-            <h3 class="font-display font-bold text-lg text-white leading-snug">Training &amp; Placement Program</h3>
-            <p class="text-slate-300 text-xs mt-1 leading-relaxed flex-1">
-              4-month intensive program with direct on-campus recruitment &amp; placement support.
-            </p>
-            <div class="flex items-baseline gap-2 mt-3 mb-3.5">
-              <span class="text-xs text-slate-400 line-through">&#8377;60,000</span>
-              <span class="font-display font-800 text-2xl text-yellow-300">&#8377;15,000</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <a href="signup.html"
-                class="flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 font-extrabold text-xs transition">
-                View Details &rarr;
-              </a>
-              <a href="enroll.html"
-                class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/15 transition">
-                Apply
-              </a>
+              <span class="font-display font-bold text-base text-white">Tap to Open Your Gift</span>
+              <span class="text-rose-100/85 text-[11px] mt-1">Click to reveal Santa&rsquo;s surprise offer &rarr;</span>
+            </button>
+
+            <!-- Opened Offer Card (Hidden Until Clicked!) -->
+            <div id="giftOfferCollege" class="hidden rounded-2xl p-4 sm:p-5 bg-slate-900/90 backdrop-blur-md border border-rose-400/50 hover:border-yellow-300/80 shadow-xl transition-all duration-200 flex-col h-full">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-[10px] font-extrabold uppercase tracking-wider">
+                  &#127873; College / Job Seekers
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-extrabold">
+                  75% OFF
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white leading-snug">Training &amp; Placement Program</h3>
+              <p class="text-slate-300 text-xs mt-1 leading-relaxed flex-1">
+                4-month intensive program with direct on-campus recruitment &amp; placement support.
+              </p>
+              <div class="flex items-baseline gap-2 mt-3 mb-3.5">
+                <span class="text-xs text-slate-400 line-through">&#8377;60,000</span>
+                <span class="font-display font-800 text-2xl text-yellow-300">&#8377;15,000</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="signup.html"
+                  class="flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 font-extrabold text-xs transition">
+                  View Details &rarr;
+                </a>
+                <a href="enroll.html"
+                  class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/15 transition">
+                  Apply
+                </a>
+              </div>
             </div>
           </div>
 
@@ -2395,7 +2423,7 @@
   </div>
 
   <script>
-    // ========== Christmas Poster Overlay (No Auto-Timer — Stays Visible Until Closed) ==========
+    // ========== Christmas Poster Overlay (Appears After 6s Active, No Auto-Close Timer) ==========
     (function initChristmasSplash() {
       const splash = document.getElementById('christmasSplash');
       const closeBtn = document.getElementById('closeSplashBtn');
@@ -2403,6 +2431,17 @@
       if (!splash) return;
 
       let closed = false;
+      let opened = false;
+
+      function showSplash() {
+        if (closed || opened) return;
+        opened = true;
+        splash.style.display = 'flex';
+        // Trigger reflow so fade-in transition runs smoothly
+        void splash.offsetWidth;
+        splash.classList.remove('is-hidden');
+      }
+
       function hideSplash() {
         if (closed) return;
         closed = true;
@@ -2412,15 +2451,30 @@
         }, 650);
       }
 
-      if (closeBtn) closeBtn.addEventListener('click', hideSplash);
-      if (enterBtn) enterBtn.addEventListener('click', hideSplash);
+      // Show poster after 6 seconds of website being active
+      const showTimer = setTimeout(showSplash, 6000);
+
+      if (closeBtn) closeBtn.addEventListener('click', () => { clearTimeout(showTimer); hideSplash(); });
+      if (enterBtn) enterBtn.addEventListener('click', () => { clearTimeout(showTimer); hideSplash(); });
       splash.addEventListener('click', (e) => {
-        if (e.target === splash) hideSplash();
+        if (e.target === splash) { clearTimeout(showTimer); hideSplash(); }
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !closed) hideSplash();
+        if (e.key === 'Escape' && opened && !closed) { clearTimeout(showTimer); hideSplash(); }
       });
     })();
+
+    // ========== Click-to-Open Gift Boxes (Offers Stay Hidden Until User Clicks) ==========
+    window.revealChristmasGift = function (type) {
+      const isSchool = type === 'school';
+      const cover = document.getElementById(isSchool ? 'giftCoverSchool' : 'giftCoverCollege');
+      const offer = document.getElementById(isSchool ? 'giftOfferSchool' : 'giftOfferCollege');
+      if (cover) cover.classList.add('hidden');
+      if (offer) {
+        offer.classList.remove('hidden');
+        offer.classList.add('flex');
+      }
+    };
 
     // ========== Infinite Auto-Playing Christmas Video Loop (Runs Continuously!) ==========
     (function initChristmasVideoLoop() {
