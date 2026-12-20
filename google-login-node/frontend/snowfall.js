@@ -26,6 +26,7 @@
   }
 
   function getResolvedTheme() {
+    if (!hasNativeColorSchemeSupport()) return 'dark';
     const stored = getStoredTheme();
     if (stored) return stored;
     const meta = document.querySelector('meta[name="color-scheme"]');
@@ -88,8 +89,14 @@
   window.__agsSetTheme = setTheme;
   window.__agsToggleTheme = toggleTheme;
 
+  // Only the home page (with <meta name="color-scheme">) gets Light/Dark switching.
+  // All other pages stay strictly in Dark Mode.
+  const isHomePage = hasNativeColorSchemeSupport();
+
   // Apply initial theme immediately
-  const initialTheme = getStoredTheme() || (hasNativeColorSchemeSupport() ? getResolvedTheme() : 'light');
+  const initialTheme = isHomePage
+    ? (getStoredTheme() || getResolvedTheme())
+    : 'dark';
   document.documentElement.setAttribute('data-ags-theme', initialTheme);
 
   function injectStyles() {
@@ -226,11 +233,44 @@
       'html[data-ags-theme="dark"] .form-card,',
       'html[data-ags-theme="dark"] .panel,',
       'html[data-ags-theme="dark"] .solution-box,',
+      'html[data-ags-theme="dark"] .wall-sticker,',
+      'html[data-ags-theme="dark"] .sticker-lavender,',
+      'html[data-ags-theme="dark"] .sticker-mint,',
+      'html[data-ags-theme="dark"] .sticker-sky,',
       'html[data-ags-theme="dark"] header.bg-white,',
       'html[data-ags-theme="dark"] nav.bg-white,',
       'html[data-ags-theme="dark"] footer.bg-white {',
+      '  background: #161827 !important;',
       '  background-color: #161827 !important;',
       '  color: #F1F5F9 !important;',
+      '  border-color: #2D3148 !important;',
+      '}',
+      'html[data-ags-theme="dark"] .wall-sticker mark {',
+      '  background-color: rgba(250, 204, 21, 0.2) !important;',
+      '  color: #FDE68A !important;',
+      '  padding: 0.05em 0.3em;',
+      '  border-radius: 4px;',
+      '}',
+      'html[data-ags-theme="dark"] .wall-sticker.sticker-lavender mark {',
+      '  background-color: rgba(139, 92, 246, 0.28) !important;',
+      '  color: #DDD6FE !important;',
+      '}',
+      'html[data-ags-theme="dark"] .wall-sticker.sticker-mint mark {',
+      '  background-color: rgba(16, 185, 129, 0.25) !important;',
+      '  color: #A7F3D0 !important;',
+      '}',
+      'html[data-ags-theme="dark"] .wall-sticker.sticker-sky mark {',
+      '  background-color: rgba(14, 165, 233, 0.25) !important;',
+      '  color: #BAE6FD !important;',
+      '}',
+      'html[data-ags-theme="dark"] .wall-sticker-quote,',
+      'html[data-ags-theme="dark"] .wall-sticker-author h4 {',
+      '  color: #F8FAFC !important;',
+      '}',
+      'html[data-ags-theme="dark"] .wall-sticker-author p {',
+      '  color: #CBD5E1 !important;',
+      '}',
+      'html[data-ags-theme="dark"] .wall-sticker-author {',
       '  border-color: #2D3148 !important;',
       '}',
       /* Override light gradients (e.g. from-white, from-amber-50) in dark mode */
@@ -451,20 +491,12 @@
     const toggleBtn = null;
     const toggleLabel = null;
 
-    // Add White/Dark toggle button on all pages that don't already have [data-theme-toggle] in navbar
-    const hasNavbarThemeBtn = document.querySelector('[data-theme-toggle]');
-    if (!hasNavbarThemeBtn && !document.getElementById('agsGlobalThemeBtn')) {
-      const themeBtn = document.createElement('button');
-      themeBtn.id = 'agsGlobalThemeBtn';
-      themeBtn.type = 'button';
-      themeBtn.setAttribute('aria-label', 'Toggle white or dark mode');
-      themeBtn.innerHTML = '<span class="ags-theme-icon" aria-hidden="true">&#9790;</span><span class="ags-theme-label">Dark</span>';
-      themeBtn.addEventListener('click', toggleTheme);
-      controlsWrap.appendChild(themeBtn);
-    }
+    // Non-home pages are strictly Dark Mode only — remove any floating Light/Dark toggle button.
+    const existingThemeBtn = document.getElementById('agsGlobalThemeBtn');
+    if (!isHomePage && existingThemeBtn) existingThemeBtn.remove();
 
-    // Also keep any existing [data-theme-toggle] buttons in sync with our canvas theme
-    if (hasNavbarThemeBtn) {
+    const hasNavbarThemeBtn = document.querySelector('[data-theme-toggle]');
+    if (isHomePage && hasNavbarThemeBtn) {
       document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
           setTimeout(() => {
@@ -478,12 +510,16 @@
 
     window.addEventListener('storage', (e) => {
       if (e.key === THEME_STORAGE_KEY) {
+        if (!isHomePage) {
+          document.documentElement.setAttribute('data-ags-theme', 'dark');
+          return;
+        }
         const next = (e.newValue === 'light' || e.newValue === 'dark') ? e.newValue : 'light';
         applyThemeToDocument(next);
       }
     });
 
-    syncThemeButtons(getResolvedTheme());
+    syncThemeButtons(isHomePage ? getResolvedTheme() : 'dark');
 
     // ================= CANVAS SNOW + BOTTOM ACCUMULATION + PLOW TRUCK + CARD SNOW =================
     let canvas = document.getElementById('snow-canvas');
