@@ -2264,6 +2264,94 @@ app.get('/api/contacts', async (req, res) => {
 });
 
 // ==========================================================
+// CAREERS / TEACHER HIRING APPLICATION API (MongoDB / Freebase)
+// ==========================================================
+
+const CareerApplication = require('./models/CareerApplication');
+
+app.post('/api/careers/apply', async (req, res) => {
+    try {
+        const {
+            name,
+            email,
+            phone,
+            role,
+            experience,
+            availability,
+            skills,
+            profileUrl,
+            bio
+        } = req.body;
+
+        if (!name || !email || !phone || !role || !experience || !availability || !skills || !bio) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please fill in all required fields.'
+            });
+        }
+
+        const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress || null;
+        const userAgent = req.headers['user-agent'] || null;
+
+        const application = new CareerApplication({
+            name: String(name).trim(),
+            email: String(email).trim().toLowerCase(),
+            phone: String(phone).trim(),
+            role: String(role).trim(),
+            experience: String(experience).trim(),
+            availability: String(availability).trim(),
+            skills: String(skills).trim(),
+            profileUrl: profileUrl ? String(profileUrl).trim() : '',
+            bio: String(bio).trim(),
+            status: 'NEW',
+            ipAddress: Array.isArray(ipAddress)
+                ? ipAddress[0]
+                : (typeof ipAddress === 'string' ? ipAddress.split(',')[0].trim() : ipAddress),
+            userAgent
+        });
+
+        await application.save();
+
+        console.log(`✅ [CAREER APPLICATION SAVED TO MONGODB/FREEBASE] ID: ${application._id}`);
+        console.log(`   Applicant: ${application.name} <${application.email}> | Role: ${application.role}`);
+
+        return res.status(201).json({
+            success: true,
+            id: application._id,
+            message: 'Your teaching application has been saved successfully! Our hiring team will review it within 48 hours.'
+        });
+    } catch (err) {
+        console.error('Career application endpoint error:', err);
+        return res.status(500).json({
+            success: false,
+            message: 'Could not save your application right now. Please try again or email agsacademys@gmail.com.'
+        });
+    }
+});
+
+// GET /api/careers/applications - Retrieve recent teacher applications from MongoDB
+app.get('/api/careers/applications', async (req, res) => {
+    try {
+        const limit = Math.min(parseInt(req.query.limit, 10) || 50, 100);
+        const applications = await CareerApplication.find()
+            .sort({ createdAt: -1 })
+            .limit(limit)
+            .lean();
+        return res.json({
+            success: true,
+            count: applications.length,
+            applications
+        });
+    } catch (err) {
+        console.error('Error fetching career applications:', err);
+        return res.status(500).json({
+            success: false,
+            message: 'Error retrieving career applications.'
+        });
+    }
+});
+
+// ==========================================================
 // VISITOR COUNTER - TRAINING CUM PLACEMENT DETAILS PAGE
 // Baseline starts at 593 and updates with real visitors
 // ==========================================================

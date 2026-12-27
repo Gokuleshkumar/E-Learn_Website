@@ -514,8 +514,10 @@
               <textarea id="appBio" rows="4" required placeholder="Share your experience, projects, or why you enjoy mentoring students..." class="field resize-y"></textarea>
             </div>
 
-            <button type="submit"
-              class="w-full py-3 rounded-lg bg-[#6366F1] hover:bg-[#4F46E5] text-white text-sm font-semibold transition">
+            <div id="applicationError" class="hidden rounded-lg bg-rose-500/15 border border-rose-400/40 px-4 py-3 text-xs text-rose-200"></div>
+
+            <button type="submit" id="submitAppBtn"
+              class="w-full py-3 rounded-lg bg-[#6366F1] hover:bg-[#4F46E5] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold transition">
               Submit Application
             </button>
 
@@ -529,18 +531,19 @@
             <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-400 flex items-center justify-center text-lg mb-4">
               <i class="fas fa-check"></i>
             </div>
-            <h3 class="font-display font-700 text-xl text-white">Application Ready to Send</h3>
+            <h3 class="font-display font-700 text-xl text-white">Application Submitted Successfully!</h3>
             <p class="text-[#9AA4B2] text-sm mt-2 max-w-md mx-auto leading-relaxed">
-              Thank you, <strong id="confirmName" class="text-white">Educator</strong>. Click below to send your completed application to <span class="text-white">agsacademys@gmail.com</span>.
+              Thank you, <strong id="confirmName" class="text-white">Educator</strong>. Your application has been saved to our database and our hiring team will review it within 48 hours.
             </p>
+            <p id="confirmAppId" class="text-xs font-mono text-[#818CF8] mt-3"></p>
             <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a id="confirmMailtoLink" href="mailto:agsacademys@gmail.com"
                 class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#6366F1] hover:bg-[#4F46E5] text-white font-semibold text-sm transition">
-                Open &amp; Send Email
+                Also Send via Email
               </a>
               <button type="button" id="resetAppFormBtn"
                 class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#181F2C] hover:bg-[#222B3C] text-[#E2E8F0] font-medium text-sm border border-[#313C50] transition">
-                Edit Application
+                Submit Another
               </button>
             </div>
           </div>
@@ -627,51 +630,91 @@
     };
 
     const form = document.getElementById('teacherApplicationForm');
+    const submitAppBtn = document.getElementById('submitAppBtn');
+    const errorBox = document.getElementById('applicationError');
     const successBox = document.getElementById('applicationSuccess');
     const confirmName = document.getElementById('confirmName');
+    const confirmAppId = document.getElementById('confirmAppId');
     const confirmMailtoLink = document.getElementById('confirmMailtoLink');
     const resetBtn = document.getElementById('resetAppFormBtn');
 
     if (form) {
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const name = document.getElementById('appName').value.trim();
-        const email = document.getElementById('appEmail').value.trim();
-        const phone = document.getElementById('appPhone').value.trim();
-        const role = document.getElementById('appRole').value;
-        const exp = document.getElementById('appExp').value;
-        const availability = document.getElementById('appAvailability').value;
-        const skills = document.getElementById('appSkills').value.trim();
-        const link = document.getElementById('appLink').value.trim() || 'Not provided';
-        const bio = document.getElementById('appBio').value.trim();
-
-        const subject = `Teacher Application: ${role} - ${name}`;
-        const body = [
-          'Hello AGS Academys Hiring Team,',
-          '',
-          `I would like to apply for the "${role}" teaching position.`,
-          '',
-          `Full Name: ${name}`,
-          `Email: ${email}`,
-          `Phone / WhatsApp: ${phone}`,
-          `Experience: ${exp}`,
-          `Availability: ${availability}`,
-          `Core Skills: ${skills}`,
-          `Profile / Resume URL: ${link}`,
-          '',
-          'Teaching Background:',
-          bio,
-          '',
-          'Regards,',
-          name
-        ].join('\n');
-
-        if (confirmName) confirmName.textContent = name || 'Educator';
-        if (confirmMailtoLink) {
-          confirmMailtoLink.href = `mailto:agsacademys@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (errorBox) {
+          errorBox.classList.add('hidden');
+          errorBox.textContent = '';
         }
-        form.classList.add('hidden');
-        successBox?.classList.remove('hidden');
+
+        const payload = {
+          name: document.getElementById('appName').value.trim(),
+          email: document.getElementById('appEmail').value.trim(),
+          phone: document.getElementById('appPhone').value.trim(),
+          role: document.getElementById('appRole').value,
+          experience: document.getElementById('appExp').value,
+          availability: document.getElementById('appAvailability').value,
+          skills: document.getElementById('appSkills').value.trim(),
+          profileUrl: document.getElementById('appLink').value.trim(),
+          bio: document.getElementById('appBio').value.trim()
+        };
+
+        const originalBtnText = submitAppBtn ? submitAppBtn.textContent : 'Submit Application';
+        if (submitAppBtn) {
+          submitAppBtn.disabled = true;
+          submitAppBtn.textContent = 'Submitting...';
+        }
+
+        try {
+          const apiBase = window.location.origin.includes(':5500') ? 'http://localhost:5000' : '';
+          const res = await fetch(`${apiBase}/api/careers/apply`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (!res.ok || !data.success) {
+            throw new Error(data.message || 'Unable to submit application.');
+          }
+
+          const subject = `Teacher Application: ${payload.role} - ${payload.name}`;
+          const body = [
+            'Hello AGS Academys Hiring Team,',
+            '',
+            `Application Reference ID: ${data.id}`,
+            `Full Name: ${payload.name}`,
+            `Email: ${payload.email}`,
+            `Phone / WhatsApp: ${payload.phone}`,
+            `Role: ${payload.role}`,
+            `Experience: ${payload.experience}`,
+            `Availability: ${payload.availability}`,
+            `Core Skills: ${payload.skills}`,
+            `Profile / Resume URL: ${payload.profileUrl || 'Not provided'}`,
+            '',
+            'Teaching Background:',
+            payload.bio
+          ].join('\n');
+
+          if (confirmName) confirmName.textContent = payload.name || 'Educator';
+          if (confirmAppId) confirmAppId.textContent = data.id ? `Reference ID: ${data.id}` : '';
+          if (confirmMailtoLink) {
+            confirmMailtoLink.href = `mailto:agsacademys@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          }
+
+          form.reset();
+          form.classList.add('hidden');
+          successBox?.classList.remove('hidden');
+        } catch (err) {
+          if (errorBox) {
+            errorBox.textContent = err.message || 'An error occurred. Please try again.';
+            errorBox.classList.remove('hidden');
+          }
+        } finally {
+          if (submitAppBtn) {
+            submitAppBtn.disabled = false;
+            submitAppBtn.textContent = originalBtnText;
+          }
+        }
       });
     }
 
