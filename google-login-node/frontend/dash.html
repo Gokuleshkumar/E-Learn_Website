@@ -5,6 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - AGS Academys</title>
+  <script>
+    try {
+      const pending = sessionStorage.getItem('ags_post_login_redirect');
+      if (pending && !pending.startsWith('//') && !pending.includes('://') && !/^javascript:/i.test(pending)) {
+        sessionStorage.removeItem('ags_post_login_redirect');
+        window.location.replace(pending);
+      }
+    } catch (_) {}
+  </script>
   <!-- Favicon / Brand Logo -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">

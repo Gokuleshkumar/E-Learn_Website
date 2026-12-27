@@ -1291,7 +1291,7 @@ app.post(
                 "data-science": 8999,
                 "machine-learning": 9499,
                 "quantum-computing": 10999,
-                "interview-prep": 4999,
+                "interview-prep": 2499,
                 "problem-solving-dsa": 4999,
                 "training-placement": 14999,
                 "default": 4499
