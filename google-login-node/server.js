@@ -1290,7 +1290,8 @@ app.post(
                 "ui-ux": 5499,
                 "data-science": 8999,
                 "machine-learning": 9499,
-                "quantum-computing": 11999,
+                "quantum-computing": 10999,
+                "interview-prep": 4999,
                 "problem-solving-dsa": 4999,
                 "training-placement": 14999,
                 "default": 4499
