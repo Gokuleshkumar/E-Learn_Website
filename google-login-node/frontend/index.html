@@ -698,387 +698,10 @@
     input[type="password"]::-ms-clear {
       display: none;
     }
-
-    /* ================= 3s CHRISTMAS SPLASH POSTER ================= */
-    #christmasSplash {
-      position: fixed;
-      inset: 0;
-      z-index: 10050;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background:
-        linear-gradient(180deg, rgba(5, 11, 31, 0.35) 0%, rgba(5, 11, 31, 0.55) 100%),
-        url('christmas_scenes/poster_bg.jpg') center/cover no-repeat;
-      overflow: hidden;
-      padding: 1rem;
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s ease;
-    }
-    #christmasSplash.is-hidden {
-      opacity: 0;
-      transform: scale(1.03);
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .splash-stars {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,0.9), transparent),
-        radial-gradient(2px 2px at 26% 8%, rgba(254,240,138,0.95), transparent),
-        radial-gradient(1.5px 1.5px at 44% 22%, rgba(255,255,255,0.85), transparent),
-        radial-gradient(2.5px 2.5px at 66% 12%, rgba(254,240,138,0.9), transparent),
-        radial-gradient(2px 2px at 84% 20%, rgba(255,255,255,0.9), transparent),
-        radial-gradient(1.5px 1.5px at 92% 38%, rgba(254,240,138,0.85), transparent),
-        radial-gradient(2px 2px at 18% 42%, rgba(255,255,255,0.75), transparent),
-        radial-gradient(2px 2px at 78% 46%, rgba(255,255,255,0.8), transparent);
-      animation: splashTwinkle 2.4s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-    @keyframes splashTwinkle {
-      0% { opacity: 0.55; }
-      100% { opacity: 1; }
-    }
-    .splash-snow-ground {
-      position: absolute;
-      left: -5%;
-      right: -5%;
-      bottom: -24px;
-      height: 110px;
-      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
-      border-radius: 50% 50% 0 0 / 60px 60px 0 0;
-      box-shadow: 0 -10px 40px rgba(255, 255, 255, 0.25);
-      pointer-events: none;
-    }
-    .splash-tree {
-      position: absolute;
-      bottom: 42px;
-      pointer-events: none;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
-      transform-origin: bottom center;
-      animation: treeSway 3.5s ease-in-out infinite;
-    }
-    .splash-tree-left { left: clamp(6px, 5vw, 72px); width: clamp(120px, 18vw, 230px); }
-    .splash-tree-right { right: clamp(6px, 5vw, 72px); width: clamp(120px, 18vw, 230px); animation-delay: -1.4s; }
-    @keyframes treeSway {
-      0%, 100% { transform: rotate(-1.2deg); }
-      50% { transform: rotate(1.2deg); }
-    }
-    .splash-light-blink {
-      animation: lightBlink 1.1s ease-in-out infinite alternate;
-    }
-    .splash-light-blink-alt {
-      animation: lightBlink 1.1s ease-in-out 0.55s infinite alternate;
-    }
-    @keyframes lightBlink {
-      0% { opacity: 0.45; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.15); }
-    }
-    .splash-poster {
-      position: relative;
-      z-index: 2;
-      max-width: 560px;
-      width: 100%;
-      border-radius: 1.75rem;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(253, 224, 71, 0.42);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(250, 204, 21, 0.16);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding: 2rem 1.75rem 1.5rem;
-      text-align: center;
-      color: #fff;
-      animation: posterPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes posterPop {
-      0% { opacity: 0; transform: translateY(22px) scale(0.93); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .splash-progress-track {
-      width: 100%;
-      height: 5px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.16);
-      overflow: hidden;
-      margin-top: 1.15rem;
-    }
-    .splash-progress-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #ef4444, #fde047, #22c55e);
-      transform-origin: left center;
-      animation: splashCountdown 3s linear forwards;
-    }
-    @keyframes splashCountdown {
-      0% { transform: scaleX(0); }
-      100% { transform: scaleX(1); }
-    }
-
-    /* ================= CHRISTMAS HORSE & GIFTS SECTION ================= */
-    #christmas-gifts {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 15%, rgba(250, 204, 21, 0.14), transparent 36%),
-        radial-gradient(circle at 82% 20%, rgba(220, 38, 38, 0.16), transparent 38%),
-        linear-gradient(180deg, #071026 0%, #0f1c3f 56%, #132a4f 100%);
-      color: #fff;
-    }
-    .xmas-scroll-stage {
-      opacity: 0;
-      transform: translateY(34px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #christmas-gifts.is-inview .xmas-scroll-stage {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .xmas-horse-wrap {
-      transform: translateX(-95px);
-      opacity: 0.15;
-      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
-    }
-    #christmas-gifts.is-inview .xmas-horse-wrap {
-      transform: translateX(0);
-      opacity: 1;
-    }
-    .horse-gallop {
-      animation: horseBob 1.35s ease-in-out infinite;
-      transform-origin: center bottom;
-    }
-    @keyframes horseBob {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(-1.2deg); }
-    }
-    .gift-box-btn {
-      position: relative;
-      border-radius: 1.5rem;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-      cursor: pointer;
-    }
-    .gift-box-btn:hover {
-      transform: translateY(-8px) scale(1.02);
-    }
-    .gift-box-btn:hover .gift-lid {
-      transform: translateY(-10px) rotate(-6deg);
-    }
-    .gift-box-btn.is-opened .gift-lid {
-      transform: translateY(-30px) rotate(-18deg);
-      opacity: 0.88;
-    }
-    .gift-lid {
-      transform-origin: left bottom;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-    }
-    .gift-wiggle {
-      animation: giftWiggle 2.8s ease-in-out infinite;
-    }
-    .xmas-story-frame {
-      position: relative;
-      border-radius: 1.75rem;
-      overflow: hidden;
-      background: #050b1f;
-      border: 2px solid rgba(253, 224, 71, 0.55);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 60px rgba(250, 204, 21, 0.12);
-    }
-    .xmas-cinema-viewport {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #050b1f;
-    }
-    .xmas-cinema-slide {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transform: scale(1.0);
-      transition: opacity 0.95s ease-in-out, transform 4.5s ease-out;
-      will-change: opacity, transform;
-    }
-    .xmas-cinema-slide.is-active {
-      opacity: 1;
-      z-index: 1;
-    }
-    .xmas-cinema-slide[data-scene="1"].is-active {
-      transform: scale(1.08) translateX(1.2%);
-    }
-    .xmas-cinema-slide[data-scene="2"].is-active {
-      transform: scale(1.07) translateX(-1%);
-    }
-    .xmas-cinema-slide[data-scene="3"].is-active {
-      transform: scale(1.05);
-    }
-    .xmas-cinema-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background:
-        linear-gradient(180deg, rgba(5, 11, 31, 0.52) 0%, rgba(5, 11, 31, 0) 24%, rgba(5, 11, 31, 0) 64%, rgba(5, 11, 31, 0.88) 100%);
-    }
-    .xmas-cinema-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 4;
-      padding: 1rem 1.25rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    .xmas-chapter-dot {
-      height: 5px;
-      flex: 1;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.25);
-      overflow: hidden;
-      cursor: pointer;
-      border: none;
-      padding: 0;
-    }
-    .xmas-chapter-dot-fill {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #fde047, #f59e0b);
-      border-radius: 9999px;
-    }
-    .xmas-chapter-dot.is-done .xmas-chapter-dot-fill {
-      width: 100% !important;
-      transition: none;
-    }
-    .xmas-chapter-dot.is-playing .xmas-chapter-dot-fill {
-      width: 100%;
-      transition: width 3.2s linear;
-    }
-    .xmas-sparkle-float {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, #fef08a 0%, rgba(253, 224, 71, 0) 70%);
-      pointer-events: none;
-      z-index: 3;
-      animation: cinemaSparkle 3.2s ease-in-out infinite;
-    }
-    @keyframes cinemaSparkle {
-      0%, 100% { opacity: 0.15; transform: translateY(0) scale(0.8); }
-      50% { opacity: 0.95; transform: translateY(-18px) scale(1.35); }
-    }
-    .xmas-offer-reveal {
-      opacity: 0;
-      transform: translateY(28px) scale(0.96);
-      max-height: 0;
-      overflow: hidden;
-      pointer-events: none;
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.8s ease;
-    }
-    #christmas-gifts.phase-open .xmas-offer-reveal {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      max-height: 920px;
-      pointer-events: auto;
-    }
-
-    /* ================= GIFT REVEAL MODAL ================= */
-    #giftRevealModal {
-      position: fixed;
-      inset: 0;
-      z-index: 10060;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      background: rgba(5, 10, 25, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-    #giftRevealModal.is-open {
-      display: flex;
-    }
-    .gift-modal-card {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 1.75rem;
-      overflow: hidden;
-      animation: posterPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .confetti-piece {
-      position: absolute;
-      width: 9px;
-      height: 14px;
-      border-radius: 2px;
-      pointer-events: none;
-      animation: confettiFall 1.4s ease-out forwards;
-    }
-    @keyframes confettiFall {
-      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
-      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(540deg) scale(0.5); }
-    }
   </style>
 </head>
 
 <body class="flex flex-col min-h-screen">
-
-  <!-- ================= CHRISTMAS SPECIAL POSTER (Appears After 6s Active) ================= -->
-  <div id="christmasSplash" class="is-hidden" style="display: none;" role="dialog" aria-modal="true" aria-label="AGS Academys Christmas Special Poster">
-    <div class="splash-stars"></div>
-
-    <!-- Attractive Christmas Special Poster Card -->
-    <div class="splash-poster">
-      <button type="button" id="closeSplashBtn"
-        class="absolute top-3.5 right-3.5 text-xs font-bold px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/25 text-white/90 border border-white/15 transition">
-        Skip &times;
-      </button>
-
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-600/90 border border-yellow-300/60 text-yellow-200 text-xs font-extrabold uppercase tracking-wider mb-3 shadow-md">
-        <span>&#127876;</span>
-        <span>Merry Christmas Special Poster</span>
-        <span>&#10024;</span>
-      </div>
-
-      <h1 class="font-display font-800 text-3xl sm:text-4xl tracking-tight text-white leading-tight">
-        AGS <span class="text-yellow-300">Academys</span>
-      </h1>
-      <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-md mx-auto leading-relaxed">
-        Celebrate this Christmas with two magical career gifts &mdash; scroll down after All Courses to unwrap yours!
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 text-left">
-        <div class="rounded-2xl bg-emerald-500/20 border border-emerald-400/45 p-3.5">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">&#127873; School Students</div>
-          <div class="font-display font-bold text-white text-base mt-0.5">AI Course in Live</div>
-          <div class="inline-flex items-center gap-2 mt-1.5">
-            <span class="px-2.5 py-0.5 rounded-full bg-yellow-300 text-slate-900 font-extrabold text-xs">
-              &#8377;3,000 &bull; 85% OFF
-            </span>
-          </div>
-        </div>
-        <div class="rounded-2xl bg-rose-500/20 border border-rose-400/45 p-3.5">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-200">&#127873; College / Job Seekers</div>
-          <div class="font-display font-bold text-white text-base mt-0.5">Training &amp; Placement</div>
-          <div class="inline-flex items-center gap-2 mt-1.5">
-            <span class="px-2.5 py-0.5 rounded-full bg-yellow-300 text-slate-900 font-extrabold text-xs">₹15,000 &bull; 75% OFF</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <button type="button" id="enterFromSplashBtn"
-          class="w-full sm:w-auto px-7 py-3 rounded-xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 font-extrabold text-sm shadow-lg transition-transform hover:scale-[1.03]">
-          Explore Website &amp; Gifts &rarr;
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- ================= NAVBAR ================= -->
   <header class="sticky top-0 z-50 bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--nav-border)] transition-colors">
@@ -1279,366 +902,157 @@
 
   <div class="flex-grow">
 
-    <!-- ================= COURSES ================= -->
-    <section id="courses" class="py-16" style="background: linear-gradient(180deg, var(--paper) 0%, var(--surface) 100%);">
-      <div class="max-w-7xl mx-auto px-4 lg:px-6">
-        <div class="text-center mb-10">
+    <!-- ================= COURSES (Compact 3-per-row Grid + Show More) ================= -->
+    <section id="courses" class="py-14" style="background: linear-gradient(180deg, var(--paper) 0%, var(--surface) 100%);">
+      <div class="max-w-6xl mx-auto px-4 lg:px-6">
+        <div class="text-center mb-8">
           <h2 class="font-display font-700 text-3xl text-[var(--ink)]">Explore our courses</h2>
-          <p class="text-[var(--ink-soft)] mt-1">Hand-picked programs, taught live, backed by an internship track.</p>
+          <p class="text-[var(--ink-soft)] mt-1 text-sm sm:text-base">Hand-picked programs, taught live, backed by an internship track.</p>
         </div>
 
-        <div class="carousel-wrapper" id="courseCarousel">
-          <!-- Left Arrow -->
-          <button class="carousel-nav-btn btn-prev" onclick="carouselPrev()" aria-label="Previous course">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+        <div id="coursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+
+          <!-- 1. Front End -->
+          <div class="course-card rounded-xl overflow-hidden flex flex-col">
+            <img src="./course_image/fr_banner.jpg" alt="Front End Development" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-display font-700 text-base mb-1 leading-snug">Front End Development</h3>
+              <p class="text-xs text-[var(--ink-soft)] mb-3.5 flex-1 leading-relaxed">HTML, CSS, JavaScript and React — build responsive, modern websites.</p>
+              <div class="flex gap-2 mt-auto">
+                <a href="login.html" class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-xs font-semibold py-2 rounded-lg transition">Enroll now</a>
+                <a href="login.html" class="flex-1 text-center border border-[var(--line)] text-xs font-semibold py-2 rounded-lg hover:border-[var(--ink)] transition">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Back End -->
+          <div class="course-card rounded-xl overflow-hidden flex flex-col">
+            <img src="./course_image/ba_banner.webp" alt="Back End Development" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-display font-700 text-base mb-1 leading-snug">Back End Development</h3>
+              <p class="text-xs text-[var(--ink-soft)] mb-3.5 flex-1 leading-relaxed">Node.js, Express, MongoDB and APIs to power server-side apps.</p>
+              <div class="flex gap-2 mt-auto">
+                <a href="login.html" class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-xs font-semibold py-2 rounded-lg transition">Enroll now</a>
+                <a href="login.html" class="flex-1 text-center border border-[var(--line)] text-xs font-semibold py-2 rounded-lg hover:border-[var(--ink)] transition">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Java -->
+          <div class="course-card rounded-xl overflow-hidden flex flex-col">
+            <img src="./course_image/java_banner.jpg" alt="Java Programming" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-display font-700 text-base mb-1 leading-snug">Java Programming</h3>
+              <p class="text-xs text-[var(--ink-soft)] mb-3.5 flex-1 leading-relaxed">OOP, collections and multithreading for robust applications.</p>
+              <div class="flex gap-2 mt-auto">
+                <a href="login.html" class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-xs font-semibold py-2 rounded-lg transition">Enroll now</a>
+                <a href="login.html" class="flex-1 text-center border border-[var(--line)] text-xs font-semibold py-2 rounded-lg hover:border-[var(--ink)] transition">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Python -->
+          <div class="course-card rounded-xl overflow-hidden flex flex-col">
+            <img src="./course_image/python_banner.webp" alt="Python Programming" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-display font-700 text-base mb-1 leading-snug">Python Programming</h3>
+              <p class="text-xs text-[var(--ink-soft)] mb-3.5 flex-1 leading-relaxed">Fundamentals, automation, data analysis and AI/ML foundations.</p>
+              <div class="flex gap-2 mt-auto">
+                <a href="login.html" class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-xs font-semibold py-2 rounded-lg transition">Enroll now</a>
+                <a href="login.html" class="flex-1 text-center border border-[var(--line)] text-xs font-semibold py-2 rounded-lg hover:border-[var(--ink)] transition">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Full Stack Development -->
+          <div class="course-card rounded-xl overflow-hidden flex flex-col">
+            <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?q=80&w=2000" alt="Full Stack Development" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-display font-700 text-base mb-1 leading-snug">Full Stack Development</h3>
+              <p class="text-xs text-[var(--ink-soft)] mb-3.5 flex-1 leading-relaxed">Full-stack track combining frontend and backend to ship complete web apps.</p>
+              <div class="flex gap-2 mt-auto">
+                <a href="login.html" class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-xs font-semibold py-2 rounded-lg transition">Enroll now</a>
+                <a href="login.html" class="flex-1 text-center border border-[var(--line)] text-xs font-semibold py-2 rounded-lg hover:border-[var(--ink)] transition">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. AI -->
+          <div class="course-card rounded-xl overflow-hidden flex flex-col">
+            <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?q=80&w=2000" alt="Artificial Intelligence" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-display font-700 text-base mb-1 leading-snug">Artificial Intelligence</h3>
+              <p class="text-xs text-[var(--ink-soft)] mb-3.5 flex-1 leading-relaxed">Machine learning, neural networks and applied AI project building.</p>
+              <div class="flex gap-2 mt-auto">
+                <a href="login.html" class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-xs font-semibold py-2 rounded-lg transition">Enroll now</a>
+                <a href="login.html" class="flex-1 text-center border border-[var(--line)] text-xs font-semibold py-2 rounded-lg hover:border-[var(--ink)] transition">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. UI/UX -->
+          <div class="course-card rounded-xl overflow-hidden flex flex-col">
+            <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=2000" alt="UI/UX Design" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-display font-700 text-base mb-1 leading-snug">UI/UX Design</h3>
+              <p class="text-xs text-[var(--ink-soft)] mb-3.5 flex-1 leading-relaxed">Wireframing, prototyping and Figma workflows for product design.</p>
+              <div class="flex gap-2 mt-auto">
+                <a href="login.html" class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-xs font-semibold py-2 rounded-lg transition">Enroll now</a>
+                <a href="login.html" class="flex-1 text-center border border-[var(--line)] text-xs font-semibold py-2 rounded-lg hover:border-[var(--ink)] transition">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Data Science -->
+          <div class="course-card rounded-xl overflow-hidden flex flex-col">
+            <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=2000" alt="Data Science" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-display font-700 text-base mb-1 leading-snug">Data Science</h3>
+              <p class="text-xs text-[var(--ink-soft)] mb-3.5 flex-1 leading-relaxed">Statistics, data visualization and predictive modeling with Python.</p>
+              <div class="flex gap-2 mt-auto">
+                <a href="login.html" class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-xs font-semibold py-2 rounded-lg transition">Enroll now</a>
+                <a href="login.html" class="flex-1 text-center border border-[var(--line)] text-xs font-semibold py-2 rounded-lg hover:border-[var(--ink)] transition">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Machine Learning -->
+          <div class="course-card rounded-xl overflow-hidden flex flex-col">
+            <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=2000" alt="Machine Learning" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-display font-700 text-base mb-1 leading-snug">Machine Learning</h3>
+              <p class="text-xs text-[var(--ink-soft)] mb-3.5 flex-1 leading-relaxed">Supervised and unsupervised learning, algorithms and model deployment.</p>
+              <div class="flex gap-2 mt-auto">
+                <a href="login.html" class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-xs font-semibold py-2 rounded-lg transition">Enroll now</a>
+                <a href="login.html" class="flex-1 text-center border border-[var(--line)] text-xs font-semibold py-2 rounded-lg hover:border-[var(--ink)] transition">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10. Problem Solving Using DSA (Hidden until "Show More" is clicked) -->
+          <div class="course-card rounded-xl overflow-hidden hidden flex-col" data-extra-course="true">
+            <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?q=80&w=2000" alt="Problem Solving Using DSA" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-display font-700 text-base mb-1 leading-snug">Problem Solving Using DSA</h3>
+              <p class="text-xs text-[var(--ink-soft)] mb-3.5 flex-1 leading-relaxed">Master Data Structures &amp; Algorithms for top tech interviews.</p>
+              <div class="flex gap-2 mt-auto">
+                <a href="login.html" class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-xs font-semibold py-2 rounded-lg transition">Enroll now</a>
+                <a href="login.html" class="flex-1 text-center border border-[var(--line)] text-xs font-semibold py-2 rounded-lg hover:border-[var(--ink)] transition">Details</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Show More / Show Less Toggle Button -->
+        <div class="text-center mt-8" id="showMoreCoursesWrap">
+          <button type="button" id="showMoreCoursesBtn"
+            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--purple)] hover:text-[var(--purple)] text-[var(--ink)] text-sm font-semibold shadow-sm transition">
+            <span>Show More Courses</span>
+            <svg class="w-4 h-4 transition-transform" id="showMoreCoursesIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-
-          <!-- Track -->
-          <div class="carousel-track" id="carouselTrack">
-
-            <!-- Front End -->
-            <div class="carousel-slide course-card rounded-xl overflow-hidden flex flex-col" data-index="0">
-              <div class="relative">
-                <img src="./course_image/fr_banner.jpg" alt="Front End Development" class="w-full h-44 object-cover">
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <h3 class="font-display font-700 text-lg mb-1">Front End Development</h3>
-                <p class="text-sm text-[var(--ink-soft)] mb-5 flex-1">HTML, CSS, JavaScript and React — build
-                  responsive, modern websites.</p>
-                <div class="flex gap-2 mt-auto">
-                  <a href="login.html"
-                    class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-sm font-semibold py-2.5 rounded-lg transition">Enroll
-                    now</a>
-                  <a href="login.html"
-                    class="flex-1 text-center border border-[var(--line)] text-sm font-semibold py-2.5 rounded-lg hover:border-[var(--ink)] transition">Details</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Back End -->
-            <div class="carousel-slide course-card rounded-xl overflow-hidden flex flex-col" data-index="1">
-              <div class="relative">
-                <img src="./course_image/ba_banner.webp" alt="Back End Development" class="w-full h-44 object-cover">
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <h3 class="font-display font-700 text-lg mb-1">Back End Development</h3>
-                <p class="text-sm text-[var(--ink-soft)] mb-5 flex-1">Node.js, Express, MongoDB and APIs to power
-                  server-side apps.</p>
-                <div class="flex gap-2 mt-auto">
-                  <a href="login.html"
-                    class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-sm font-semibold py-2.5 rounded-lg transition">Enroll
-                    now</a>
-                  <a href="login.html"
-                    class="flex-1 text-center border border-[var(--line)] text-sm font-semibold py-2.5 rounded-lg hover:border-[var(--ink)] transition">Details</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Java -->
-            <div class="carousel-slide course-card rounded-xl overflow-hidden flex flex-col" data-index="2">
-              <div class="relative">
-                <img src="./course_image/java_banner.jpg" alt="Java Programming" class="w-full h-44 object-cover">
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <h3 class="font-display font-700 text-lg mb-1">Java Programming</h3>
-                <p class="text-sm text-[var(--ink-soft)] mb-5 flex-1">OOP, collections and multithreading for robust
-                  applications.</p>
-                <div class="flex gap-2 mt-auto">
-                  <a href="login.html"
-                    class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-sm font-semibold py-2.5 rounded-lg transition">Enroll
-                    now</a>
-                  <a href="login.html"
-                    class="flex-1 text-center border border-[var(--line)] text-sm font-semibold py-2.5 rounded-lg hover:border-[var(--ink)] transition">Details</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Python -->
-            <div class="carousel-slide course-card rounded-xl overflow-hidden flex flex-col" data-index="3">
-              <div class="relative">
-                <img src="./course_image/python_banner.webp" alt="Python Programming" class="w-full h-44 object-cover">
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <h3 class="font-display font-700 text-lg mb-1">Python Programming</h3>
-                <p class="text-sm text-[var(--ink-soft)] mb-5 flex-1">Fundamentals, automation, data analysis and AI/ML
-                  foundations.</p>
-                <div class="flex gap-2 mt-auto">
-                  <a href="login.html"
-                    class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-sm font-semibold py-2.5 rounded-lg transition">Enroll
-                    now</a>
-                  <a href="login.html"
-                    class="flex-1 text-center border border-[var(--line)] text-sm font-semibold py-2.5 rounded-lg hover:border-[var(--ink)] transition">Details</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Full Stack Development -->
-            <div class="carousel-slide course-card rounded-xl overflow-hidden flex flex-col" data-index="4">
-              <div class="relative">
-                <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?q=80&w=2000"
-                  alt="Full Stack Development" class="w-full h-44 object-cover">
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <h3 class="font-display font-700 text-lg mb-1">Full Stack Development</h3>
-                <p class="text-sm text-[var(--ink-soft)] mb-5 flex-1">Full-stack track combining frontend and backend to
-                  ship complete web apps.</p>
-                <div class="flex gap-2 mt-auto">
-                  <a href="login.html"
-                    class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-sm font-semibold py-2.5 rounded-lg transition">Enroll
-                    now</a>
-                  <a href="login.html"
-                    class="flex-1 text-center border border-[var(--line)] text-sm font-semibold py-2.5 rounded-lg hover:border-[var(--ink)] transition">Details</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- AI -->
-            <div class="carousel-slide course-card rounded-xl overflow-hidden flex flex-col" data-index="5">
-              <div class="relative">
-                <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?q=80&w=2000"
-                  alt="Artificial Intelligence" class="w-full h-44 object-cover">
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <h3 class="font-display font-700 text-lg mb-1">Artificial Intelligence</h3>
-                <p class="text-sm text-[var(--ink-soft)] mb-5 flex-1">Machine learning, neural networks and applied AI
-                  project building.</p>
-                <div class="flex gap-2 mt-auto">
-                  <a href="login.html"
-                    class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-sm font-semibold py-2.5 rounded-lg transition">Enroll
-                    now</a>
-                  <a href="login.html"
-                    class="flex-1 text-center border border-[var(--line)] text-sm font-semibold py-2.5 rounded-lg hover:border-[var(--ink)] transition">Details</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- UI/UX -->
-            <div class="carousel-slide course-card rounded-xl overflow-hidden flex flex-col" data-index="6">
-              <div class="relative">
-                <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=2000" alt="UI/UX Design"
-                  class="w-full h-44 object-cover">
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <h3 class="font-display font-700 text-lg mb-1">UI/UX Design</h3>
-                <p class="text-sm text-[var(--ink-soft)] mb-5 flex-1">Wireframing, prototyping and Figma workflows for
-                  product design.</p>
-                <div class="flex gap-2 mt-auto">
-                  <a href="login.html"
-                    class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-sm font-semibold py-2.5 rounded-lg transition">Enroll
-                    now</a>
-                  <a href="login.html"
-                    class="flex-1 text-center border border-[var(--line)] text-sm font-semibold py-2.5 rounded-lg hover:border-[var(--ink)] transition">Details</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Data Science -->
-            <div class="carousel-slide course-card rounded-xl overflow-hidden flex flex-col" data-index="7">
-              <div class="relative">
-                <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=2000" alt="Data Science"
-                  class="w-full h-44 object-cover">
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <h3 class="font-display font-700 text-lg mb-1">Data Science</h3>
-                <p class="text-sm text-[var(--ink-soft)] mb-5 flex-1">Statistics, data visualization and predictive
-                  modeling with Python.</p>
-                <div class="flex gap-2 mt-auto">
-                  <a href="login.html"
-                    class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-sm font-semibold py-2.5 rounded-lg transition">Enroll
-                    now</a>
-                  <a href="login.html"
-                    class="flex-1 text-center border border-[var(--line)] text-sm font-semibold py-2.5 rounded-lg hover:border-[var(--ink)] transition">Details</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Machine Learning -->
-            <div class="carousel-slide course-card rounded-xl overflow-hidden flex flex-col" data-index="8">
-              <div class="relative">
-                <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=2000" alt="Machine Learning"
-                  class="w-full h-44 object-cover">
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <h3 class="font-display font-700 text-lg mb-1">Machine Learning</h3>
-                <p class="text-sm text-[var(--ink-soft)] mb-5 flex-1">Supervised and unsupervised learning, algorithms
-                  and model deployment.</p>
-                <div class="flex gap-2 mt-auto">
-                  <a href="login.html"
-                    class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-sm font-semibold py-2.5 rounded-lg transition">Enroll
-                    now</a>
-                  <a href="login.html"
-                    class="flex-1 text-center border border-[var(--line)] text-sm font-semibold py-2.5 rounded-lg hover:border-[var(--ink)] transition">Details</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Problem Solving Using DSA -->
-            <div class="carousel-slide course-card rounded-xl overflow-hidden flex flex-col" data-index="9">
-              <div class="relative">
-                <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?q=80&w=2000"
-                  alt="Problem Solving Using DSA" class="w-full h-44 object-cover">
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <h3 class="font-display font-700 text-lg mb-1">Problem Solving Using DSA</h3>
-                <p class="text-sm text-[var(--ink-soft)] mb-5 flex-1">Master Data Structures & Algorithms for top tech
-                  interviews.</p>
-                <div class="flex gap-2 mt-auto">
-                  <a href="login.html"
-                    class="block text-center flex-1 bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-sm font-semibold py-2.5 rounded-lg transition">Enroll
-                    now</a>
-                  <a href="login.html"
-                    class="flex-1 text-center border border-[var(--line)] text-sm font-semibold py-2.5 rounded-lg hover:border-[var(--ink)] transition">Details</a>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Right Arrow -->
-          <button class="carousel-nav-btn btn-next" onclick="carouselNext()" aria-label="Next course">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-
-          <!-- Dots -->
-          <div class="carousel-dots" id="carouselDots"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CHRISTMAS UNCLE (SANTA) LOOPING VIDEO & COMPACT GIFT CARDS ================= -->
-    <section id="christmas-gifts" class="py-12 sm:py-14 border-y border-yellow-300/20 is-inview phase-open">
-      <!-- Twinkling Stars Backdrop -->
-      <div class="splash-stars"></div>
-
-      <div class="relative z-10 max-w-4xl mx-auto px-4 lg:px-6">
-        <div class="text-center max-w-xl mx-auto mb-6">
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-red-600/85 border border-yellow-300/50 text-yellow-200 text-[11px] font-extrabold uppercase tracking-wider mb-2.5 shadow-md">
-            &#127877; Christmas Special Offers
-          </span>
-          <h2 class="font-display font-800 text-2xl sm:text-3xl text-white leading-tight">
-            Santa&rsquo;s <span class="text-yellow-300">2 Special Christmas Gifts</span>
-          </h2>
-        </div>
-
-        <!-- COMPACT INFINITE LOOPING CHRISTMAS VIDEO -->
-        <div class="xmas-story-frame max-w-3xl mx-auto">
-          <div class="xmas-cinema-viewport">
-            <img src="christmas_scenes/scene1_santa_arrival.jpg" data-scene="1" alt="Christmas Uncle arriving by white horse sleigh toward smiling students" class="xmas-cinema-slide is-active" />
-            <img src="christmas_scenes/scene2_santa_giving_gifts.jpg" data-scene="2" alt="Christmas Uncle handing glowing emerald and crimson gifts to students" class="xmas-cinema-slide" />
-            <img src="christmas_scenes/scene3_gifts_opened.jpg" data-scene="3" alt="School student and college student opening glowing Christmas gifts with Santa smiling" class="xmas-cinema-slide" />
-
-            <div class="xmas-cinema-vignette"></div>
-
-            <!-- Subtle floating golden bokeh particles -->
-            <span class="xmas-sparkle-float" style="left:16%;top:32%;animation-delay:0s"></span>
-            <span class="xmas-sparkle-float" style="left:36%;top:62%;animation-delay:0.8s"></span>
-            <span class="xmas-sparkle-float" style="left:58%;top:38%;animation-delay:1.4s"></span>
-            <span class="xmas-sparkle-float" style="left:78%;top:54%;animation-delay:0.5s"></span>
-
-            <!-- Minimal subtle caption overlay -->
-            <div class="absolute left-0 right-0 bottom-0 z-10 px-4 py-3 flex items-center justify-between gap-2">
-              <p id="xmasVideoCaption" class="text-white/95 font-display font-semibold text-xs sm:text-sm drop-shadow">
-                &#10024; Merry Christmas &mdash; Special gifts from AGS Academys
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- TWO COMPACT CLICK-TO-OPEN GIFTS (Hidden Offers Until User Clicks!) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mt-5">
-
-          <!-- GIFT 1: SCHOOL STUDENTS -->
-          <div class="rounded-2xl overflow-hidden shadow-xl">
-            <!-- Closed Gift Cover (Shown by Default) -->
-            <button type="button" id="giftCoverSchool" onclick="revealChristmasGift('school')"
-              class="w-full h-full min-h-[168px] p-5 bg-gradient-to-br from-emerald-800/95 via-emerald-700/90 to-teal-900/95 border-2 border-yellow-300/60 hover:border-yellow-300 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group">
-              <span class="text-4xl mb-2 transition-transform duration-300 group-hover:scale-110">&#127873;</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
-                Gift #1 &bull; School Students
-              </span>
-              <span class="font-display font-bold text-base text-white">Tap to Open Your Gift</span>
-              <span class="text-emerald-100/85 text-[11px] mt-1">Click to reveal Santa&rsquo;s surprise offer &rarr;</span>
-            </button>
-
-            <!-- Opened Offer Card (Hidden Until Clicked!) -->
-            <div id="giftOfferSchool" class="hidden rounded-2xl p-4 sm:p-5 bg-slate-900/90 backdrop-blur-md border border-emerald-400/50 hover:border-yellow-300/80 shadow-xl transition-all duration-200 flex-col h-full">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
-                  &#127873; School Students
-                </span>
-                <span class="px-2 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-extrabold">
-                  85% OFF
-                </span>
-              </div>
-              <h3 class="font-display font-bold text-lg text-white leading-snug">AI Course in Live</h3>
-              <p class="text-slate-300 text-xs mt-1 leading-relaxed flex-1">
-                Live interactive AI classes designed exclusively for school students with certificate.
-              </p>
-              <div class="flex items-baseline gap-2 mt-3 mb-3.5">
-                <span class="text-xs text-slate-400 line-through">&#8377;20,000</span>
-                <span class="font-display font-800 text-2xl text-yellow-300">&#8377;3,000</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <a href="enroll.html?course=ai-school"
-                  class="flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 font-extrabold text-xs transition">
-                  Enroll Now &rarr;
-                </a>
-                <a href="signup.html"
-                  class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/15 transition">
-                  Details
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- GIFT 2: COLLEGE / JOB SEEKERS -->
-          <div class="rounded-2xl overflow-hidden shadow-xl">
-            <!-- Closed Gift Cover (Shown by Default) -->
-            <button type="button" id="giftCoverCollege" onclick="revealChristmasGift('college')"
-              class="w-full h-full min-h-[168px] p-5 bg-gradient-to-br from-rose-800/95 via-red-700/90 to-purple-900/95 border-2 border-yellow-300/60 hover:border-yellow-300 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group">
-              <span class="text-4xl mb-2 transition-transform duration-300 group-hover:scale-110">&#127873;</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
-                Gift #2 &bull; College / Job Seekers
-              </span>
-              <span class="font-display font-bold text-base text-white">Tap to Open Your Gift</span>
-              <span class="text-rose-100/85 text-[11px] mt-1">Click to reveal Santa&rsquo;s surprise offer &rarr;</span>
-            </button>
-
-            <!-- Opened Offer Card (Hidden Until Clicked!) -->
-            <div id="giftOfferCollege" class="hidden rounded-2xl p-4 sm:p-5 bg-slate-900/90 backdrop-blur-md border border-rose-400/50 hover:border-yellow-300/80 shadow-xl transition-all duration-200 flex-col h-full">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-[10px] font-extrabold uppercase tracking-wider">
-                  &#127873; College / Job Seekers
-                </span>
-                <span class="px-2 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-extrabold">
-                  75% OFF
-                </span>
-              </div>
-              <h3 class="font-display font-bold text-lg text-white leading-snug">Training &amp; Placement Program</h3>
-              <p class="text-slate-300 text-xs mt-1 leading-relaxed flex-1">
-                4-month intensive program with direct on-campus recruitment &amp; placement support.
-              </p>
-              <div class="flex items-baseline gap-2 mt-3 mb-3.5">
-                <span class="text-xs text-slate-400 line-through">&#8377;60,000</span>
-                <span class="font-display font-800 text-2xl text-yellow-300">&#8377;15,000</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <a href="signup.html"
-                  class="flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 font-extrabold text-xs transition">
-                  View Details &rarr;
-                </a>
-                <a href="enroll.html"
-                  class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/15 transition">
-                  Apply
-                </a>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
@@ -2190,19 +1604,38 @@
 
     // Search Functionality
     function handleIndexSearch(event) {
-      const query = event.target.value.toLowerCase();
-      const courseCards = document.querySelectorAll('.course-card');
+      const query = event.target.value.toLowerCase().trim();
+      const courseCards = document.querySelectorAll('#coursesGrid .course-card');
+      const showMoreWrap = document.getElementById('showMoreCoursesWrap');
 
       courseCards.forEach(card => {
         const title = card.querySelector('h3') ? card.querySelector('h3').textContent.toLowerCase() : '';
         const desc = card.querySelector('p') ? card.querySelector('p').textContent.toLowerCase() : '';
+        const isExtra = card.hasAttribute('data-extra-course');
 
-        if (title.includes(query) || desc.includes(query)) {
-          card.style.display = 'flex';
+        if (!query) {
+          if (isExtra && !window.__agsCoursesExpanded) {
+            card.classList.add('hidden');
+            card.classList.remove('flex');
+          } else {
+            card.classList.remove('hidden');
+            card.classList.add('flex');
+          }
+          card.style.display = '';
+        } else if (title.includes(query) || desc.includes(query)) {
+          card.classList.remove('hidden');
+          card.classList.add('flex');
+          card.style.display = '';
         } else {
-          card.style.display = 'none';
+          card.classList.add('hidden');
+          card.classList.remove('flex');
+          card.style.display = '';
         }
       });
+
+      if (showMoreWrap) {
+        showMoreWrap.style.display = query ? 'none' : '';
+      }
 
       if (event.key === 'Enter') {
         const coursesSection = document.getElementById('courses');
@@ -2212,122 +1645,38 @@
       }
     }
 
-    // ========== 3D Course Carousel ==========
-    (function initCarousel() {
-      const slides = document.querySelectorAll('.carousel-slide');
-      const dotsContainer = document.getElementById('carouselDots');
-      const totalSlides = slides.length;
-      let currentIndex = 0;
-      let isAnimating = false;
+    // ========== Show More / Show Less Courses (9 default, expand to all) ==========
+    (function initShowMoreCourses() {
+      const btn = document.getElementById('showMoreCoursesBtn');
+      const icon = document.getElementById('showMoreCoursesIcon');
+      const extraCards = document.querySelectorAll('#coursesGrid [data-extra-course]');
+      const wrap = document.getElementById('showMoreCoursesWrap');
+      window.__agsCoursesExpanded = false;
 
-      // Create dots
-      for (let i = 0; i < totalSlides; i++) {
-        const dot = document.createElement('button');
-        dot.classList.add('carousel-dot');
-        dot.setAttribute('aria-label', 'Go to course ' + (i + 1));
-        dot.addEventListener('click', function () {
-          goToSlide(i);
-        });
-        dotsContainer.appendChild(dot);
+      if (!btn || extraCards.length === 0) {
+        if (wrap) wrap.style.display = 'none';
+        return;
       }
 
-      function updateCarousel() {
-        slides.forEach(function (slide, index) {
-          slide.classList.remove('slide-left', 'slide-center', 'slide-right', 'slide-hidden');
-          slide.style.position = '';
-          slide.style.pointerEvents = '';
-
-          var diff = index - currentIndex;
-          // Wrap around for circular track
-          if (diff > totalSlides / 2) diff -= totalSlides;
-          if (diff < -totalSlides / 2) diff += totalSlides;
-
-          if (diff === 0) {
-            slide.classList.add('slide-center');
-            slide.style.order = '2';
-          } else if (diff === -1) {
-            slide.classList.add('slide-left');
-            slide.style.order = '1';
-          } else if (diff === 1) {
-            slide.classList.add('slide-right');
-            slide.style.order = '3';
+      btn.addEventListener('click', () => {
+        window.__agsCoursesExpanded = !window.__agsCoursesExpanded;
+        extraCards.forEach((card) => {
+          if (window.__agsCoursesExpanded) {
+            card.classList.remove('hidden');
+            card.classList.add('flex');
           } else {
-            slide.classList.add('slide-hidden');
-            slide.style.order = '4';
+            card.classList.add('hidden');
+            card.classList.remove('flex');
           }
         });
-
-        // Update dots
-        var dots = dotsContainer.querySelectorAll('.carousel-dot');
-        dots.forEach(function (dot, i) {
-          dot.classList.toggle('active', i === currentIndex);
-        });
-      }
-
-      function goToSlide(index) {
-        if (isAnimating) return;
-        isAnimating = true;
-        currentIndex = ((index % totalSlides) + totalSlides) % totalSlides;
-        updateCarousel();
-        setTimeout(function () {
-          isAnimating = false;
-        }, 400);
-      }
-
-      window.carouselNext = function () {
-        goToSlide(currentIndex + 1);
-      };
-
-      window.carouselPrev = function () {
-        goToSlide(currentIndex - 1);
-      };
-
-      // Allow clicking side cards to slide smoothly to them
-      slides.forEach(function (slide) {
-        slide.addEventListener('click', function (e) {
-          if (e.target.closest('a') || e.target.closest('button')) {
-            if (slide.classList.contains('slide-center')) return;
-          }
-          if (slide.classList.contains('slide-left')) {
-            e.preventDefault();
-            carouselPrev();
-          } else if (slide.classList.contains('slide-right')) {
-            e.preventDefault();
-            carouselNext();
-          }
-        });
-      });
-
-      // Touch / swipe support
-      var touchStartX = 0;
-      var touchEndX = 0;
-      var carouselEl = document.getElementById('courseCarousel');
-
-      carouselEl.addEventListener('touchstart', function (e) {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-
-      carouselEl.addEventListener('touchend', function (e) {
-        touchEndX = e.changedTouches[0].screenX;
-        var diff = touchStartX - touchEndX;
-        if (Math.abs(diff) > 50) {
-          if (diff > 0) {
-            window.carouselNext();
-          } else {
-            window.carouselPrev();
-          }
+        const label = btn.querySelector('span');
+        if (label) {
+          label.textContent = window.__agsCoursesExpanded ? 'Show Less Courses' : 'Show More Courses';
         }
-      }, { passive: true });
-
-      // Keyboard support
-      carouselEl.setAttribute('tabindex', '0');
-      carouselEl.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { window.carouselNext(); e.preventDefault(); }
-        if (e.key === 'ArrowLeft') { window.carouselPrev(); e.preventDefault(); }
+        if (icon) {
+          icon.style.transform = window.__agsCoursesExpanded ? 'rotate(180deg)' : '';
+        }
       });
-
-      // Initial render (no timer set)
-      updateCarousel();
     })();
 
     // Load Live Visitor Count for Training & Placement Program
@@ -2397,115 +1746,6 @@
       });
 
       window.__agsIsDarkTheme = () => getResolvedScheme() === 'dark';
-    })();
-  </script>
-
-  <!-- ================= GIFT REVEAL MODAL ================= -->
-  <div id="giftRevealModal" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
-    <div id="giftConfettiLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-    <div class="gift-modal-card bg-slate-900 border-2 border-yellow-300/70 text-white shadow-2xl p-6 sm:p-8 text-center">
-      <button type="button" id="closeGiftModalBtn" aria-label="Close gift offer"
-        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center transition">
-        &times;
-      </button>
-      <div id="giftModalBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-extrabold uppercase tracking-wider mb-3"></div>
-      <h3 id="giftModalTitle" class="font-display font-800 text-2xl sm:text-3xl text-white leading-tight"></h3>
-      <p id="giftModalDesc" class="text-slate-200 text-sm sm:text-base mt-2.5 leading-relaxed"></p>
-
-      <div id="giftModalPriceBox" class="mt-5 rounded-2xl p-4 border border-yellow-300/40 bg-white/5"></div>
-
-      <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-        <a id="giftModalPrimaryCta" href="#"
-          class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 font-extrabold text-sm transition shadow-lg">
-        </a>
-        <a id="giftModalSecondaryCta" href="#"
-          class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ========== Christmas Poster Overlay (Appears After 6s Active, No Auto-Close Timer) ==========
-    (function initChristmasSplash() {
-      const splash = document.getElementById('christmasSplash');
-      const closeBtn = document.getElementById('closeSplashBtn');
-      const enterBtn = document.getElementById('enterFromSplashBtn');
-      if (!splash) return;
-
-      let closed = false;
-      let opened = false;
-
-      function showSplash() {
-        if (closed || opened) return;
-        opened = true;
-        splash.style.display = 'flex';
-        // Trigger reflow so fade-in transition runs smoothly
-        void splash.offsetWidth;
-        splash.classList.remove('is-hidden');
-      }
-
-      function hideSplash() {
-        if (closed) return;
-        closed = true;
-        splash.classList.add('is-hidden');
-        setTimeout(() => {
-          splash.style.display = 'none';
-        }, 650);
-      }
-
-      // Show poster after 6 seconds of website being active
-      const showTimer = setTimeout(showSplash, 6000);
-
-      if (closeBtn) closeBtn.addEventListener('click', () => { clearTimeout(showTimer); hideSplash(); });
-      if (enterBtn) enterBtn.addEventListener('click', () => { clearTimeout(showTimer); hideSplash(); });
-      splash.addEventListener('click', (e) => {
-        if (e.target === splash) { clearTimeout(showTimer); hideSplash(); }
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && opened && !closed) { clearTimeout(showTimer); hideSplash(); }
-      });
-    })();
-
-    // ========== Click-to-Open Gift Boxes (Offers Stay Hidden Until User Clicks) ==========
-    window.revealChristmasGift = function (type) {
-      const isSchool = type === 'school';
-      const cover = document.getElementById(isSchool ? 'giftCoverSchool' : 'giftCoverCollege');
-      const offer = document.getElementById(isSchool ? 'giftOfferSchool' : 'giftOfferCollege');
-      if (cover) cover.classList.add('hidden');
-      if (offer) {
-        offer.classList.remove('hidden');
-        offer.classList.add('flex');
-      }
-    };
-
-    // ========== Infinite Auto-Playing Christmas Video Loop (Runs Continuously!) ==========
-    (function initChristmasVideoLoop() {
-      const slides = Array.from(document.querySelectorAll('.xmas-cinema-slide'));
-      const captionEl = document.getElementById('xmasVideoCaption');
-      if (slides.length === 0) return;
-
-      const CAPTIONS = [
-        '🎄 Merry Christmas — Santa arrives with his white horse & gifts',
-        '🎁 Special gifts for School Students & College / Job Seekers',
-        '✨ Unwrap your festive offers from AGS Academys!'
-      ];
-
-      let currentIdx = 0;
-      const FRAME_DURATION_MS = 3800;
-
-      function advanceFrame() {
-        currentIdx = (currentIdx + 1) % slides.length;
-        slides.forEach((img, idx) => {
-          img.classList.toggle('is-active', idx === currentIdx);
-        });
-        if (captionEl) {
-          captionEl.textContent = CAPTIONS[currentIdx];
-        }
-      }
-
-      // Start looping indefinitely automatically
-      setInterval(advanceFrame, FRAME_DURATION_MS);
     })();
   </script>
   <script src="snowfall.js" defer></script>
