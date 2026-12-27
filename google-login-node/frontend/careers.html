@@ -535,7 +535,6 @@
             <p class="text-[#9AA4B2] text-sm mt-2 max-w-md mx-auto leading-relaxed">
               Thank you, <strong id="confirmName" class="text-white">Educator</strong>. Your application has been saved to our database and our hiring team will review it within 48 hours.
             </p>
-            <p id="confirmAppId" class="text-xs font-mono text-[#818CF8] mt-3"></p>
             <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a id="confirmMailtoLink" href="mailto:agsacademys@gmail.com"
                 class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#6366F1] hover:bg-[#4F46E5] text-white font-semibold text-sm transition">
@@ -634,7 +633,6 @@
     const errorBox = document.getElementById('applicationError');
     const successBox = document.getElementById('applicationSuccess');
     const confirmName = document.getElementById('confirmName');
-    const confirmAppId = document.getElementById('confirmAppId');
     const confirmMailtoLink = document.getElementById('confirmMailtoLink');
     const resetBtn = document.getElementById('resetAppFormBtn');
 
@@ -681,7 +679,6 @@
           const body = [
             'Hello AGS Academys Hiring Team,',
             '',
-            `Application Reference ID: ${data.id}`,
             `Full Name: ${payload.name}`,
             `Email: ${payload.email}`,
             `Phone / WhatsApp: ${payload.phone}`,
@@ -696,7 +693,6 @@
           ].join('\n');
 
           if (confirmName) confirmName.textContent = payload.name || 'Educator';
-          if (confirmAppId) confirmAppId.textContent = data.id ? `Reference ID: ${data.id}` : '';
           if (confirmMailtoLink) {
             confirmMailtoLink.href = `mailto:agsacademys@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
           }
