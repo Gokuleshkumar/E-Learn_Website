@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en" data-ags-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers — Teach With Us | AGS Academys</title>
+  <meta name="description"
+    content="Join AGS Academys as a live instructor, mentor, or trainer. Teach AI, Full Stack Development, Python, Java, DSA, and UI/UX with flexible remote schedules and competitive pay." />
+
+  <!-- Favicon / Brand Logo -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090910;
+      --surface: #121320;
+      --surface-2: #181A2C;
+      --line: #282B42;
+      --ink: #F8FAFC;
+      --ink-soft: #CBD5E1;
+      --purple: #8B5CF6;
+      --purple-deep: #6D28D9;
+      --emerald: #34D399;
+      --gold: #FBBF24;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Sora', sans-serif;
+    }
+
+    .font-800 {
+      font-weight: 800;
+    }
+
+    .hero-glow {
+      background:
+        radial-gradient(ellipse 65% 50% at 20% 15%, rgba(124, 58, 237, 0.28), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 85% 25%, rgba(16, 185, 129, 0.16), transparent 60%),
+        linear-gradient(180deg, #0C0D18 0%, #090910 100%);
+    }
+
+    .career-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .career-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(139, 92, 246, 0.65);
+      box-shadow: 0 18px 36px -14px rgba(109, 40, 217, 0.35);
+    }
+
+    .filter-pill {
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(135deg, #7C3AED, #4F46E5);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 0.75rem;
+      background: #1A1D30;
+      border: 1px solid #323652;
+      color: #F8FAFC;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input::placeholder {
+      color: #94A3B8;
+    }
+
+    .form-input:focus {
+      border-color: #8B5CF6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+    }
+
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: rgba(139, 92, 246, 0.55);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-chevron {
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 bg-[#0D0F1C]/95 backdrop-blur-md border-b border-[#25283D]">
+    <div class="max-w-7xl mx-auto px-4 lg:px-6 py-3 flex items-center gap-4 xl:gap-6">
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <svg xmlns="http://www.svg.org/2000/svg" viewBox="0 0 100 100" class="h-10 w-auto">
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#1d4ed8" />
+            </linearGradient>
+          </defs>
+          <path d="M20 70 L45 20 L70 70 M32 45 L58 45" stroke="url(#grad1)" stroke-width="12" stroke-linecap="round"
+            stroke-linejoin="round" fill="none" />
+          <circle cx="45" cy="20" r="8" fill="#1d4ed8" />
+          <circle cx="20" cy="70" r="8" fill="#3b82f6" />
+          <circle cx="70" cy="70" r="8" fill="#3b82f6" />
+        </svg>
+        <div class="flex items-baseline gap-1">
+          <span class="font-display text-xl sm:text-2xl font-800 text-white">AGS</span>
+          <span class="font-display text-xl sm:text-2xl font-800 text-[#8B5CF6]">Academys</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium ml-4 shrink-0">
+        <a href="index.html#courses" class="text-slate-300 hover:text-white transition">Courses</a>
+        <a href="index.html#demand" class="text-slate-300 hover:text-white transition">Career Paths</a>
+        <a href="index.html#reviews" class="text-slate-300 hover:text-white transition">Reviews</a>
+        <a href="index.html#faq" class="text-slate-300 hover:text-white transition">Help</a>
+        <a href="careers.html" class="relative text-white font-semibold after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-3 after:h-0.5 after:bg-[#8B5CF6]">Careers</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-2.5 ml-auto shrink-0">
+        <a href="login.html"
+          class="px-4 py-2 text-sm font-semibold text-white border border-[#2F334D] rounded-full hover:border-[#8B5CF6] transition">Log in</a>
+        <a href="#apply"
+          class="px-4 py-2 text-sm font-semibold text-white bg-[#7C3AED] rounded-full hover:bg-[#6D28D9] transition shadow-md">Apply to Teach</a>
+      </div>
+
+      <button id="menu-btn" type="button" aria-label="Open menu"
+        class="lg:hidden ml-auto p-2 rounded-lg border border-[#2F334D] text-slate-200 hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4 bg-[#0D0F1C] text-slate-300 border-t border-[#25283D] space-y-1">
+      <a href="index.html#courses" class="block py-2 hover:text-white">Courses</a>
+      <a href="index.html#demand" class="block py-2 hover:text-white">Career Paths</a>
+      <a href="index.html#reviews" class="block py-2 hover:text-white">Reviews</a>
+      <a href="index.html#faq" class="block py-2 hover:text-white">Help</a>
+      <a href="careers.html" class="block py-2 text-[#A78BFA] font-semibold">Careers</a>
+      <a href="#apply" class="block py-2 text-yellow-300 font-semibold">Apply to Teach &rarr;</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-glow border-b border-[#23263B] py-16 sm:py-22 px-4 lg:px-6">
+      <div class="max-w-5xl mx-auto text-center">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          We&rsquo;re Hiring Teachers &amp; Tech Mentors
+        </span>
+
+        <h1 class="font-display font-800 text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] tracking-tight text-white">
+          Inspire Learners. <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#A78BFA] via-[#818CF8] to-[#34D399]">Teach What You Love.</span>
+        </h1>
+
+        <p class="mt-5 text-slate-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed">
+          Join AGS Academys as a live instructor, mentor, or subject expert. Help school students, college graduates, and job seekers build real-world tech careers from anywhere.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#open-roles"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] hover:from-[#6D28D9] hover:to-[#4338CA] text-white font-bold text-sm shadow-lg shadow-purple-900/40 transition hover:-translate-y-0.5">
+            Explore Open Roles <i class="fas fa-arrow-down text-xs"></i>
+          </a>
+          <a href="#apply"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#181A2C] hover:bg-[#23263E] text-white font-semibold text-sm border border-[#323652] transition">
+            Submit Teaching Application
+          </a>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 max-w-4xl mx-auto">
+          <div class="rounded-2xl bg-[#121320]/90 border border-[#282B42] p-4">
+            <div class="font-display font-800 text-xl sm:text-2xl text-white">100% Remote</div>
+            <div class="text-xs text-slate-400 mt-1">Teach live from anywhere</div>
+          </div>
+          <div class="rounded-2xl bg-[#121320]/90 border border-[#282B42] p-4">
+            <div class="font-display font-800 text-xl sm:text-2xl text-emerald-300">Flexible</div>
+            <div class="text-xs text-slate-400 mt-1">Weekday, evening &amp; weekend</div>
+          </div>
+          <div class="rounded-2xl bg-[#121320]/90 border border-[#282B42] p-4">
+            <div class="font-display font-800 text-xl sm:text-2xl text-yellow-300">Top Pay</div>
+            <div class="text-xs text-slate-400 mt-1">Hourly + cohort bonuses</div>
+          </div>
+          <div class="rounded-2xl bg-[#121320]/90 border border-[#282B42] p-4">
+            <div class="font-display font-800 text-xl sm:text-2xl text-[#A78BFA]">Zero Hassle</div>
+            <div class="text-xs text-slate-400 mt-1">Ready syllabus &amp; LMS tools</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY TEACH WITH US ================= -->
+    <section class="py-16 px-4 lg:px-6 bg-[#0B0C16] border-b border-[#23263B]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#A78BFA]">Faculty Benefits</span>
+          <h2 class="font-display font-800 text-2xl sm:text-3xl lg:text-4xl text-white mt-2">
+            Why Teach at AGS Academys?
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-2">
+            We handle student outreach, scheduling, and platform tech — so you can focus 100% on great teaching.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="career-card rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-400/30 text-[#C4B5FD] flex items-center justify-center text-lg mb-4">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-1.5">Flexible Teaching Hours</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Choose part-time evening batches, weekend cohorts, or full-time tracks that fit smoothly around your work or studies.</p>
+          </div>
+
+          <div class="career-card rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-lg mb-4">
+              <i class="fas fa-wallet"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-1.5">Competitive Pay &amp; Incentives</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Receive reliable on-time payouts per session/cohort plus performance bonuses for high student satisfaction and placements.</p>
+          </div>
+
+          <div class="career-card rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 flex items-center justify-center text-lg mb-4">
+              <i class="fas fa-book-open"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-1.5">Structured Curriculum &amp; Slides</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Start teaching quickly with ready lesson plans, project prompts, quizzes, and doubt-support tools prepared by our academic team.</p>
+          </div>
+
+          <div class="career-card rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 flex items-center justify-center text-lg mb-4">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-1.5">Small, Engaged Live Cohorts</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Teach curious school and college learners in interactive sessions where you know your students and see real progress every week.</p>
+          </div>
+
+          <div class="career-card rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-300 flex items-center justify-center text-lg mb-4">
+              <i class="fas fa-award"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-1.5">Build Your Educator Brand</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Get featured as an official AGS Academys Mentor, receive experience certificates, and grow your LinkedIn &amp; teaching portfolio.</p>
+          </div>
+
+          <div class="career-card rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center text-lg mb-4">
+              <i class="fas fa-headset"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-1.5">Dedicated Operations Support</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Our coordination team manages attendance, recordings, reminders, and student queries so your classes run effortlessly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OPEN TEACHING POSITIONS ================= -->
+    <section id="open-roles" class="py-16 px-4 lg:px-6 bg-[#090910] border-b border-[#23263B]">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Open Positions</span>
+            <h2 class="font-display font-800 text-2xl sm:text-3xl lg:text-4xl text-white mt-2">
+              Current Teaching Opportunities
+            </h2>
+            <p class="text-slate-300 text-sm mt-1.5">Pick a role that matches your strength and click apply to pre-fill the form.</p>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter open roles">
+          <button type="button" class="filter-pill active" data-filter="all">All Roles (6)</button>
+          <button type="button" class="filter-pill" data-filter="ai">AI &amp; Data</button>
+          <button type="button" class="filter-pill" data-filter="web">Web &amp; Full Stack</button>
+          <button type="button" class="filter-pill" data-filter="coding">Core Coding</button>
+          <button type="button" class="filter-pill" data-filter="design">UI/UX &amp; Career</button>
+        </div>
+
+        <!-- Roles Grid -->
+        <div id="rolesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- Role 1 -->
+          <article class="career-card rounded-2xl p-6 flex flex-col" data-category="ai">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">AI &amp; Data</span>
+              <span class="text-xs font-semibold text-slate-300"><i class="fas fa-laptop-house mr-1 text-[#A78BFA]"></i> Remote &bull; Part-Time</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">AI Instructor (School Students)</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed flex-1">
+              Make Artificial Intelligence fun and simple for school students (Grades 6–12) using live demos, mini-projects, and creative AI tools in English.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-4 mb-5">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Generative AI</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Prompting</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">English Fluency</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">0–3 Yrs Exp</span>
+            </div>
+            <button type="button" onclick="selectRoleAndScroll('AI Instructor (School Students)')"
+              class="w-full py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold text-sm transition">
+              Apply for This Role &rarr;
+            </button>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="career-card rounded-2xl p-6 flex flex-col" data-category="web">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-400/35 text-[#C4B5FD] text-[11px] font-bold uppercase tracking-wider">Web &amp; Full Stack</span>
+              <span class="text-xs font-semibold text-slate-300"><i class="fas fa-laptop-house mr-1 text-[#A78BFA]"></i> Remote &bull; Full / Part-Time</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Full Stack Web Trainer (MERN)</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed flex-1">
+              Lead hands-on live cohorts covering HTML, CSS, JavaScript, React, Node.js, Express, and MongoDB — guiding learners to ship real deployed apps.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-4 mb-5">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">React</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Node.js</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">MongoDB</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">1–5 Yrs Exp</span>
+            </div>
+            <button type="button" onclick="selectRoleAndScroll('Full Stack Web Trainer (MERN)')"
+              class="w-full py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold text-sm transition">
+              Apply for This Role &rarr;
+            </button>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="career-card rounded-2xl p-6 flex flex-col" data-category="ai">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">AI &amp; Data</span>
+              <span class="text-xs font-semibold text-slate-300"><i class="fas fa-laptop-house mr-1 text-[#A78BFA]"></i> Remote &bull; Part-Time</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Python &amp; Data Science Mentor</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed flex-1">
+              Teach Python fundamentals, Pandas, NumPy, SQL, data visualization, and intro Machine Learning with practical datasets and portfolio reviews.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-4 mb-5">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Python</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Pandas / ML</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">SQL</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">1–4 Yrs Exp</span>
+            </div>
+            <button type="button" onclick="selectRoleAndScroll('Python & Data Science Mentor')"
+              class="w-full py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold text-sm transition">
+              Apply for This Role &rarr;
+            </button>
+          </article>
+
+          <!-- Role 4 -->
+          <article class="career-card rounded-2xl p-6 flex flex-col" data-category="coding">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 text-[11px] font-bold uppercase tracking-wider">Core Coding</span>
+              <span class="text-xs font-semibold text-slate-300"><i class="fas fa-laptop-house mr-1 text-[#A78BFA]"></i> Remote &bull; Full / Part-Time</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Java &amp; Spring Boot Instructor</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed flex-1">
+              Train college students and job seekers in Core Java, OOP, JDBC, REST APIs, and Spring Boot to prepare them directly for campus placement drives.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-4 mb-5">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Core Java</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Spring Boot</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">REST APIs</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">1–5 Yrs Exp</span>
+            </div>
+            <button type="button" onclick="selectRoleAndScroll('Java & Spring Boot Instructor')"
+              class="w-full py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold text-sm transition">
+              Apply for This Role &rarr;
+            </button>
+          </article>
+
+          <!-- Role 5 -->
+          <article class="career-card rounded-2xl p-6 flex flex-col" data-category="coding">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 text-[11px] font-bold uppercase tracking-wider">Core Coding</span>
+              <span class="text-xs font-semibold text-slate-300"><i class="fas fa-laptop-house mr-1 text-[#A78BFA]"></i> Remote &bull; Weekend / Evening</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">DSA &amp; Interview Prep Coach</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed flex-1">
+              Mentor learners through problem solving, arrays, trees, graphs, dynamic programming, mock technical interviews, and placement readiness.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-4 mb-5">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">DSA</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Problem Solving</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Mock Interviews</span>
+            </div>
+            <button type="button" onclick="selectRoleAndScroll('DSA & Interview Prep Coach')"
+              class="w-full py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold text-sm transition">
+              Apply for This Role &rarr;
+            </button>
+          </article>
+
+          <!-- Role 6 -->
+          <article class="career-card rounded-2xl p-6 flex flex-col" data-category="design">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 text-[11px] font-bold uppercase tracking-wider">UI/UX &amp; Career</span>
+              <span class="text-xs font-semibold text-slate-300"><i class="fas fa-laptop-house mr-1 text-[#A78BFA]"></i> Remote &bull; Part-Time</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">UI/UX Design &amp; Soft-Skills Mentor</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed flex-1">
+              Teach Figma, wireframing, design systems, and user research — or coach students on communication, resume craft, and HR interview confidence.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-4 mb-5">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Figma</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Design Systems</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1C1F33] text-slate-200 text-[11px] font-medium border border-[#2D3148]">Communication</span>
+            </div>
+            <button type="button" onclick="selectRoleAndScroll('UI/UX Design & Soft-Skills Mentor')"
+              class="w-full py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold text-sm transition">
+              Apply for This Role &rarr;
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4-STEP HIRING PROCESS ================= -->
+    <section class="py-16 px-4 lg:px-6 bg-[#0B0C16] border-b border-[#23263B]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-yellow-300">Fast &amp; Transparent</span>
+          <h2 class="font-display font-800 text-2xl sm:text-3xl text-white mt-2">
+            Our 4-Step Hiring Process
+          </h2>
+          <p class="text-slate-300 text-sm mt-2">Go from application to teaching your first live batch in less than a week.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="career-card rounded-2xl p-5 text-center">
+            <div class="w-10 h-10 mx-auto rounded-full bg-[#7C3AED]/25 border border-[#8B5CF6]/50 text-[#C4B5FD] font-display font-800 text-sm flex items-center justify-center mb-3">01</div>
+            <h3 class="font-display font-bold text-white text-base">Apply Online</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Fill out the short teacher application form below in 2 minutes.</p>
+          </div>
+          <div class="career-card rounded-2xl p-5 text-center">
+            <div class="w-10 h-10 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-display font-800 text-sm flex items-center justify-center mb-3">02</div>
+            <h3 class="font-display font-bold text-white text-base">Intro Call</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">A friendly 15-minute chat to align on schedule, subjects, and goals.</p>
+          </div>
+          <div class="career-card rounded-2xl p-5 text-center">
+            <div class="w-10 h-10 mx-auto rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 font-display font-800 text-sm flex items-center justify-center mb-3">03</div>
+            <h3 class="font-display font-bold text-white text-base">15-Min Demo</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Deliver a short sample lesson on any concept you love teaching.</p>
+          </div>
+          <div class="career-card rounded-2xl p-5 text-center">
+            <div class="w-10 h-10 mx-auto rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-300 font-display font-800 text-sm flex items-center justify-center mb-3">04</div>
+            <h3 class="font-display font-bold text-white text-base">Start Teaching</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Get onboarded with our curriculum and inspire your first AGS batch!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TEACHER APPLICATION FORM ================= -->
+    <section id="apply" class="py-16 px-4 lg:px-6 bg-[#090910] border-b border-[#23263B]">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#A78BFA]">Apply Now</span>
+          <h2 class="font-display font-800 text-2xl sm:text-3xl lg:text-4xl text-white mt-2">
+            Become an AGS Academys Teacher
+          </h2>
+          <p class="text-slate-300 text-sm mt-2">Share your background and our academic hiring team will reach out within 24–48 hours.</p>
+        </div>
+
+        <div class="rounded-3xl bg-[#121320] border border-[#2A2D46] p-6 sm:p-8 shadow-2xl">
+          <form id="teacherApplicationForm" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="appName" class="block text-xs font-semibold text-slate-200 mb-1.5">Full Name <span class="text-rose-400">*</span></label>
+                <input id="appName" type="text" required placeholder="e.g., Priya Nair" class="form-input" />
+              </div>
+              <div>
+                <label for="appEmail" class="block text-xs font-semibold text-slate-200 mb-1.5">Email Address <span class="text-rose-400">*</span></label>
+                <input id="appEmail" type="email" required placeholder="you@example.com" class="form-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="appPhone" class="block text-xs font-semibold text-slate-200 mb-1.5">Phone / WhatsApp <span class="text-rose-400">*</span></label>
+                <input id="appPhone" type="tel" required placeholder="+91 98765 43210" class="form-input" />
+              </div>
+              <div>
+                <label for="appRole" class="block text-xs font-semibold text-slate-200 mb-1.5">Role Applying For <span class="text-rose-400">*</span></label>
+                <select id="appRole" required class="form-input">
+                  <option value="AI Instructor (School Students)">AI Instructor (School Students)</option>
+                  <option value="Full Stack Web Trainer (MERN)">Full Stack Web Trainer (MERN)</option>
+                  <option value="Python & Data Science Mentor">Python &amp; Data Science Mentor</option>
+                  <option value="Java & Spring Boot Instructor">Java &amp; Spring Boot Instructor</option>
+                  <option value="DSA & Interview Prep Coach">DSA &amp; Interview Prep Coach</option>
+                  <option value="UI/UX Design & Soft-Skills Mentor">UI/UX Design &amp; Soft-Skills Mentor</option>
+                  <option value="Other Subject Expert">Other Subject Expert</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="appExp" class="block text-xs font-semibold text-slate-200 mb-1.5">Experience Level <span class="text-rose-400">*</span></label>
+                <select id="appExp" required class="form-input">
+                  <option value="Fresher / Passionate Educator">Fresher / Passionate Educator</option>
+                  <option value="1–2 Years">1–2 Years</option>
+                  <option value="3–5 Years">3–5 Years</option>
+                  <option value="5+ Years">5+ Years</option>
+                </select>
+              </div>
+              <div>
+                <label for="appAvailability" class="block text-xs font-semibold text-slate-200 mb-1.5">Availability <span class="text-rose-400">*</span></label>
+                <select id="appAvailability" required class="form-input">
+                  <option value="Weekday Evenings (Part-Time)">Weekday Evenings (Part-Time)</option>
+                  <option value="Weekends Only">Weekends Only</option>
+                  <option value="Full-Time">Full-Time</option>
+                  <option value="Flexible">Flexible</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="appSkills" class="block text-xs font-semibold text-slate-200 mb-1.5">Subjects / Skills You Can Teach <span class="text-rose-400">*</span></label>
+              <input id="appSkills" type="text" required placeholder="e.g., Python, Generative AI, React, Node.js, Java, DSA" class="form-input" />
+            </div>
+
+            <div>
+              <label for="appLink" class="block text-xs font-semibold text-slate-200 mb-1.5">LinkedIn / GitHub / Resume / Demo Video Link</label>
+              <input id="appLink" type="url" placeholder="https://linkedin.com/in/your-profile" class="form-input" />
+            </div>
+
+            <div>
+              <label for="appBio" class="block text-xs font-semibold text-slate-200 mb-1.5">Why do you love teaching? (Short intro) <span class="text-rose-400">*</span></label>
+              <textarea id="appBio" rows="4" required placeholder="Tell us about your teaching style, projects, or any prior mentoring experience..." class="form-input resize-y"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] hover:from-[#6D28D9] hover:to-[#4338CA] text-white font-bold text-sm shadow-lg shadow-purple-900/40 transition hover:-translate-y-0.5">
+              Submit Teacher Application <i class="fas fa-paper-plane ml-1.5 text-xs"></i>
+            </button>
+            <p class="text-center text-xs text-slate-400">
+              Prefer email directly? Write to <a href="mailto:agsacademys@gmail.com?subject=Teacher%20Application%20-%20AGS%20Academys" class="text-[#A78BFA] hover:underline font-semibold">agsacademys@gmail.com</a>
+            </p>
+          </form>
+
+          <!-- Success Confirmation State -->
+          <div id="applicationSuccess" class="hidden text-center py-8">
+            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-2xl mb-4">
+              <i class="fas fa-check"></i>
+            </div>
+            <h3 class="font-display font-800 text-2xl text-white">Application Prepared!</h3>
+            <p class="text-slate-300 text-sm mt-2 max-w-md mx-auto leading-relaxed">
+              Thank you, <strong id="confirmName" class="text-white">Educator</strong>! Click below to send your complete application directly to our hiring team at <span class="text-[#A78BFA]">agsacademys@gmail.com</span>.
+            </p>
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a id="confirmMailtoLink" href="mailto:agsacademys@gmail.com"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition shadow-lg">
+                <i class="fas fa-envelope"></i> Send Application Email
+              </a>
+              <button type="button" id="resetAppFormBtn"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#1A1D30] hover:bg-[#252842] text-white font-semibold text-sm border border-[#323652] transition">
+                Edit / Submit Another
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TEACHER HIRING FAQ ================= -->
+    <section class="py-16 px-4 lg:px-6 bg-[#0B0C16]">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="font-display font-800 text-2xl sm:text-3xl text-white text-center mb-8">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="faq-item p-5">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-white text-sm sm:text-base">
+              <span>Do I need prior classroom teaching experience?</span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 faq-chevron"></i>
+            </summary>
+            <p class="text-slate-300 text-sm mt-3 leading-relaxed">No formal classroom certificate is required. If you know your subject deeply, explain concepts clearly, and genuinely care about helping students succeed, we&rsquo;d love to see your demo class.</p>
+          </details>
+
+          <details class="faq-item p-5">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-white text-sm sm:text-base">
+              <span>Can I teach part-time alongside my job or college?</span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 faq-chevron"></i>
+            </summary>
+            <p class="text-slate-300 text-sm mt-3 leading-relaxed">Yes! Most of our instructors teach 1–2 hours in the evenings or on weekends completely online, making it easy to balance with a full-time career or postgraduate studies.</p>
+          </details>
+
+          <details class="faq-item p-5">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-white text-sm sm:text-base">
+              <span>What languages are classes taught in?</span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 faq-chevron"></i>
+            </summary>
+            <p class="text-slate-300 text-sm mt-3 leading-relaxed">Most live cohorts (including our AI Course for School Students) are taught in clear, friendly English. Bilingual clarity for doubt support is a welcome bonus.</p>
+          </details>
+
+          <details class="faq-item p-5">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-white text-sm sm:text-base">
+              <span>How and when are instructors paid?</span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 faq-chevron"></i>
+            </summary>
+            <p class="text-slate-300 text-sm mt-3 leading-relaxed">Compensation is finalized during your intro call based on experience, batch size, and role. Payouts are processed reliably on schedule via bank transfer or UPI.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="w-full bg-[#0D0F1C] text-white py-12 mt-auto border-t border-[#25283D]">
+    <div class="max-w-7xl mx-auto px-4 lg:px-6 grid sm:grid-cols-3 gap-10">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <svg xmlns="http://www.svg.org/2000/svg" viewBox="0 0 100 100" class="h-10 w-auto">
+            <defs>
+              <linearGradient id="gradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </linearGradient>
+            </defs>
+            <path d="M20 70 L45 20 L70 70 M32 45 L58 45" stroke="url(#gradFooter)" stroke-width="12" stroke-linecap="round"
+              stroke-linejoin="round" fill="none" />
+            <circle cx="45" cy="20" r="8" fill="#1d4ed8" />
+            <circle cx="20" cy="70" r="8" fill="#3b82f6" />
+            <circle cx="70" cy="70" r="8" fill="#3b82f6" />
+          </svg>
+          <span class="font-display text-2xl font-800 text-white">AGS</span>
+          <span class="font-display text-2xl font-800 text-[#8B5CF6]">Academys</span>
+        </div>
+        <p class="text-[#B9B7C2] text-sm max-w-xs leading-relaxed">
+          Industry-focused tech learning with live cohorts, practical projects, and direct placement tracks.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3 text-sm">Quick links</h3>
+        <ul class="space-y-2 text-sm text-[#B9B7C2]">
+          <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+          <li><a href="index.html#courses" class="hover:text-white transition">Courses</a></li>
+          <li><a href="index.html#demand" class="hover:text-white transition">Career paths</a></li>
+          <li><a href="index.html#faq" class="hover:text-white transition">Help</a></li>
+          <li><a href="careers.html" class="text-[#A78BFA] hover:text-white transition">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3 text-sm">Hiring Desk</h3>
+        <p class="text-[#B9B7C2] text-sm">
+          <a href="mailto:agsacademys@gmail.com" class="hover:text-white underline">agsacademys@gmail.com</a>
+        </p>
+      </div>
+    </div>
+    <div class="w-full mt-10 text-center text-[#7A7887] text-xs px-4">
+      &copy; 2026 AGS Academys. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Role category filter
+    const filterButtons = document.querySelectorAll('.filter-pill');
+    const roleCards = document.querySelectorAll('#rolesGrid article');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        roleCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Smooth scroll to application form & auto-select role
+    window.selectRoleAndScroll = function (roleName) {
+      const roleSelect = document.getElementById('appRole');
+      if (roleSelect) {
+        roleSelect.value = roleName;
+      }
+      const applySection = document.getElementById('apply');
+      if (applySection) {
+        applySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const nameInput = document.getElementById('appName');
+      if (nameInput) {
+        setTimeout(() => nameInput.focus(), 450);
+      }
+    };
+
+    // Teacher application form handling with pre-filled email handoff
+    const form = document.getElementById('teacherApplicationForm');
+    const successBox = document.getElementById('applicationSuccess');
+    const confirmName = document.getElementById('confirmName');
+    const confirmMailtoLink = document.getElementById('confirmMailtoLink');
+    const resetBtn = document.getElementById('resetAppFormBtn');
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('appName').value.trim();
+        const email = document.getElementById('appEmail').value.trim();
+        const phone = document.getElementById('appPhone').value.trim();
+        const role = document.getElementById('appRole').value;
+        const exp = document.getElementById('appExp').value;
+        const availability = document.getElementById('appAvailability').value;
+        const skills = document.getElementById('appSkills').value.trim();
+        const link = document.getElementById('appLink').value.trim() || 'Not provided';
+        const bio = document.getElementById('appBio').value.trim();
+
+        const subject = `Teacher Application: ${role} - ${name}`;
+        const body = [
+          'Hello AGS Academys Hiring Team,',
+          '',
+          `I would like to apply for the "${role}" teaching position.`,
+          '',
+          `Full Name: ${name}`,
+          `Email: ${email}`,
+          `Phone / WhatsApp: ${phone}`,
+          `Experience Level: ${exp}`,
+          `Availability: ${availability}`,
+          `Skills / Subjects: ${skills}`,
+          `Profile / Resume / Demo Link: ${link}`,
+          '',
+          'About My Teaching:',
+          bio,
+          '',
+          'Regards,',
+          name
+        ].join('\n');
+
+        if (confirmName) confirmName.textContent = name || 'Educator';
+        if (confirmMailtoLink) {
+          confirmMailtoLink.href = `mailto:agsacademys@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        form.classList.add('hidden');
+        if (successBox) successBox.classList.remove('hidden');
+      });
+    }
+
+    if (resetBtn && form && successBox) {
+      resetBtn.addEventListener('click', () => {
+        successBox.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    }
+  </script>
+  <script src="snowfall.js" defer></script>
+</body>
+
+</html>
