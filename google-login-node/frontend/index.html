@@ -698,6 +698,107 @@
     input[type="password"]::-ms-clear {
       display: none;
     }
+
+    /* ---------- Alternating Left / Right Scroll Slide-In ---------- */
+    .slide-in-left {
+      opacity: 0;
+      transform: translateX(-64px) scale(0.97);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .slide-in-right {
+      opacity: 0;
+      transform: translateX(64px) scale(0.97);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .slide-in-left.slide-in-visible,
+    .slide-in-right.slide-in-visible {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    /* ---------- Unique Vertical Career Timeline Feed ---------- */
+    .timeline-stream {
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    .timeline-stream::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent, var(--purple) 8%, var(--purple) 92%, transparent);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    @media (max-width: 767px) {
+      .timeline-stream::before {
+        left: 18px;
+      }
+    }
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .timeline-item + .timeline-item {
+      margin-top: 1.75rem;
+    }
+    .timeline-node {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 9999px;
+      background: var(--purple);
+      color: #fff;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 5px var(--surface), 0 0 18px rgba(124, 58, 237, 0.45);
+      z-index: 2;
+    }
+    .timeline-card-left {
+      grid-column: 1 / 2;
+    }
+    .timeline-card-right {
+      grid-column: 2 / 3;
+    }
+    @media (max-width: 767px) {
+      .timeline-item {
+        grid-template-columns: 1fr;
+        padding-left: 3.25rem;
+      }
+      .timeline-node {
+        left: 18px;
+        width: 1.9rem;
+        height: 1.9rem;
+        font-size: 0.65rem;
+      }
+      .timeline-card-left,
+      .timeline-card-right {
+        grid-column: 1 / 2;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide-in-left,
+      .slide-in-right {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 
@@ -823,8 +924,8 @@
           <p class="text-xs sm:text-sm font-medium text-white/95">
             Kickstart your tech career!
             <strong class="text-yellow-300">School AI Live</strong> &bull;
-            <strong class="text-emerald-300">Interview Prep &#8377;2,499</strong> &bull;
-            <strong class="text-purple-200">Quantum Computing &#8377;10,999</strong> &bull;
+            <strong class="text-emerald-300">Interview Prep Course</strong> &bull;
+            <strong class="text-purple-200">Quantum Computing</strong> &bull;
             <strong class="text-amber-300">Training &amp; Placement</strong>
           </p>
         </div>
@@ -1122,7 +1223,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- Card 1: School Students -->
-          <article class="rounded-2xl p-6 bg-gradient-to-br from-[#4C1D95] via-[#6D28D9] to-[#2563EB] text-white shadow-lg flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
+          <article class="slide-in-left rounded-2xl p-6 bg-gradient-to-br from-[#4C1D95] via-[#6D28D9] to-[#2563EB] text-white shadow-lg flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold uppercase tracking-wider">
@@ -1155,7 +1256,7 @@
           </article>
 
           <!-- Card 2: College Students & Job Seekers -->
-          <article class="rounded-2xl p-6 bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#312E81] text-white border border-purple-400/30 shadow-lg flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
+          <article class="slide-in-right rounded-2xl p-6 bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#312E81] text-white border border-purple-400/30 shadow-lg flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
@@ -1622,21 +1723,24 @@
       </div>
     </section>
 
-    <!-- ================= INFINITE USEFUL LEARNING & CAREER FEED ================= -->
-    <section id="useful-feed" class="py-14 bg-[var(--surface)] border-t border-[var(--line)] transition-colors">
-      <div class="max-w-6xl mx-auto px-4 lg:px-6">
-        <div class="text-center max-w-2xl mx-auto mb-8">
-          <p class="text-xs font-bold uppercase tracking-widest text-[var(--purple)] mb-1.5">Keep Scrolling to Explore</p>
+    <!-- ================= UNIQUE INFINITE ALTERNATING CAREER TIMELINE ================= -->
+    <section id="useful-feed" class="py-16 bg-[var(--surface)] border-t border-[var(--line)] overflow-x-clip transition-colors">
+      <div class="max-w-5xl mx-auto px-4 lg:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-[var(--purple)] mb-1.5">Keep Scrolling to Unlock</p>
           <h2 class="font-display font-700 text-2xl sm:text-3xl text-[var(--ink)]">Useful Roadmaps, Tips &amp; Career Guides</h2>
-          <p class="text-sm text-[var(--ink-soft)] mt-1">Fresh bite-sized insights load automatically as you scroll.</p>
+          <p class="text-sm text-[var(--ink-soft)] mt-1">Each card glides in from the left and right as you scroll down your learning timeline.</p>
+          <span id="feedProgressBadge" class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full bg-[var(--purple-pale)] text-[var(--ink)] text-xs font-bold border border-[var(--line)]">
+            0 guides loaded
+          </span>
         </div>
 
-        <div id="infiniteFeedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="infiniteFeedGrid" class="timeline-stream"></div>
 
         <!-- Sentinel observed by IntersectionObserver for infinite scroll -->
         <div id="infiniteFeedSentinel" class="py-8 flex items-center justify-center gap-2 text-xs font-semibold text-[var(--ink-soft)]">
           <span class="w-2 h-2 rounded-full bg-[var(--purple)] animate-pulse"></span>
-          <span>Loading more useful content as you scroll...</span>
+          <span>Scrolling unlocks more guides...</span>
         </div>
       </div>
     </section>
@@ -1911,7 +2015,7 @@
         const target = parseInt(el.dataset.target || '0', 10);
         const suffix = el.dataset.suffix || '';
         const prefix = el.dataset.prefix || '';
-        const duration = 1400;
+        const duration = 3000;
         const start = performance.now();
 
         function step(now) {
@@ -1943,48 +2047,91 @@
       }
     })();
 
-    // ========== Infinite Scroll Useful Content Feed ==========
+    // ========== Shared Left / Right Slide-In Scroll Observer ==========
+    const slideObserver = ('IntersectionObserver' in window)
+      ? new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('slide-in-visible');
+              slideObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16 })
+      : null;
+
+    function observeSlideEl(el) {
+      if (slideObserver) {
+        slideObserver.observe(el);
+      } else {
+        el.classList.add('slide-in-visible');
+      }
+    }
+
+    document.querySelectorAll('.slide-in-left, .slide-in-right').forEach(observeSlideEl);
+
+    // ========== Unique Alternating Timeline Infinite Scroll Feed ==========
     (function initInfiniteFeed() {
       const grid = document.getElementById('infiniteFeedGrid');
       const sentinel = document.getElementById('infiniteFeedSentinel');
+      const badge = document.getElementById('feedProgressBadge');
       if (!grid || !sentinel) return;
 
       const ITEMS = [
-        { tag: 'Roadmap', color: 'text-[var(--purple)]', title: 'How to Go From Zero to Full Stack in 4 Months', desc: 'Start with HTML/CSS/JS, build 3 React projects, add Node + MongoDB APIs, and deploy live on GitHub & Render.', link: 'login.html?redirect=webdev.html', cta: 'Explore Full Stack →' },
-        { tag: 'Interview Tip', color: 'text-emerald-500', title: 'Top 5 Mistakes Freshers Make in Tech Interviews', desc: 'Skipping dry runs, memorizing code without explaining logic, and weak project stories. Practice speaking your thought process.', link: 'login.html?redirect=interview-prep.html', cta: 'Interview Prep →' },
-        { tag: 'School AI', color: 'text-amber-500', title: 'Why School Students Should Start AI Early', desc: 'Building smart chatbots and prompt-driven projects in school builds problem-solving confidence years before college.', link: 'login.html?redirect=ai-school.html', cta: 'School AI Live →' },
-        { tag: 'Project Idea', color: 'text-sky-500', title: 'Portfolio Project: Smart Resume Analyzer', desc: 'Combine Python + simple NLP to score resumes against job descriptions — a standout project for campus interviews.', link: 'login.html?redirect=python.html', cta: 'Python Track →' },
-        { tag: 'Career Guide', color: 'text-rose-500', title: 'DSA Patterns Asked in 80% of Coding Rounds', desc: 'Master sliding window, two pointers, hash maps, BFS/DFS, and binary search before jumping into hard problems.', link: 'login.html?redirect=dsa.html', cta: 'DSA Track →' },
-        { tag: 'Future Tech', color: 'text-indigo-400', title: 'What Makes Quantum Computing Different?', desc: 'Understand superposition, entanglement, and qubits with hands-on Qiskit circuits in our beginner-friendly live track.', link: 'login.html?redirect=quantum.html', cta: 'Quantum Course →' },
-        { tag: 'Placement Tip', color: 'text-emerald-500', title: 'ATS-Friendly 1-Page Resume Checklist', desc: 'Use clear action verbs, quantify impact with numbers, link live demos, and keep fonts clean so recruiters read it in 6 seconds.', link: 'login.html?redirect=details.html', cta: 'Placement Program →' },
-        { tag: 'UI/UX Guide', color: 'text-pink-500', title: 'Design Systems That Developers Love', desc: 'Consistent spacing scales, accessible contrast ratios, and reusable Figma components turn good apps into great products.', link: 'login.html?redirect=uiux.html', cta: 'UI/UX Track →' },
-        { tag: 'Backend Tip', color: 'text-purple-400', title: 'REST API Best Practices for Real Apps', desc: 'Use proper HTTP status codes, validate inputs, hash passwords with bcrypt, and structure clean Express route controllers.', link: 'login.html?redirect=backend.html', cta: 'Backend Track →' }
+        { tag: 'Roadmap', badgeCls: 'bg-purple-500/15 text-[var(--purple)] border-purple-500/30', title: 'How to Go From Zero to Full Stack in 4 Months', desc: 'Start with HTML/CSS/JS, build 3 React projects, add Node + MongoDB APIs, and deploy live on GitHub & AWS.', link: 'login.html?redirect=webdev.html', cta: 'Explore Full Stack →' },
+        { tag: 'Interview Tip', badgeCls: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30', title: 'Top 5 Mistakes Freshers Make in Tech Interviews', desc: 'Skipping dry runs, memorizing code without explaining logic, and weak project stories. Practice speaking your thought process.', link: 'login.html?redirect=interview-prep.html', cta: 'Interview Prep →' },
+        { tag: 'School AI', badgeCls: 'bg-amber-500/15 text-amber-500 border-amber-500/30', title: 'Why School Students Should Start AI Early', desc: 'Building smart chatbots and prompt-driven projects in school builds problem-solving confidence years before college.', link: 'login.html?redirect=ai-school.html', cta: 'School AI Live →' },
+        { tag: 'Project Idea', badgeCls: 'bg-sky-500/15 text-sky-500 border-sky-500/30', title: 'Portfolio Project: Smart Resume Analyzer', desc: 'Combine Python + simple NLP to score resumes against job descriptions — a standout project for campus interviews.', link: 'login.html?redirect=python.html', cta: 'Python Track →' },
+        { tag: 'Career Guide', badgeCls: 'bg-rose-500/15 text-rose-500 border-rose-500/30', title: 'DSA Patterns Asked in 80% of Coding Rounds', desc: 'Master sliding window, two pointers, hash maps, BFS/DFS, and binary search before jumping into hard problems.', link: 'login.html?redirect=dsa.html', cta: 'DSA Track →' },
+        { tag: 'Future Tech', badgeCls: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30', title: 'What Makes Quantum Computing Different?', desc: 'Understand superposition, entanglement, and qubits with hands-on Qiskit circuits in our beginner-friendly live track.', link: 'login.html?redirect=quantum.html', cta: 'Quantum Course →' },
+        { tag: 'Placement Tip', badgeCls: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30', title: 'ATS-Friendly 1-Page Resume Checklist', desc: 'Use clear action verbs, quantify impact with numbers, link live demos, and keep fonts clean so recruiters read it in 6 seconds.', link: 'login.html?redirect=details.html', cta: 'Placement Program →' },
+        { tag: 'UI/UX Guide', badgeCls: 'bg-pink-500/15 text-pink-500 border-pink-500/30', title: 'Design Systems That Developers Love', desc: 'Consistent spacing scales, accessible contrast ratios, and reusable Figma components turn good apps into great products.', link: 'login.html?redirect=uiux.html', cta: 'UI/UX Track →' },
+        { tag: 'Backend Tip', badgeCls: 'bg-purple-500/15 text-purple-400 border-purple-500/30', title: 'REST API Best Practices for Real Apps', desc: 'Use proper HTTP status codes, validate inputs, hash passwords with bcrypt, and structure clean Express route controllers.', link: 'login.html?redirect=backend.html', cta: 'Backend Track →' }
       ];
 
       let cursor = 0;
-      const BATCH_SIZE = 3;
-      const MAX_CARDS = 27; // 9 unique rotated cleanly up to 27 to stay buttery smooth
+      const BATCH_SIZE = 2;
+      const MAX_CARDS = 18;
 
       function appendBatch() {
         if (grid.children.length >= MAX_CARDS) {
-          sentinel.innerHTML = '<span>You&rsquo;ve explored all featured guides — <a href="#courses" class="text-[var(--purple)] underline">browse courses above</a>!</span>';
+          sentinel.innerHTML = '<span>You&rsquo;ve unlocked all ' + MAX_CARDS + ' career guides &mdash; <a href="#courses" class="text-[var(--purple)] underline font-bold">explore our courses</a>!</span>';
           return;
         }
         for (let i = 0; i < BATCH_SIZE; i++) {
-          const item = ITEMS[cursor % ITEMS.length];
+          if (grid.children.length >= MAX_CARDS) break;
+          const idx = cursor;
+          const isLeft = idx % 2 === 0;
+          const item = ITEMS[idx % ITEMS.length];
+          const stepNum = String(idx + 1).padStart(2, '0');
           cursor++;
+
+          const row = document.createElement('div');
+          row.className = 'timeline-item';
+
+          const node = document.createElement('div');
+          node.className = 'timeline-node';
+          node.textContent = stepNum;
+
           const card = document.createElement('article');
-          card.className = 'bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-5 flex flex-col hover:border-[var(--purple)] transition';
+          card.className = (isLeft ? 'timeline-card-left slide-in-left' : 'timeline-card-right slide-in-right')
+            + ' bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-5 flex flex-col hover:border-[var(--purple)] shadow-sm';
           card.innerHTML =
-            '<span class="text-[11px] font-extrabold uppercase tracking-wider ' + item.color + ' mb-2">' + item.tag + '</span>' +
+            '<span class="self-start text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ' + item.badgeCls + ' mb-2.5">' + item.tag + '</span>' +
             '<h3 class="font-display font-700 text-base text-[var(--ink)] leading-snug mb-2">' + item.title + '</h3>' +
-            '<p class="text-xs text-[var(--ink-soft)] leading-relaxed flex-1 mb-4">' + item.desc + '</p>' +
+            '<p class="text-xs text-[var(--ink-soft)] leading-relaxed flex-1 mb-3.5">' + item.desc + '</p>' +
             '<a href="' + item.link + '" class="text-xs font-bold text-[var(--purple)] hover:underline mt-auto">' + item.cta + '</a>';
-          grid.appendChild(card);
+
+          row.appendChild(node);
+          row.appendChild(card);
+          grid.appendChild(row);
+          observeSlideEl(card);
+        }
+        if (badge) {
+          badge.textContent = grid.children.length + ' / ' + MAX_CARDS + ' guides unlocked';
         }
       }
 
-      // Render first row immediately
+      // Render first pair immediately
       appendBatch();
 
       if ('IntersectionObserver' in window) {
@@ -1994,7 +2141,7 @@
               appendBatch();
             }
           });
-        }, { rootMargin: '220px' });
+        }, { rootMargin: '240px' });
         obs.observe(sentinel);
       }
     })();
