@@ -1,4 +1,4 @@
-﻿(function initAgsSnowfallAndTheme() {
+(function initAgsSnowfallAndTheme() {
   if (window.__agsSnowfallInitialized) return;
   window.__agsSnowfallInitialized = true;
 
@@ -594,9 +594,272 @@
 
     syncThemeButtons(isHomePage ? getResolvedTheme() : 'dark');
 
-    // Snowfall, card snow, and snowplow truck removed.
-    const oldCanvas = document.getElementById('snow-canvas');
-    if (oldCanvas) oldCanvas.remove();
+    // ================= LIGHT SNOWFALL + GENTLE SLOW-FORMING CARD SNOW =================
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotionQuery.matches) return;
+
+    let canvas = document.getElementById('snow-canvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'snow-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(canvas);
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const flakes = [];
+    const fallenParticles = [];
+    const MAX_FALLEN = 80;
+    const cardStateMap = new WeakMap();
+    let trackedCards = [];
+    let scanTick = 0;
+    const COL_W = 12;
+
+    const CARD_SELECTOR = [
+      '.course-card',
+      '.career-card',
+      '.module-card',
+      '.job-row',
+      '.month-module-card',
+      '.info-card',
+      '.benefit-card',
+      '.stat-card',
+      '#special-tracks article',
+      '#infiniteFeedGrid article',
+      '#demand .rounded-2xl'
+    ].join(',');
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const target = Math.min(30, Math.max(14, Math.floor(width / 52)));
+      while (flakes.length < target) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.0 + Math.random() * 1.6,
+          vy: 0.35 + Math.random() * 0.65,
+          vx: (Math.random() - 0.5) * 0.25,
+          phase: Math.random() * Math.PI * 2,
+          sway: 0.15 + Math.random() * 0.3,
+          swaySpeed: 0.01 + Math.random() * 0.014,
+          alpha: 0.32 + Math.random() * 0.32
+        });
+      }
+      if (flakes.length > target) flakes.length = target;
+      scanCards();
+    }
+
+    function getStickyLimit() {
+      let limit = 0;
+      const header = document.querySelector('header, nav.sticky');
+      if (header) {
+        const hr = header.getBoundingClientRect();
+        if (hr.bottom > 0 && hr.top <= 4) limit = Math.max(limit, hr.bottom);
+      }
+      const strip = document.querySelector('.sticky.z-40');
+      if (strip) {
+        const sr = strip.getBoundingClientRect();
+        if (sr.bottom > 0 && sr.top <= limit + 8) limit = Math.max(limit, sr.bottom);
+      }
+      return limit + 6;
+    }
+
+    function scanCards() {
+      const nodes = document.querySelectorAll(CARD_SELECTOR);
+      const list = [];
+      for (let i = 0; i < nodes.length; i++) {
+        const el = nodes[i];
+        if (el.closest('header, nav, footer, .glass-container, #agsFloatingControls')) continue;
+        const st = window.getComputedStyle(el);
+        if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 150 || r.height < 64) continue;
+        list.push(el);
+        if (!cardStateMap.has(el)) {
+          // Start empty (0) so snow forms gently and slowly over time
+          const count = Math.max(8, Math.ceil(r.width / COL_W));
+          cardStateMap.set(el, { cols: new Float32Array(count), lastW: r.width, seed: Math.random() * 8 });
+        }
+      }
+      trackedCards = list;
+    }
+
+    function ensureCols(el, w) {
+      let state = cardStateMap.get(el);
+      const needed = Math.max(8, Math.ceil(w / COL_W));
+      if (!state || Math.abs(state.lastW - w) > 20) {
+        const cols = new Float32Array(needed);
+        if (state && state.cols.length > 0) {
+          for (let c = 0; c < needed; c++) {
+            cols[c] = state.cols[Math.min(state.cols.length - 1, Math.floor((c / needed) * state.cols.length))];
+          }
+        }
+        state = { cols, lastW: w, seed: state ? state.seed : Math.random() * 8 };
+        cardStateMap.set(el, state);
+      }
+      return state;
+    }
+
+    function wipeSnowAtPointer(px, py, dx) {
+      const radius = 34;
+      const limit = getStickyLimit();
+      for (let i = 0; i < trackedCards.length; i++) {
+        const el = trackedCards[i];
+        if (!el.isConnected) continue;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > height || r.top < limit) continue;
+        if (py < r.top - 22 || py > r.top + 32 || px < r.left - 12 || px > r.right + 12) continue;
+
+        const state = ensureCols(el, r.width);
+        const colW = r.width / state.cols.length;
+        for (let c = 0; c < state.cols.length; c++) {
+          const cx = r.left + (c + 0.5) * colW;
+          const dist = Math.abs(cx - px);
+          if (dist < radius && state.cols[c] > 0.08) {
+            const removed = Math.min(state.cols[c], 0.5 + (1 - dist / radius) * 0.5);
+            state.cols[c] = Math.max(0, state.cols[c] - removed);
+            if (fallenParticles.length < MAX_FALLEN && removed > 0.14) {
+              fallenParticles.push({
+                x: cx,
+                y: r.top,
+                r: 1.4 + Math.random() * 1.8,
+                vx: Math.max(-2.2, Math.min(2.2, dx * 0.07)) + (Math.random() - 0.5) * 0.8,
+                vy: 0.4 + Math.random() * 1.1,
+                alpha: 0.85
+              });
+            }
+          }
+        }
+      }
+    }
+
+    function drawCardSnow(darkTheme) {
+      const limit = getStickyLimit();
+      for (let i = 0; i < trackedCards.length; i++) {
+        const el = trackedCards[i];
+        if (!el.isConnected) continue;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > height || r.width < 120 || r.top < limit) continue;
+
+        const state = ensureCols(el, r.width);
+        const cols = state.cols;
+        const colW = r.width / cols.length;
+
+        // Grow slowly & organically across card top
+        for (let c = 0; c < cols.length; c++) {
+          const edge = Math.min(1, Math.min(c + 1, cols.length - c) / 2.2);
+          if (cols[c] < edge) {
+            const wave = 0.55 + 0.45 * Math.sin(c * 0.75 + state.seed);
+            cols[c] = Math.min(edge, cols[c] + 0.00028 * wave);
+          }
+        }
+
+        let segStart = -1;
+        for (let c = 0; c <= cols.length; c++) {
+          const v = c < cols.length ? cols[c] : 0;
+          if (v > 0.05 && segStart === -1) {
+            segStart = c;
+          } else if (v <= 0.05 && segStart !== -1) {
+            const startX = r.left + segStart * colW;
+            const endX = r.left + c * colW;
+            const baseY = r.top + 2;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(startX, baseY + 1);
+            for (let k = segStart; k < c; k++) {
+              const cx = r.left + (k + 0.5) * colW;
+              const bump = Math.sin(k * 1.3) * 0.9;
+              ctx.lineTo(cx, baseY - Math.max(0.8, cols[k] * 7.5 + bump * cols[k]));
+            }
+            ctx.lineTo(endX, baseY + 1);
+            ctx.closePath();
+            ctx.fillStyle = darkTheme ? 'rgba(241, 245, 249, 0.88)' : 'rgba(255, 255, 255, 0.94)';
+            ctx.fill();
+            ctx.strokeStyle = darkTheme ? 'rgba(148, 163, 184, 0.25)' : 'rgba(100, 116, 139, 0.28)';
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+            ctx.restore();
+            segStart = -1;
+          }
+        }
+      }
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, width, height);
+      const darkTheme = getResolvedTheme() === 'dark';
+
+      scanTick++;
+      if (scanTick % 90 === 0) scanCards();
+
+      drawCardSnow(darkTheme);
+
+      // Gentle ambient light snowfall
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += f.swaySpeed;
+        f.x += f.vx + Math.sin(f.phase) * f.sway;
+        f.y += f.vy;
+        if (f.y > height + 8) { f.y = -8; f.x = Math.random() * width; }
+        if (f.x > width + 8) f.x = -8;
+        if (f.x < -8) f.x = width + 8;
+
+        if (!darkTheme) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r + 0.7, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(99, 102, 241, ${f.alpha * 0.22})`;
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = darkTheme
+          ? `rgba(255, 255, 255, ${f.alpha})`
+          : `rgba(255, 255, 255, ${Math.min(0.92, f.alpha + 0.2)})`;
+        ctx.fill();
+      }
+
+      // Wiped snow falling lightly
+      for (let i = fallenParticles.length - 1; i >= 0; i--) {
+        const p = fallenParticles[i];
+        p.vy = Math.min(4.2, p.vy + 0.06);
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.008;
+        if (p.y > height + 10 || p.alpha <= 0) {
+          fallenParticles.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    let lastX = null;
+    window.addEventListener('pointermove', (e) => {
+      const dx = lastX === null ? 0 : e.clientX - lastX;
+      lastX = e.clientX;
+      wipeSnowAtPointer(e.clientX, e.clientY, dx);
+    }, { passive: true });
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    requestAnimationFrame(tick);
   }
 
   if (document.readyState === 'loading') {
