@@ -594,7 +594,7 @@
 
     syncThemeButtons(isHomePage ? getResolvedTheme() : 'dark');
 
-    // ================= LIGHT SNOWFALL + GENTLE SLOW-FORMING CARD SNOW =================
+    // ================= LIGHT SNOWFALL + REALISTIC INTERACTIVE CARD SNOW =================
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reducedMotionQuery.matches) return;
 
@@ -614,12 +614,14 @@
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const flakes = [];
-    const fallenParticles = [];
-    const MAX_FALLEN = 80;
+    const puffParticles = [];
+    const MAX_PUFFS = 220;
     const cardStateMap = new WeakMap();
     let trackedCards = [];
     let scanTick = 0;
-    const COL_W = 12;
+    let frameTime = 0;
+    const COL_W = 9;
+    const MAX_DRIFT_PX = 14.5;
 
     const CARD_SELECTOR = [
       '.course-card',
@@ -643,18 +645,18 @@
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const target = Math.min(30, Math.max(14, Math.floor(width / 52)));
+      const target = Math.min(46, Math.max(22, Math.floor(width / 34)));
       while (flakes.length < target) {
         flakes.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: 1.0 + Math.random() * 1.6,
-          vy: 0.35 + Math.random() * 0.65,
-          vx: (Math.random() - 0.5) * 0.25,
+          r: 1.0 + Math.random() * 1.9,
+          vy: 0.45 + Math.random() * 0.85,
+          vx: (Math.random() - 0.5) * 0.28,
           phase: Math.random() * Math.PI * 2,
-          sway: 0.15 + Math.random() * 0.3,
-          swaySpeed: 0.01 + Math.random() * 0.014,
-          alpha: 0.32 + Math.random() * 0.32
+          sway: 0.18 + Math.random() * 0.35,
+          swaySpeed: 0.012 + Math.random() * 0.016,
+          alpha: 0.38 + Math.random() * 0.38
         });
       }
       if (flakes.length > target) flakes.length = target;
@@ -676,6 +678,42 @@
       return limit + 6;
     }
 
+    function createCardState(w) {
+      const count = Math.max(12, Math.ceil(w / COL_W));
+      const seed = Math.random() * 20;
+      const target = new Float32Array(count);
+      const cols = new Float32Array(count);
+      // Generate unique pillowy natural target profile for each card
+      for (let c = 0; c < count; c++) {
+        const t = c / (count - 1);
+        const cornerTaper = Math.sin(Math.min(1, t / 0.11) * Math.PI * 0.5) *
+                            Math.sin(Math.min(1, (1 - t) / 0.11) * Math.PI * 0.5);
+        const drift =
+          0.62 +
+          0.24 * Math.sin(t * Math.PI * 2.2 + seed) +
+          0.14 * Math.sin(t * Math.PI * 5.7 + seed * 1.9);
+        target[c] = Math.max(0.22, Math.min(1.18, drift)) * Math.pow(cornerTaper, 0.72);
+        // Start with a light dusting so cards quickly look snowy & alive
+        cols[c] = target[c] * (0.04 + Math.random() * 0.04);
+      }
+      return {
+        cols,
+        target,
+        lastW: w,
+        seed,
+        sparkles: Array.from({ length: 4 }, () => ({
+          t: 0.1 + Math.random() * 0.8,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.04 + Math.random() * 0.05
+        })),
+        beads: Array.from({ length: 5 }, () => ({
+          t: 0.12 + Math.random() * 0.76,
+          w: 4 + Math.random() * 5,
+          h: 2.2 + Math.random() * 3.2
+        }))
+      };
+    }
+
     function scanCards() {
       const nodes = document.querySelectorAll(CARD_SELECTOR);
       const list = [];
@@ -688,9 +726,7 @@
         if (r.width < 150 || r.height < 64) continue;
         list.push(el);
         if (!cardStateMap.has(el)) {
-          // Start empty (0) so snow forms gently and slowly over time
-          const count = Math.max(8, Math.ceil(r.width / COL_W));
-          cardStateMap.set(el, { cols: new Float32Array(count), lastW: r.width, seed: Math.random() * 8 });
+          cardStateMap.set(el, createCardState(r.width));
         }
       }
       trackedCards = list;
@@ -698,51 +734,119 @@
 
     function ensureCols(el, w) {
       let state = cardStateMap.get(el);
-      const needed = Math.max(8, Math.ceil(w / COL_W));
-      if (!state || Math.abs(state.lastW - w) > 20) {
-        const cols = new Float32Array(needed);
+      if (!state || Math.abs(state.lastW - w) > 22) {
+        const fresh = createCardState(w);
         if (state && state.cols.length > 0) {
-          for (let c = 0; c < needed; c++) {
-            cols[c] = state.cols[Math.min(state.cols.length - 1, Math.floor((c / needed) * state.cols.length))];
+          for (let c = 0; c < fresh.cols.length; c++) {
+            const oldIdx = Math.min(state.cols.length - 1, Math.floor((c / fresh.cols.length) * state.cols.length));
+            fresh.cols[c] = state.cols[oldIdx];
           }
         }
-        state = { cols, lastW: w, seed: state ? state.seed : Math.random() * 8 };
+        state = fresh;
         cardStateMap.set(el, state);
       }
       return state;
     }
 
-    function wipeSnowAtPointer(px, py, dx) {
-      const radius = 34;
+    function spawnPuff(x, y, vx, vy, big) {
+      if (puffParticles.length >= MAX_PUFFS) puffParticles.shift();
+      puffParticles.push({
+        x,
+        y,
+        r: big ? (2.2 + Math.random() * 2.8) : (1.1 + Math.random() * 1.9),
+        vx,
+        vy,
+        alpha: big ? (0.78 + Math.random() * 0.2) : (0.65 + Math.random() * 0.3),
+        decay: big ? 0.011 : 0.015,
+        spin: Math.random() * Math.PI * 2,
+        wobble: (Math.random() - 0.5) * 0.14,
+        sparkle: !big && Math.random() > 0.55
+      });
+    }
+
+    function interactSnow(px, py, dx, dy, isBurst) {
+      const radius = isBurst ? 56 : 38;
+      const limit = getStickyLimit();
+      const pushDir = dx === 0 ? (Math.random() > 0.5 ? 1 : -1) : Math.sign(dx);
+
+      for (let i = 0; i < trackedCards.length; i++) {
+        const el = trackedCards[i];
+        if (!el.isConnected) continue;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > height || r.top < limit) continue;
+        if (py < r.top - 28 || py > r.top + 36 || px < r.left - 18 || px > r.right + 18) continue;
+
+        const state = ensureCols(el, r.width);
+        const cols = state.cols;
+        const colW = r.width / cols.length;
+        const speed = Math.min(24, Math.hypot(dx, dy));
+
+        for (let c = 0; c < cols.length; c++) {
+          const cx = r.left + (c + 0.5) * colW;
+          const dist = Math.abs(cx - px);
+          if (dist < radius && cols[c] > 0.03) {
+            const falloff = 1 - dist / radius;
+            const carveRatio = isBurst ? (0.78 + 0.22 * falloff) : (0.36 + 0.52 * falloff + speed * 0.012);
+            const removed = Math.min(cols[c], cols[c] * Math.min(1, carveRatio));
+            cols[c] = Math.max(0, cols[c] - removed);
+
+            // Push a realistic mini snow-ridge sideways ahead of swipe direction!
+            if (!isBurst && removed > 0.08) {
+              const targetIdx = c + pushDir * (2 + Math.floor(falloff * 2));
+              if (targetIdx >= 0 && targetIdx < cols.length) {
+                cols[targetIdx] = Math.min(1.38, cols[targetIdx] + removed * 0.26);
+              }
+            }
+
+            // Kick up fluffy tumbling puffs & sparkles
+            const burstCount = isBurst ? 3 : (removed > 0.14 ? 2 : 1);
+            for (let b = 0; b < burstCount; b++) {
+              if (Math.random() > (isBurst ? 0.88 : 0.72)) continue;
+              const spreadX = isBurst
+                ? (Math.random() - 0.5) * 4.8
+                : Math.max(-4.5, Math.min(4.5, dx * 0.16)) + (Math.random() - 0.5) * 1.9;
+              const liftY = isBurst
+                ? -(1.8 + Math.random() * 2.8)
+                : -(0.7 + Math.random() * 1.9) + Math.min(0.6, dy * 0.05);
+              spawnPuff(
+                cx + (Math.random() - 0.5) * 8,
+                r.top - Math.random() * 4,
+                spreadX,
+                liftY,
+                Math.random() > 0.45
+              );
+            }
+          }
+        }
+      }
+    }
+
+    function depositFlakeOnCard(f) {
       const limit = getStickyLimit();
       for (let i = 0; i < trackedCards.length; i++) {
         const el = trackedCards[i];
         if (!el.isConnected) continue;
         const r = el.getBoundingClientRect();
         if (r.bottom < 0 || r.top > height || r.top < limit) continue;
-        if (py < r.top - 22 || py > r.top + 32 || px < r.left - 12 || px > r.right + 12) continue;
-
-        const state = ensureCols(el, r.width);
-        const colW = r.width / state.cols.length;
-        for (let c = 0; c < state.cols.length; c++) {
-          const cx = r.left + (c + 0.5) * colW;
-          const dist = Math.abs(cx - px);
-          if (dist < radius && state.cols[c] > 0.08) {
-            const removed = Math.min(state.cols[c], 0.5 + (1 - dist / radius) * 0.5);
-            state.cols[c] = Math.max(0, state.cols[c] - removed);
-            if (fallenParticles.length < MAX_FALLEN && removed > 0.14) {
-              fallenParticles.push({
-                x: cx,
-                y: r.top,
-                r: 1.4 + Math.random() * 1.8,
-                vx: Math.max(-2.2, Math.min(2.2, dx * 0.07)) + (Math.random() - 0.5) * 0.8,
-                vy: 0.4 + Math.random() * 1.1,
-                alpha: 0.85
-              });
-            }
+        if (f.x >= r.left + 4 && f.x <= r.right - 4 && f.y >= r.top - 9 && f.y <= r.top + 3) {
+          const state = ensureCols(el, r.width);
+          const idx = Math.max(0, Math.min(state.cols.length - 1, Math.floor(((f.x - r.left) / r.width) * state.cols.length)));
+          if (state.cols[idx] < state.target[idx] * 1.15) {
+            state.cols[idx] = Math.min(1.38, state.cols[idx] + 0.09);
+            if (idx > 0) state.cols[idx - 1] = Math.min(1.38, state.cols[idx - 1] + 0.045);
+            if (idx < state.cols.length - 1) state.cols[idx + 1] = Math.min(1.38, state.cols[idx + 1] + 0.045);
           }
+          // Tiny landing sparkle
+          if (Math.random() < 0.35) {
+            spawnPuff(f.x, r.top - 2, (Math.random() - 0.5) * 0.8, -(0.4 + Math.random() * 0.7), false);
+          }
+          // Respawn flake above viewport
+          f.y = -10 - Math.random() * 40;
+          f.x = Math.random() * width;
+          return true;
         }
       }
+      return false;
     }
 
     function drawCardSnow(darkTheme) {
@@ -755,41 +859,142 @@
 
         const state = ensureCols(el, r.width);
         const cols = state.cols;
+        const target = state.target;
         const colW = r.width / cols.length;
 
-        // Grow slowly & organically across card top
+        // Fast, organic snow accumulation (~12x faster than before)
         for (let c = 0; c < cols.length; c++) {
-          const edge = Math.min(1, Math.min(c + 1, cols.length - c) / 2.2);
-          if (cols[c] < edge) {
-            const wave = 0.55 + 0.45 * Math.sin(c * 0.75 + state.seed);
-            cols[c] = Math.min(edge, cols[c] + 0.00028 * wave);
+          if (cols[c] < target[c]) {
+            const wave = 0.72 + 0.28 * Math.sin(c * 0.55 + state.seed);
+            cols[c] = Math.min(target[c], cols[c] + 0.0032 * wave);
+          } else if (cols[c] > target[c] * 1.05) {
+            // Very gently settle exaggerated swept mounds
+            cols[c] -= 0.00018;
           }
         }
 
+        // Light smoothing/slumping pass so carved trenches & piles look like real powder
+        for (let c = 1; c < cols.length - 1; c++) {
+          const avg = (cols[c - 1] + cols[c + 1]) * 0.5;
+          if (Math.abs(cols[c] - avg) > 0.26) {
+            cols[c] += (avg - cols[c]) * 0.04;
+          }
+        }
+
+        // Draw smooth pillowy Bezier segments
         let segStart = -1;
         for (let c = 0; c <= cols.length; c++) {
           const v = c < cols.length ? cols[c] : 0;
           if (v > 0.05 && segStart === -1) {
             segStart = c;
           } else if (v <= 0.05 && segStart !== -1) {
-            const startX = r.left + segStart * colW;
-            const endX = r.left + c * colW;
-            const baseY = r.top + 2;
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(startX, baseY + 1);
+            const baseY = r.top + 2.5;
+            const pts = [];
             for (let k = segStart; k < c; k++) {
               const cx = r.left + (k + 0.5) * colW;
-              const bump = Math.sin(k * 1.3) * 0.9;
-              ctx.lineTo(cx, baseY - Math.max(0.8, cols[k] * 7.5 + bump * cols[k]));
+              const h = Math.max(1.2, cols[k] * MAX_DRIFT_PX);
+              pts.push({ x: cx, y: baseY - h, h });
             }
-            ctx.lineTo(endX, baseY + 1);
+            const startX = r.left + segStart * colW;
+            const endX = r.left + c * colW;
+            let maxH = 0;
+            for (let p = 0; p < pts.length; p++) if (pts[p].h > maxH) maxH = pts[p].h;
+
+            ctx.save();
+            // Soft shadow under the snow resting on the card top edge
+            ctx.beginPath();
+            ctx.moveTo(startX, baseY + 2.2);
+            ctx.lineTo(pts[0].x, pts[0].y + 1.5);
+            for (let p = 0; p < pts.length - 1; p++) {
+              const mx = (pts[p].x + pts[p + 1].x) * 0.5;
+              const my = (pts[p].y + pts[p + 1].y) * 0.5 + 1.5;
+              ctx.quadraticCurveTo(pts[p].x, pts[p].y + 1.5, mx, my);
+            }
+            ctx.lineTo(endX, baseY + 2.2);
             ctx.closePath();
-            ctx.fillStyle = darkTheme ? 'rgba(241, 245, 249, 0.88)' : 'rgba(255, 255, 255, 0.94)';
+            ctx.fillStyle = darkTheme ? 'rgba(15, 23, 42, 0.38)' : 'rgba(71, 85, 105, 0.16)';
             ctx.fill();
-            ctx.strokeStyle = darkTheme ? 'rgba(148, 163, 184, 0.25)' : 'rgba(100, 116, 139, 0.28)';
-            ctx.lineWidth = 0.8;
+
+            // Main fluffy snow body path (smooth quadratic curves)
+            ctx.beginPath();
+            ctx.moveTo(startX, baseY + 1.5);
+            // Slight rounded left lip
+            ctx.quadraticCurveTo(startX, pts[0].y + 2, pts[0].x, pts[0].y);
+            for (let p = 0; p < pts.length - 1; p++) {
+              const mx = (pts[p].x + pts[p + 1].x) * 0.5;
+              const my = (pts[p].y + pts[p + 1].y) * 0.5;
+              ctx.quadraticCurveTo(pts[p].x, pts[p].y, mx, my);
+            }
+            const lastPt = pts[pts.length - 1];
+            ctx.quadraticCurveTo(lastPt.x, lastPt.y, endX, baseY + 1.5);
+            // Softly scalloped bottom overhang lip draping slightly over the card edge
+            const segW = endX - startX;
+            if (segW > 36 && maxH > 5) {
+              const scallops = Math.min(8, Math.max(2, Math.floor(segW / 44)));
+              for (let s = scallops - 1; s >= 0; s--) {
+                const x1 = startX + (s / scallops) * segW;
+                const x2 = startX + ((s + 1) / scallops) * segW;
+                const mx = (x1 + x2) * 0.5;
+                const droop = 1.6 + (Math.sin(s * 2.1 + state.seed) * 0.5 + 0.5) * 2.2;
+                ctx.quadraticCurveTo(mx, baseY + droop, x1, baseY + 1.2);
+              }
+            } else {
+              ctx.lineTo(startX, baseY + 1.5);
+            }
+            ctx.closePath();
+
+            // Vertical icy-to-bright gradient for real 3D snow depth
+            const grad = ctx.createLinearGradient(0, baseY - maxH, 0, baseY + 3);
+            if (darkTheme) {
+              grad.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+              grad.addColorStop(0.55, 'rgba(241, 245, 249, 0.95)');
+              grad.addColorStop(1, 'rgba(186, 210, 245, 0.88)');
+            } else {
+              grad.addColorStop(0, 'rgba(255, 255, 255, 0.99)');
+              grad.addColorStop(0.6, 'rgba(241, 245, 249, 0.96)');
+              grad.addColorStop(1, 'rgba(203, 213, 225, 0.92)');
+            }
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            // Subtle frost shadow rim on bottom & crisp sunlit highlight on top
+            ctx.strokeStyle = darkTheme ? 'rgba(148, 163, 184, 0.25)' : 'rgba(100, 116, 139, 0.26)';
+            ctx.lineWidth = 0.7;
             ctx.stroke();
+
+            // Crisp bright crest glint
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y + 0.8);
+            for (let p = 0; p < pts.length - 1; p++) {
+              const mx = (pts[p].x + pts[p + 1].x) * 0.5;
+              const my = (pts[p].y + pts[p + 1].y) * 0.5 + 0.8;
+              ctx.quadraticCurveTo(pts[p].x, pts[p].y + 0.8, mx, my);
+            }
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+
+            // Subtle twinkling ice sparkles on thicker mounds
+            for (let sp = 0; sp < state.sparkles.length; sp++) {
+              const sk = state.sparkles[sp];
+              const colIdx = Math.floor(sk.t * (cols.length - 1));
+              if (colIdx < segStart || colIdx >= c || cols[colIdx] < 0.35) continue;
+              const glow = Math.sin(frameTime * sk.speed + sk.phase);
+              if (glow > 0.65) {
+                const sx = r.left + sk.t * r.width;
+                const sy = baseY - cols[colIdx] * MAX_DRIFT_PX * 0.7;
+                const size = (glow - 0.65) * 6.5;
+                ctx.fillStyle = `rgba(255, 255, 255, ${(glow - 0.65) * 2.6})`;
+                ctx.beginPath();
+                ctx.moveTo(sx, sy - size);
+                ctx.lineTo(sx + size * 0.32, sy);
+                ctx.lineTo(sx, sy + size);
+                ctx.lineTo(sx - size * 0.32, sy);
+                ctx.closePath();
+                ctx.fill();
+              }
+            }
+
             ctx.restore();
             segStart = -1;
           }
@@ -798,27 +1003,31 @@
     }
 
     function tick() {
+      frameTime++;
       ctx.clearRect(0, 0, width, height);
       const darkTheme = getResolvedTheme() === 'dark';
 
       scanTick++;
-      if (scanTick % 90 === 0) scanCards();
+      if (scanTick % 75 === 0) scanCards();
 
       drawCardSnow(darkTheme);
 
-      // Gentle ambient light snowfall
+      // Gentle ambient snowfall (flakes actually land on card snowdrifts!)
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         f.phase += f.swaySpeed;
         f.x += f.vx + Math.sin(f.phase) * f.sway;
         f.y += f.vy;
+
+        if (f.y > 40 && f.y < height && depositFlakeOnCard(f)) continue;
+
         if (f.y > height + 8) { f.y = -8; f.x = Math.random() * width; }
         if (f.x > width + 8) f.x = -8;
         if (f.x < -8) f.x = width + 8;
 
         if (!darkTheme) {
           ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r + 0.7, 0, Math.PI * 2);
+          ctx.arc(f.x, f.y, f.r + 0.8, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(99, 102, 241, ${f.alpha * 0.22})`;
           ctx.fill();
         }
@@ -826,35 +1035,69 @@
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fillStyle = darkTheme
           ? `rgba(255, 255, 255, ${f.alpha})`
-          : `rgba(255, 255, 255, ${Math.min(0.92, f.alpha + 0.2)})`;
+          : `rgba(255, 255, 255, ${Math.min(0.95, f.alpha + 0.22)})`;
         ctx.fill();
       }
 
-      // Wiped snow falling lightly
-      for (let i = fallenParticles.length - 1; i >= 0; i--) {
-        const p = fallenParticles[i];
-        p.vy = Math.min(4.2, p.vy + 0.06);
+      // Interactive swept/burst snow puffs & sparkling powder
+      for (let i = puffParticles.length - 1; i >= 0; i--) {
+        const p = puffParticles[i];
+        p.spin += p.wobble;
+        p.vx *= 0.975;
+        p.vx += Math.sin(p.spin) * 0.04;
+        p.vy = Math.min(4.8, p.vy + 0.085);
         p.x += p.vx;
         p.y += p.vy;
-        p.alpha -= 0.008;
-        if (p.y > height + 10 || p.alpha <= 0) {
-          fallenParticles.splice(i, 1);
+        p.alpha -= p.decay;
+        if (p.y > height + 16 || p.alpha <= 0) {
+          puffParticles.splice(i, 1);
           continue;
         }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
-        ctx.fill();
+        ctx.save();
+        if (p.sparkle) {
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.spin);
+          ctx.fillStyle = darkTheme
+            ? `rgba(224, 242, 254, ${p.alpha})`
+            : `rgba(148, 163, 184, ${p.alpha * 0.8})`;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.r * 1.4);
+          ctx.lineTo(p.r * 0.55, 0);
+          ctx.lineTo(0, p.r * 1.4);
+          ctx.lineTo(-p.r * 0.55, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = darkTheme
+            ? `rgba(255, 255, 255, ${p.alpha})`
+            : `rgba(241, 245, 249, ${Math.min(0.95, p.alpha + 0.1)})`;
+          ctx.fill();
+          if (!darkTheme) {
+            ctx.strokeStyle = `rgba(148, 163, 184, ${p.alpha * 0.35})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
       }
 
       requestAnimationFrame(tick);
     }
 
     let lastX = null;
+    let lastY = null;
     window.addEventListener('pointermove', (e) => {
       const dx = lastX === null ? 0 : e.clientX - lastX;
+      const dy = lastY === null ? 0 : e.clientY - lastY;
       lastX = e.clientX;
-      wipeSnowAtPointer(e.clientX, e.clientY, dx);
+      lastY = e.clientY;
+      interactSnow(e.clientX, e.clientY, dx, dy, false);
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', (e) => {
+      interactSnow(e.clientX, e.clientY, 0, -4, true);
     }, { passive: true });
 
     window.addEventListener('resize', resize, { passive: true });
