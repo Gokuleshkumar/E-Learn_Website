@@ -169,15 +169,45 @@
             </div>
             
             <!-- Order Summary -->
-            <div class="rounded-2xl bg-gray-50 border border-gray-200 p-5 mb-8 flex justify-between items-center">
-                <div>
-                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">AGS Academys</p>
-                    <p id="courseName" class="font-bold text-gray-900 mt-1">Course Enrollment</p>
+            <div class="rounded-2xl bg-indigo-950 border border-purple-400/40 p-5 mb-5 text-white shadow-lg">
+                <div class="flex justify-between items-start gap-4">
+                    <div>
+                        <p class="text-xs font-semibold text-purple-200 uppercase tracking-wide">AGS Academys</p>
+                        <p id="courseName" class="font-bold text-white mt-1">Course Enrollment</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-xs font-semibold text-purple-200 uppercase tracking-wide">Total</p>
+                        <p id="originalAmountDisplay" class="hidden text-xs text-slate-300 line-through mt-0.5"></p>
+                        <p id="totalAmountDisplay" class="text-2xl font-black text-yellow-300">₹4,499</p>
+                    </div>
                 </div>
-                <div class="text-right">
-                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Total</p>
-                    <p id="totalAmountDisplay" class="text-2xl font-black text-[var(--purple-deep)]">₹4,499</p>
+                <div id="discountSummaryRow" class="hidden mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-xs sm:text-sm font-semibold text-emerald-300">
+                    <span>Coupon <span class="font-extrabold">NY2027</span> (15% OFF)</span>
+                    <span id="discountAmountDisplay">-₹0</span>
                 </div>
+            </div>
+
+            <!-- Coupon Code Box -->
+            <div class="rounded-2xl bg-slate-900 border border-slate-700 p-4 mb-6 text-white">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <label for="couponInput" class="text-xs font-bold uppercase tracking-wider text-purple-300">Have a Coupon Code?</label>
+                    <button type="button" id="quickApplyCouponBtn" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-yellow-300/15 border border-yellow-300/50 text-yellow-200 hover:bg-yellow-300/25 transition">
+                        New Year 15% OFF: NY2027
+                    </button>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="couponInput" placeholder="Enter code (e.g. NY2027)" autocomplete="off"
+                           class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-600 text-white placeholder-slate-400 text-sm font-semibold uppercase tracking-wide focus:outline-none focus:border-purple-400">
+                    <button type="button" id="applyCouponBtn"
+                            class="px-5 py-2.5 rounded-xl bg-[var(--purple)] hover:bg-[var(--purple-deep)] text-white text-sm font-bold transition shrink-0">
+                        Apply
+                    </button>
+                    <button type="button" id="removeCouponBtn"
+                            class="hidden px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-bold transition shrink-0">
+                        Remove
+                    </button>
+                </div>
+                <p id="couponStatus" class="hidden mt-2 text-xs font-semibold"></p>
             </div>
 
             <div class="space-y-4 mb-8">
@@ -262,33 +292,55 @@ const courseNames = {
 };
 
 const pricingData = {
-    "frontend": "6,499",
-    "backend": "7,299",
-    "java": "6,999",
-    "python": "7,999",
-    "web-development": "7,499",
-    "cybersecurity": "8,499",
-    "ai": "9,999",
-    "ai-school": "3,000",
-    "ui-ux": "5,499",
-    "data-science": "8,999",
-    "machine-learning": "9,499",
-    "quantum-computing": "10,999",
-    "interview-prep": "2,499",
-    "problem-solving-dsa": "4,999",
-    "training-placement": "14,999",
-    "default": "4,499"
+    "frontend": 6499,
+    "backend": 7299,
+    "java": 6999,
+    "python": 7999,
+    "web-development": 7499,
+    "cybersecurity": 8499,
+    "ai": 9999,
+    "ai-school": 3000,
+    "ui-ux": 5499,
+    "data-science": 8999,
+    "machine-learning": 9499,
+    "quantum-computing": 10999,
+    "interview-prep": 2499,
+    "problem-solving-dsa": 4999,
+    "training-placement": 14999,
+    "default": 4499
 };
 
-let coursePrice = pricingData["default"];
+const VALID_COUPON_CODE = "NY2027";
+const COUPON_DISCOUNT_RATE = 0.15;
+
+function formatINR(amount) {
+    return Number(amount).toLocaleString("en-IN");
+}
+
+let basePrice = pricingData["default"];
+let appliedCoupon = null;
+let discountAmount = 0;
+let finalPrice = basePrice;
 
 if (enrollment.course) {
     document.getElementById("courseName").textContent = courseNames[enrollment.course] || enrollment.course;
-    if(pricingData[enrollment.course]) {
-        coursePrice = pricingData[enrollment.course];
+    if (pricingData[enrollment.course]) {
+        basePrice = pricingData[enrollment.course];
+        finalPrice = basePrice;
     }
 }
-document.getElementById("totalAmountDisplay").textContent = "₹" + coursePrice;
+
+const totalAmountDisplay = document.getElementById("totalAmountDisplay");
+const originalAmountDisplay = document.getElementById("originalAmountDisplay");
+const discountSummaryRow = document.getElementById("discountSummaryRow");
+const discountAmountDisplay = document.getElementById("discountAmountDisplay");
+const couponInput = document.getElementById("couponInput");
+const applyCouponBtn = document.getElementById("applyCouponBtn");
+const removeCouponBtn = document.getElementById("removeCouponBtn");
+const quickApplyCouponBtn = document.getElementById("quickApplyCouponBtn");
+const couponStatus = document.getElementById("couponStatus");
+
+let coursePrice = formatINR(finalPrice);
 
 // ======================================================
 // PAYMENT OPTIONS
@@ -300,6 +352,91 @@ const selectedMessage = document.getElementById("selectedMessage");
 const selectedMessageText = document.getElementById("selectedMessageText");
 
 let selectedPaymentMethod = null;
+
+function updatePriceUI() {
+    coursePrice = formatINR(finalPrice);
+    totalAmountDisplay.textContent = "₹" + coursePrice;
+
+    if (appliedCoupon && discountAmount > 0) {
+        originalAmountDisplay.textContent = "₹" + formatINR(basePrice);
+        originalAmountDisplay.classList.remove("hidden");
+        discountAmountDisplay.textContent = "-₹" + formatINR(discountAmount);
+        discountSummaryRow.classList.remove("hidden");
+    } else {
+        originalAmountDisplay.classList.add("hidden");
+        discountSummaryRow.classList.add("hidden");
+    }
+
+    if (selectedPaymentMethod) {
+        payButton.textContent = "Pay ₹" + coursePrice;
+    }
+}
+
+function setCouponStatus(message, isSuccess) {
+    couponStatus.textContent = message;
+    couponStatus.classList.remove("hidden", "text-emerald-300", "text-rose-300");
+    couponStatus.classList.add(isSuccess ? "text-emerald-300" : "text-rose-300");
+}
+
+function applyCouponCode(rawCode) {
+    const code = String(rawCode || "").trim().toUpperCase();
+    couponInput.value = code;
+
+    if (!code) {
+        setCouponStatus("Please enter a coupon code.", false);
+        return;
+    }
+
+    if (code === VALID_COUPON_CODE) {
+        appliedCoupon = VALID_COUPON_CODE;
+        discountAmount = Math.round(basePrice * COUPON_DISCOUNT_RATE);
+        finalPrice = basePrice - discountAmount;
+        couponInput.disabled = true;
+        applyCouponBtn.classList.add("hidden");
+        removeCouponBtn.classList.remove("hidden");
+        setCouponStatus("Awesome! NY2027 applied — you saved ₹" + formatINR(discountAmount) + " (15% OFF).", true);
+        updatePriceUI();
+    } else {
+        appliedCoupon = null;
+        discountAmount = 0;
+        finalPrice = basePrice;
+        setCouponStatus("Invalid coupon code. Try NY2027 for 15% OFF.", false);
+        updatePriceUI();
+    }
+}
+
+function removeCoupon() {
+    appliedCoupon = null;
+    discountAmount = 0;
+    finalPrice = basePrice;
+    couponInput.disabled = false;
+    couponInput.value = "";
+    applyCouponBtn.classList.remove("hidden");
+    removeCouponBtn.classList.add("hidden");
+    couponStatus.classList.add("hidden");
+    updatePriceUI();
+}
+
+applyCouponBtn.addEventListener("click", function () {
+    applyCouponCode(couponInput.value);
+});
+
+removeCouponBtn.addEventListener("click", removeCoupon);
+
+quickApplyCouponBtn.addEventListener("click", function () {
+    if (!appliedCoupon) {
+        applyCouponCode(VALID_COUPON_CODE);
+    }
+});
+
+couponInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        applyCouponCode(couponInput.value);
+    }
+});
+
+updatePriceUI();
 
 paymentOptions.forEach(option => {
     option.addEventListener("click", function () {
@@ -352,7 +489,8 @@ payButton.addEventListener("click", async function () {
                 email: enrollment.email,
                 mobile: enrollment.mobile,
                 course: enrollment.course,
-                paymentMethod: selectedPaymentMethod
+                paymentMethod: selectedPaymentMethod,
+                couponCode: appliedCoupon || ""
             })
         });
 

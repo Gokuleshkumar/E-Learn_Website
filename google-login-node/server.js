@@ -1248,7 +1248,8 @@ app.post(
                 name,
                 email,
                 mobile,
-                course
+                course,
+                couponCode
             } = req.body;
 
 
@@ -1297,7 +1298,17 @@ app.post(
                 "default": 4499
             };
 
-            const price = pricingData[course] || pricingData["default"];
+            const basePrice = pricingData[course] || pricingData["default"];
+            const normalizedCoupon = String(couponCode || "").trim().toUpperCase();
+            let discountAmount = 0;
+            let appliedCoupon = null;
+
+            if (normalizedCoupon === "NY2027") {
+                appliedCoupon = "NY2027";
+                discountAmount = Math.round(basePrice * 0.15);
+            }
+
+            const price = basePrice - discountAmount;
             const amountInPaise = price * 100;
 
             const options = {
@@ -1324,7 +1335,16 @@ app.post(
                         mobile,
 
                     course:
-                        course
+                        course,
+
+                    coupon:
+                        appliedCoupon || 'NONE',
+
+                    basePrice:
+                        String(basePrice),
+
+                    discountAmount:
+                        String(discountAmount)
 
                 }
 
@@ -1398,7 +1418,17 @@ app.post(
                 
                 key: process.env.RAZORPAY_KEY_ID,
 
-                businessName: process.env.BUSINESS_NAME || undefined
+                businessName: process.env.BUSINESS_NAME || undefined,
+
+                discountApplied: Boolean(appliedCoupon),
+
+                couponCode: appliedCoupon,
+
+                originalAmount: basePrice,
+
+                discountAmount,
+
+                finalAmount: price
 
             });
 
