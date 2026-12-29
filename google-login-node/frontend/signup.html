@@ -336,6 +336,28 @@
       box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     }
 
+    .redirect-notice {
+      display: none;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 11px 13px;
+      margin: -6px 0 16px 0;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .redirect-notice i {
+      color: #fbbf24;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
     #message {
       text-align: center;
       font-size: 12.5px;
@@ -380,6 +402,11 @@
 
 <div class="glass-container">
   <h2 class="title">Create Account</h2>
+
+  <div id="redirectNotice" class="redirect-notice" role="status">
+    <i class="fas fa-circle-info"></i>
+    <span id="redirectNoticeText"></span>
+  </div>
 
   <!-- Full Name -->
   <div class="input-group">
@@ -482,11 +509,32 @@ function showMessage(msg, color){
   messageEl.style.color = color || 'var(--text-main)';
 }
 
-// Display error or status if redirected back (e.g. from Google OAuth)
+// Display error or status if redirected from Login / Google OAuth
 const urlParams = new URLSearchParams(window.location.search);
 const redirectError = urlParams.get('error') || urlParams.get('message');
+const prefillEmail = (urlParams.get('email') || '').trim();
+const postLoginRedirect = urlParams.get('redirect') || '';
+
+if (postLoginRedirect) {
+  try { sessionStorage.setItem('ags_post_login_redirect', postLoginRedirect); } catch (_) {}
+}
+
+if (prefillEmail) {
+  const emailField = document.getElementById('email');
+  if (emailField) emailField.value = prefillEmail;
+  const nameField = document.getElementById('name');
+  if (nameField) nameField.focus();
+}
+
 if (redirectError) {
-  showMessage(decodeURIComponent(redirectError), '#dc2626');
+  const decodedMsg = decodeURIComponent(redirectError);
+  const noticeEl = document.getElementById('redirectNotice');
+  const noticeTextEl = document.getElementById('redirectNoticeText');
+  if (noticeEl && noticeTextEl) {
+    noticeTextEl.textContent = decodedMsg;
+    noticeEl.style.display = 'flex';
+  }
+  showMessage(decodedMsg, '#fbbf24');
   window.history.replaceState({}, document.title, window.location.pathname);
 }
 

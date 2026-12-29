@@ -460,9 +460,21 @@
   if (redirectError) {
     let errorMsg = decodeURIComponent(redirectError);
     const isNotReg = errorMsg.toLowerCase().includes('not registered');
-    if (isNotReg) errorMsg = 'Email is not registered';
-    showToast(errorMsg, 'error');
-    showAlert(errorMsg, isNotReg);
+    if (isNotReg) {
+      errorMsg = 'Account not found. Redirecting you to Sign Up...';
+      showToast(errorMsg, 'error');
+      showAlert(errorMsg, true);
+      const signupParams = new URLSearchParams({
+        message: 'No account found with that email. Please sign up to create a new account.'
+      });
+      if (safeRedirect) signupParams.set('redirect', safeRedirect);
+      const targetUrl = 'signup.html?' + signupParams.toString();
+      if (alertSignupLink) alertSignupLink.href = targetUrl;
+      setTimeout(() => { window.location.href = targetUrl; }, 1200);
+    } else {
+      showToast(errorMsg, 'error');
+      showAlert(errorMsg, false);
+    }
     window.history.replaceState({}, document.title, window.location.pathname);
   }
 
@@ -501,13 +513,35 @@
         setTimeout(() => window.location.href = dest, 900);
       } else {
         const errorMsg = result.message || 'Invalid Credentials!';
-        showToast(errorMsg, 'error');
-        const isNotRegistered = errorMsg.toLowerCase().includes('not registered');
-        showAlert(errorMsg, isNotRegistered);
+        const isNotRegistered =
+          result.code === 'USER_NOT_FOUND' ||
+          errorMsg.toLowerCase().includes('not registered');
+
         if (isNotRegistered) {
+          const redirectMsg = 'No account found with this email. Redirecting to Sign Up...';
+          showToast(redirectMsg, 'error');
+          showAlert(redirectMsg, true);
+
+          const emailVal = String(data.email || '').trim();
+          const signupParams = new URLSearchParams({
+            message: 'This email is not registered yet. Please create a new account to continue.',
+            email: emailVal
+          });
+          if (safeRedirect) signupParams.set('redirect', safeRedirect);
+          const targetUrl = 'signup.html?' + signupParams.toString();
+          if (alertSignupLink) alertSignupLink.href = targetUrl;
+
           const emailInput = document.getElementById('email');
-          emailInput.classList.add('input-error');
-          emailInput.focus();
+          if (emailInput) {
+            emailInput.classList.add('input-error');
+            emailInput.focus();
+          }
+
+          btn.innerText = 'Redirecting to Sign Up...';
+          setTimeout(() => { window.location.href = targetUrl; }, 1200);
+        } else {
+          showToast(errorMsg, 'error');
+          showAlert(errorMsg, false);
         }
       }
     } catch (err) {

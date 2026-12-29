@@ -1739,6 +1739,7 @@ app.post(
                     .status(400)
                     .json({
                         success: false,
+                        code: 'USER_NOT_FOUND',
                         message: 'Email is not registered'
                     });
             }
