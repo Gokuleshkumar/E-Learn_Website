@@ -478,6 +478,15 @@
     window.history.replaceState({}, document.title, window.location.pathname);
   }
 
+  // Ensure returning to login.html via browser Back button resets the button and stays on login page
+  window.addEventListener('pageshow', () => {
+    const submitBtn = document.querySelector('#loginForm button[type="submit"]');
+    if (submitBtn) {
+      submitBtn.innerText = 'Login';
+      submitBtn.disabled = false;
+    }
+  });
+
   // Handle login
   const form = document.getElementById('loginForm');
   form.addEventListener('submit', async (e) => {

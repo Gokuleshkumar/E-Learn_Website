@@ -10,7 +10,9 @@
       const pending = sessionStorage.getItem('ags_post_login_redirect');
       if (pending && !pending.startsWith('//') && !pending.includes('://') && !/^javascript:/i.test(pending)) {
         sessionStorage.removeItem('ags_post_login_redirect');
-        window.location.replace(pending);
+        // Replace dash.html in history with login.html so pressing Back from the target page lands on Login (not Home/Google)
+        window.history.replaceState(null, '', 'login.html');
+        window.location.href = pending;
       }
     } catch (_) {}
   </script>
