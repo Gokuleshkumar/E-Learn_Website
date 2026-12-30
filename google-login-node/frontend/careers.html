@@ -172,6 +172,7 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <a href="index.html" class="text-[#9AA4B2] hover:text-white transition">Home</a>
         <a href="index.html#courses" class="text-[#9AA4B2] hover:text-white transition">Courses</a>
         <a href="index.html#demand" class="text-[#9AA4B2] hover:text-white transition">Career Paths</a>
         <a href="index.html#reviews" class="text-[#9AA4B2] hover:text-white transition">Reviews</a>
@@ -194,6 +195,7 @@
     </div>
 
     <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 bg-[#0A0D12] border-t border-[#232B3A] text-sm space-y-1">
+      <a href="index.html" class="block py-2 text-[#9AA4B2] hover:text-white">Home</a>
       <a href="index.html#courses" class="block py-2 text-[#9AA4B2] hover:text-white">Courses</a>
       <a href="index.html#demand" class="block py-2 text-[#9AA4B2] hover:text-white">Career Paths</a>
       <a href="index.html#reviews" class="block py-2 text-[#9AA4B2] hover:text-white">Reviews</a>
@@ -505,8 +507,8 @@
             </div>
 
             <div>
-              <label for="appLink" class="block text-xs font-medium text-[#CBD5E1] mb-1.5">LinkedIn / GitHub / Resume URL</label>
-              <input id="appLink" type="url" placeholder="https://linkedin.com/in/your-profile" class="field" />
+              <label for="appLink" class="block text-xs font-medium text-[#CBD5E1] mb-1.5">LinkedIn / GitHub / Resume URL *</label>
+              <input id="appLink" type="url" required placeholder="https://linkedin.com/in/your-profile" class="field" />
             </div>
 
             <div>
@@ -656,6 +658,15 @@
           bio: document.getElementById('appBio').value.trim()
         };
 
+        if (!payload.profileUrl) {
+          if (errorBox) {
+            errorBox.textContent = 'Please provide your LinkedIn, GitHub, or Resume URL.';
+            errorBox.classList.remove('hidden');
+          }
+          document.getElementById('appLink').focus();
+          return;
+        }
+
         const originalBtnText = submitAppBtn ? submitAppBtn.textContent : 'Submit Application';
         if (submitAppBtn) {
           submitAppBtn.disabled = true;
@@ -686,7 +697,7 @@
             `Experience: ${payload.experience}`,
             `Availability: ${payload.availability}`,
             `Core Skills: ${payload.skills}`,
-            `Profile / Resume URL: ${payload.profileUrl || 'Not provided'}`,
+            `Profile / Resume URL: ${payload.profileUrl}`,
             '',
             'Teaching Background:',
             payload.bio

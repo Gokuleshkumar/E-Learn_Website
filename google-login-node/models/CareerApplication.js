@@ -41,8 +41,8 @@ const careerApplicationSchema = new mongoose.Schema(
     },
     profileUrl: {
       type: String,
-      trim: true,
-      default: ""
+      required: true,
+      trim: true
     },
     bio: {
       type: String,

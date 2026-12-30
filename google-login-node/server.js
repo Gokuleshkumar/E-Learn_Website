@@ -2314,10 +2314,23 @@ app.post('/api/careers/apply', async (req, res) => {
             bio
         } = req.body;
 
-        if (!name || !email || !phone || !role || !experience || !availability || !skills || !bio) {
+        if (!name || !email || !phone || !role || !experience || !availability || !skills || !profileUrl || !String(profileUrl).trim() || !bio) {
             return res.status(400).json({
                 success: false,
-                message: 'Please fill in all required fields.'
+                message: 'Please fill in all required fields, including LinkedIn / GitHub / Resume URL.'
+            });
+        }
+
+        const cleanProfileUrl = String(profileUrl).trim();
+        try {
+            const parsedUrl = new URL(cleanProfileUrl);
+            if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+                throw new Error('Invalid protocol');
+            }
+        } catch (_) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please enter a valid LinkedIn, GitHub, or Resume URL starting with https:// or http://.'
             });
         }
 
@@ -2332,7 +2345,7 @@ app.post('/api/careers/apply', async (req, res) => {
             experience: String(experience).trim(),
             availability: String(availability).trim(),
             skills: String(skills).trim(),
-            profileUrl: profileUrl ? String(profileUrl).trim() : '',
+            profileUrl: cleanProfileUrl,
             bio: String(bio).trim(),
             status: 'NEW',
             ipAddress: Array.isArray(ipAddress)
